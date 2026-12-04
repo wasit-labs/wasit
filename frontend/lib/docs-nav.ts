@@ -92,6 +92,10 @@ export const DOCS_NAV: DocNavEntry[] = [
     icon: SquareTerminal,
     pages: [
       { title: "Overview", slug: ["cli", "overview"] },
+      { title: "Demo", slug: ["cli", "demo"] },
+      { title: "Init", slug: ["cli", "init"] },
+      { title: "Run", slug: ["cli", "run"] },
+      { title: "CI report", slug: ["cli", "ci-report"] },
       { title: "Interactive mode", slug: ["cli", "interactive"] },
       { title: "Wallet setup", slug: ["cli", "wallet"] },
       { title: "Exit codes", slug: ["cli", "exit-codes"] },
@@ -151,6 +155,7 @@ export const DOCS_NAV: DocNavEntry[] = [
     icon: Settings2,
     pages: [
       { title: "Overview", slug: ["configuration", "overview"] },
+      { title: "The config file", slug: ["configuration", "config-file"] },
       { title: "What each check needs", slug: ["configuration", "check-requirements"] },
       { title: "Networks", slug: ["configuration", "networks"] },
       { title: "Getting testnet keys", slug: ["configuration", "testnet-keys"] },

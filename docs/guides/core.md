@@ -11,7 +11,10 @@ package directly. Install `@wasit-dev/core` yourself only if you're building
 your own tooling on top of the check suite — a CI gate, a dashboard, a
 different front end entirely.
 
-**Testnet only.** Several checks settle real transactions on-chain.
+**Test networks.** Several checks settle real transactions on-chain. The
+payment checks pay on test networks only; the one exception is the mainnet
+opt-in (beta), x402 on `stellar:pubnet`, which the front ends open through
+core and which [SECURITY.md](../../SECURITY.md#mainnet-opt-in-beta) describes.
 
 ## Install & usage
 
@@ -56,7 +59,7 @@ config, a setup step that was never accepted) comes back as an `ERROR` or
 | Function | Checks | Cost |
 | --- | --- | --- |
 | `runX402ReadChecks({ target, method?, body?, headers? })` | `X402-01`–`05` | Free |
-| `runX402PaymentChecks({ target, network, payerSecretKey, rpcUrl?, method?, body?, headers? })` | `X402-06`–`10` | Settles a real payment every call |
+| `runX402PaymentChecks({ target, network, payerSecretKey, rpcUrl?, method?, body?, headers?, reject? })` | `X402-06`–`10`, and `X402-11` with `reject` on Stellar | Settles a real payment every call |
 
 ## MPP modes
 

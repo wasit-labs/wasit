@@ -1,10 +1,91 @@
 # Configuration
 
-Copy `.env.example` to `.env` and fill in what the checks you intend to run
-require. Nothing is needed for a read-only x402 run.
+Two things configure Wasit. `wasit.config.json` describes your service: its
+environments and its paid endpoints. It is committed, so it never holds a
+secret; `wasit init` writes it, and `wasit run` and the GitHub Action read it.
+Environment variables carry the keys and nothing else. The CLI also loads a
+`.env` file from the folder it runs in, except `wasit run` in CI and with
+`--mainnet`. Keep `.env` out of git. Nothing is needed for a read-only x402 run.
 
-**Testnet only.** Several checks settle real transactions. Do not put pubnet
-keys in this file.
+**Testnet keys only.** Several checks settle real transactions. Do not put a
+mainnet key in `.env` or in any variable below. The one mainnet key,
+`WASIT_MAINNET_PAYER_SECRET`, is exported in your shell for one run: see
+[The mainnet opt-in](guides.md#the-mainnet-opt-in).
+
+## The config file
+
+`wasit init` writes this file for one route at a time, and adds to it. A
+shortened example:
+
+```json
+{
+  "version": 1,
+  "service": {
+    "start": "npm start",
+    "ready": { "url": "http://127.0.0.1:3000/", "timeoutSeconds": 60 }
+  },
+  "defaultEnvironment": "local",
+  "environments": {
+    "local": {
+      "baseUrl": "http://127.0.0.1:3000",
+      "network": "stellar:testnet",
+      "operatedByMe": true,
+      "pinned": { "payTo": "G...", "asset": "C..." }
+    }
+  },
+  "endpoints": [
+    { "name": "weather", "protocol": "x402", "path": "/api/weather", "method": "GET" },
+    {
+      "name": "summarize",
+      "protocol": "x402",
+      "path": "/api/summarize",
+      "method": "POST",
+      "body": { "text": "hello" },
+      "reject": { "body": { "text": "" }, "note": "empty text must be refused" }
+    }
+  ]
+}
+```
+
+| Key | Required | What it holds |
+|---|---|---|
+| `version` | yes | `1`, the only version |
+| `service` | no | `start`, the command that starts the service (one line, at most 500 characters), and `ready`, `{ "url", "timeoutSeconds" }`: an address on this machine to wait for, 1 to 600 seconds. Read by `wasit run --start` |
+| `defaultEnvironment` | no | The environment `wasit run` uses without `--env`. Without it, a file with one environment uses that one |
+| `environments` | yes | At least one, by name |
+| `endpoints` | yes | 1 to 50, each run against the chosen environment |
+| `$schema` | no | A string of at most 200 characters, for your editor |
+
+Each environment:
+
+| Key | Default | What it holds |
+|---|---|---|
+| `baseUrl` | required | An http(s) URL with no credentials, query or fragment, and no trailing slash |
+| `network` | `stellar:testnet` | A CAIP-2 network id |
+| `operatedByMe` | `false` | Must be `true` for any payment check to run on this environment: Wasit pays only a service its operator runs |
+| `pinned` | — | `{ "payTo", "asset" }`: the payment checks pay only this payee and this asset. A mainnet run needs it, pinned to mainnet USDC |
+| `rpcUrl` | the network's default | The RPC the run reads the chain through; `WASIT_RPC_URL` wins. No credentials, query or fragment: an RPC that needs a key goes in `WASIT_RPC_URL` |
+| `maxRunUsd` | — | Lowers the per-run cap: above 0 and at most 5. Nothing in the file can raise a cap |
+
+Each endpoint:
+
+| Key | Default | What it holds |
+|---|---|---|
+| `name` | required | 1 to 64 letters, digits, dots, underscores or hyphens, unique in the file |
+| `protocol` | required | `x402`, `mpp-charge` or `mpp-channel` |
+| `path` | required | Starts with a single `/` and is joined to `baseUrl`; it may carry a query, and a path that would leave the origin of `baseUrl` is refused |
+| `method` | `GET` | The HTTP method |
+| `headers` | — | Header names to string values. A header named like a credential (`authorization`, `cookie`, or a name with `key`, `token`, `secret` or `password` in it) is refused: send it in a `WASIT_HEADER_<NAME>` variable |
+| `body` | — | A JSON value, which Wasit serialises, or a string, sent as it is. At most 64 KiB, and not with `GET` |
+| `reject` | — | x402: the request the service must refuse, for `X402-11`. A `method`, `headers` or `body` over the endpoint's own request, and a one-line `note` |
+| `channel` | — | `mpp-channel` only: the channel contract (`C...`) commitments are signed for |
+| `expect` | — | `mpp-channel` only: `token` (`C...`), `from` and `to` (`G...`), and `refundWaitingPeriod` in ledgers, which `MPP-10` checks on chain |
+
+The loader is strict. A key it does not know is refused by name, so a
+misspelt setting is never dropped in silence. A key named like a secret, the
+mainnet opt-in, the channel close of `MPP-13` or a per-payment cap is refused
+with its own reason, and so is any value shaped like a Stellar secret key. An
+error names the key, never the value.
 
 ## What each check needs
 
@@ -12,24 +93,39 @@ keys in this file.
 |---|---|
 | `X402-01`–`05` | nothing |
 | `X402-06`–`10` on Stellar | `STELLAR_PRIVATE_KEY` |
-| `X402-06`–`10` on Base Sepolia (`--network eip155:84532`) or Ethereum Sepolia (`--network eip155:11155111`) | `EVM_PRIVATE_KEY` |
-| `X402-06`–`10` on Solana devnet (`--network solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1`) | `SVM_PRIVATE_KEY` |
-| `MPP-01` | `MPP_PAYER_SECRET`, `MPP_STELLAR_NETWORK` |
-| `MPP-10`–`12`, `14` | `COMMITMENT_SECRET_HEX`, `MPP_STELLAR_NETWORK` |
-| `MPP-13` | the above, plus `CHANNEL_CONTRACT_DISPOSABLE` and an explicit opt-in |
-| `MPP-10` parameters | `--expect-token`, `--expect-from`, `--expect-to`, `--expect-refund-period` |
+| `X402-06`–`10` on Base Sepolia (`eip155:84532`) or Ethereum Sepolia (`eip155:11155111`) | `EVM_PRIVATE_KEY` |
+| `X402-06`–`10` on Solana devnet (`solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1`) | `SVM_PRIVATE_KEY` |
+| `X402-11` | `STELLAR_PRIVATE_KEY`, through `wasit run`, for an endpoint with a `reject` case |
+| `MPP-01` | `MPP_PAYER_SECRET` |
+| `MPP-10`–`12`, `14` | `COMMITMENT_SECRET_HEX` |
+| `MPP-13` | the above, plus `CHANNEL_CONTRACT_DISPOSABLE` and an explicit opt-in (`wasit mpp-channel` and the MCP server only) |
+| `MPP-10` parameters | the endpoint's `expect` in the config, or `--expect-token`, `--expect-from`, `--expect-to`, `--expect-refund-period` |
 
-The fixture servers need their own values — see `.env.example`. Those are only
-required to run the bundled fixtures, not to test a third-party service.
+The network is the config environment's `network` for `wasit run`, and
+`--network` (MCP: `network`) for the single-URL commands, whose MPP default is
+`MPP_STELLAR_NETWORK`, else `stellar:testnet`. Other variables:
+
+| Variable | What it does |
+|---|---|
+| `WASIT_RPC_URL` | The RPC for the run, over the config's `rpcUrl`. Started with it, the MCP server uses it for every call and refuses an `rpcUrl` argument |
+| `WASIT_HEADER_<NAME>` | Sends the header `<NAME>` (upper case, `_` for `-`) with every request of `wasit run` and `wasit init`. Its value is never printed |
+| `WASIT_MAINNET_PAYER_SECRET` | The key of a mainnet run, from the shell only. See [The mainnet opt-in](guides.md#the-mainnet-opt-in) |
+| `WASIT_USDC_DISTRIBUTOR_SECRET` | A testnet account `wasit wallet fund --asset usdc` sends USDC from |
+
+The fixture servers need their own values — see `.env.example` in a checkout.
+Those are only required to run the bundled fixtures, not to test a service.
 
 ## Networks
 
-`MPP_STELLAR_NETWORK` accepts `stellar:testnet` or `stellar:pubnet` and nothing
-else; anything else is a configuration error reported once via `PREFLIGHT`.
+MPP pays on `stellar:testnet` only: any other network is refused before
+anything is sent.
 
-Only testnet has a default RPC endpoint. Pubnet deliberately has none, so a
-pubnet run must pass `--rpc-url` explicitly rather than silently reaching a
-third-party node.
+The payment checks pay on test networks. The one exception is the mainnet
+opt-in (beta), which pays x402 on `stellar:pubnet` in USDC only; any other
+payment on `stellar:pubnet` is refused before a key is read. Only testnet has a
+default RPC endpoint. Pubnet deliberately has none, so a mainnet run must name
+an https RPC that serves it (`rpcUrl` or `WASIT_RPC_URL`) rather than silently
+reaching a third-party node.
 
 The x402 payment checks also pay on Base Sepolia (`eip155:84532`), through
 `--network` (MCP: `network`), with the payer key in `EVM_PRIVATE_KEY`. Its
@@ -43,6 +139,11 @@ and the public `https://api.devnet.solana.com` as the default RPC endpoint. Any 
 network gets the read-only checks only.
 
 ## Getting testnet keys
+
+The short way, for a route on Stellar testnet: `wasit init --setup-keys` writes
+the key to `.env`, funds it and gets it test USDC (see
+[Init](cli.md#init)). `wasit wallet create` prints a key to paste instead (see
+[Wallet setup](cli.md#wallet-setup)). By hand, with the Stellar CLI:
 
 ```bash
 stellar keys generate --network testnet <name>

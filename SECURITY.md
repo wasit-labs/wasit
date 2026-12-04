@@ -117,9 +117,11 @@ settles. Every payment Wasit signs for a chain is held to $1.00, and a run to
 $5.00; the MPP channel checks sign off-chain commitments, for which Wasit sends
 no transaction, and those are not charged to the cap.
 
-The default posture is the cheap one. `X402-06` to `X402-10` are skipped
-entirely when no payer key is present, and `--read-only` (CLI) or
-`readOnly: true` (MCP) restricts an x402 run to the free checks. `MPP-01` has
+The default posture is the cheap one. `wasit test` and `wasit_x402_test` skip
+`X402-06` to `X402-10` entirely when no payer key is present; `wasit run`
+without `--read-only` exits `2` instead, so a missing key is never read as a
+pass. `--read-only` (CLI) or `readOnly: true` (MCP) restricts an x402 run to the
+free checks. `MPP-01` has
 no read-only mode and always spends when it runs.
 
 Over MCP these tools declare `idempotentHint: false` and say plainly in their
@@ -173,8 +175,10 @@ minimum with them.
 - **Keys are never logged, persisted, or transmitted anywhere except to the
   Stellar network as part of a signed transaction.** Check output reports
   public keys and transaction hashes; it does not report secrets.
-- **`.env` is gitignored.** `.env.example` documents every variable by name
-  with no values.
+- **`.env` stays out of git.** In this repository it is gitignored, and
+  `.env.example` documents every variable by name with no values. In your
+  project, the key setup of `wasit init` checks that git ignores `.env` before
+  it writes a key there.
 
 Use a dedicated testnet account with only as much balance as the run needs. Do
 not reuse a key that has any other purpose.
