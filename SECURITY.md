@@ -215,6 +215,12 @@ do, not promises about a later version: the section changes when the facts do.
   one run, never a config value or an MCP tool argument; it signs at most $1.00 a
   payment and $5.00 a run, with the builder's own dedicated key in
   `WASIT_MAINNET_PAYER_SECRET` (Mainnet opt-in above).
+- **A software bill of materials with each release.** From 0.8.0, the GitHub
+  release carries two CycloneDX 1.5 files: `wasit-<version>-npm.cdx.json`,
+  every package a clean install of the three npm packages resolves, each with
+  the hash npm serves for it; and `wasit-<version>-action.cdx.json`, every
+  package in the lockfile the GitHub Action installs from. `npm run sbom` in
+  this repository writes both and checks each against the tree it describes.
 
 ## Reporting and disclosure
 

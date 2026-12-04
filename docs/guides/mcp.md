@@ -5,10 +5,18 @@ Protocol, so an agent can run a compliance check and read the result as
 structured data.
 
 Transport is stdio. As of `@wasit-dev/server@0.1.0` the package is published on
-npm, so no local checkout is required to run it — `npx @wasit-dev/server`
+npm, so no local checkout is required to run it — `npx -y @wasit-dev/server@0.8.0`
 downloads and runs the binary on demand. A local checkout still works the same
 way (`node packages/server/dist/index.js`) and is only needed if you're
 developing Wasit itself.
+
+**Every example pins the version.** They name `@wasit-dev/server@0.8.0`, the
+release this guide was written for. Without a version, `npx` runs whatever npm
+tags `latest` on the day the client starts the server, so a new release would
+run in your agent without you choosing it. With the version in the config, an
+upgrade happens when you change the number. `npm view @wasit-dev/server version`
+shows the newest release; read its entry in the
+[changelog](../../CHANGELOG.md) before you move to it.
 
 ## Claude Code & Claude Desktop
 
@@ -23,7 +31,7 @@ claude mcp add --transport stdio wasit \
   --env STELLAR_PRIVATE_KEY=S... \
   --env MPP_PAYER_SECRET=S... \
   --env COMMITMENT_SECRET_HEX=... \
-  -- npx -y @wasit-dev/server
+  -- npx -y @wasit-dev/server@0.8.0
 ```
 
 This registers the server at `local` scope (current project only). Add
@@ -40,7 +48,7 @@ The quickest safe start needs no keys and settles nothing. Register the server
 without any `--env`:
 
 ```bash
-claude mcp add --transport stdio wasit -- npx -y @wasit-dev/server
+claude mcp add --transport stdio wasit -- npx -y @wasit-dev/server@0.8.0
 ```
 
 Then ask Claude Code to run only the read-only checks, for example "run
@@ -57,7 +65,7 @@ server. In Windows PowerShell 5.1 the bare `--` is swallowed, so `-y` reaches
 separator:
 
 ```powershell
-claude mcp add --transport stdio wasit '--' cmd /c npx -y @wasit-dev/server
+claude mcp add --transport stdio wasit '--' cmd /c npx -y @wasit-dev/server@0.8.0
 ```
 
 A user reported this working on Windows 11 with PowerShell 5.1, Claude Code
@@ -78,7 +86,7 @@ Add a `wasit` entry under `mcpServers`:
   "mcpServers": {
     "wasit": {
       "command": "npx",
-      "args": ["-y", "@wasit-dev/server"],
+      "args": ["-y", "@wasit-dev/server@0.8.0"],
       "env": {
         "MPP_STELLAR_NETWORK": "stellar:testnet",
         "STELLAR_PRIVATE_KEY": "S...",
@@ -113,7 +121,7 @@ In `~/.codex/config.toml`, or `.codex/config.toml` for one project:
 ```toml
 [mcp_servers.wasit]
 command = "npx"
-args = ["-y", "@wasit-dev/server"]
+args = ["-y", "@wasit-dev/server@0.8.0"]
 env_vars = ["STELLAR_PRIVATE_KEY", "MPP_PAYER_SECRET", "COMMITMENT_SECRET_HEX"]
 
 [mcp_servers.wasit.env]
@@ -122,7 +130,7 @@ MPP_STELLAR_NETWORK = "stellar:testnet"
 
 `env_vars` forwards those variables from the shell Codex was started in, so
 export them first (`set -a; source .env; set +a`). For the read-only checks
-alone, `codex mcp add wasit -- npx -y @wasit-dev/server` is enough. Check it
+alone, `codex mcp add wasit -- npx -y @wasit-dev/server@0.8.0` is enough. Check it
 with `codex mcp list`.
 
 ### Cursor
@@ -135,7 +143,7 @@ project:
   "mcpServers": {
     "wasit": {
       "command": "npx",
-      "args": ["-y", "@wasit-dev/server"],
+      "args": ["-y", "@wasit-dev/server@0.8.0"],
       "envFile": "${workspaceFolder}/.env"
     }
   }
@@ -156,7 +164,7 @@ For Copilot's agent mode, in `.vscode/mcp.json`. The top-level key is
     "wasit": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@wasit-dev/server"],
+      "args": ["-y", "@wasit-dev/server@0.8.0"],
       "envFile": "${workspaceFolder}/.env"
     }
   }
@@ -183,7 +191,7 @@ copilot mcp add wasit \
   --env STELLAR_PRIVATE_KEY=S... \
   --env MPP_PAYER_SECRET=S... \
   --env COMMITMENT_SECRET_HEX=... \
-  -- npx -y @wasit-dev/server
+  -- npx -y @wasit-dev/server@0.8.0
 ```
 
 By hand, the entry goes under `mcpServers` with `"type": "local"`, the same
@@ -198,7 +206,7 @@ of every config file: `set -a; source .env; set +a`, then `copilot`.
 ### Other clients
 
 Any MCP client that runs stdio servers takes the same three things: `command`
-set to `npx`, `args` set to `["-y", "@wasit-dev/server"]`, and the environment
+set to `npx`, `args` set to `["-y", "@wasit-dev/server@0.8.0"]`, and the environment
 variables `MPP_STELLAR_NETWORK`, `STELLAR_PRIVATE_KEY`, `MPP_PAYER_SECRET` and
 `COMMITMENT_SECRET_HEX`, plus `EVM_PRIVATE_KEY` for x402 payment checks on Base
 Sepolia (`network: "eip155:84532"`) or Ethereum Sepolia (`"eip155:11155111"`), and
@@ -253,7 +261,7 @@ Verify which tools a configuration exposes:
 
 ```bash
 echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' \
-  | npx -y @wasit-dev/server \
+  | npx -y @wasit-dev/server@0.8.0 \
   | python3 -c "import sys,json; print([t['name'] for t in json.load(sys.stdin)['result']['tools']])"
 ```
 

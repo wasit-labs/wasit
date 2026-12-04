@@ -337,12 +337,16 @@ documents every exported function and result shape.
 
 ## The MCP server
 
-Not installed by hand. The client launches it, usually through \`npx\`, so
-it stays up to date without a global install:
+Not installed by hand. The client launches it through \`npx\`, at the
+version its config names, with no global install:
 
 \`\`\`bash
-npx -y @wasit-dev/server
+npx -y @wasit-dev/server@0.8.0
 \`\`\`
+
+Keep the version in the config. Without it, \`npx\` runs whatever npm tags
+\`latest\` on the day the client starts the server; with it, an upgrade
+happens when you change the number.
 
 The [MCP Guide](/docs/mcp/overview) has the exact registration command for
 Claude Code and the config file for Claude Desktop.
