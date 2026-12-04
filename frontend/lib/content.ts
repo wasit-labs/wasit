@@ -176,6 +176,7 @@ const REPO_BLOB_BASE = "https://github.com/wasit-dev/wasit/blob/main/";
  * and is sent to GitHub instead.
  */
 const SITE_GROUP_BY_REPO_PATH: Record<string, string> = {
+  "docs/guides/guides.md": "guides",
   "docs/guides/cli.md": "cli",
   "docs/guides/mcp.md": "mcp",
   "docs/guides/core.md": "core",
@@ -258,6 +259,7 @@ export function docLinkHref(href: string, sourceFile: string): string {
  * pages all start ["cli", ...]).
  */
 const GROUP_SOURCE_FILES: Record<string, string> = {
+  guides: "docs/guides/guides.md",
   cli: "docs/guides/cli.md",
   mcp: "docs/guides/mcp.md",
   core: "docs/guides/core.md",

@@ -1,0 +1,238 @@
+# Guides
+
+Task-sized guides for the things a builder does with Wasit: point it at a service
+you run, give it a payer key, decide whether a pass is enough, and test the other
+side of a payment, an agent that pays. Each guide says what to run, what you
+should see, and where the full reference is. The reference stays the source of
+truth: [CLI Guide](cli.md), [Configuration](configuration.md) and
+[SECURITY.md](../../SECURITY.md).
+
+These guides describe 0.8.0 (`wasit init`, `wasit run`, the mainnet opt-in).
+
+## Test your own service
+
+Wasit tests services their operator runs. Nothing is sent and nothing is written
+unless you say the service is yours.
+
+1. Start your service, with one paid route that answers `402` to an unpaid request.
+2. Let Wasit write the config from that route:
+
+   ```bash
+   wasit init --url http://127.0.0.1:3000/api/weather --operated-by-me
+   ```
+
+   `init` sends the route one unpaid request (the method and body you give),
+   follows at most one redirect inside the route's origin, and pays and signs
+   nothing. The 402 it gets back tells x402 from MPP and fills in the protocol,
+   the network, and the receiving address and asset, pinned. A route that
+   answers 200, 500 or 503, or does not answer, writes nothing. For a route that
+   takes a method or a body, add `--method POST --body-file body.json`
+   (a body comes from a file, so the same command works in bash, PowerShell and
+   cmd.exe). At a terminal, `wasit init` with no flags asks for what is missing.
+3. Read what it printed: what it read from your service, what you gave, what it
+   filled in by default, and what it did not read. Then run the next command it
+   names: `wasit run --read-only` for x402, `wasit run --dry-run` for MPP.
+4. Run the free checks, with the service started from the config if you want:
+
+   ```bash
+   wasit run --read-only --start
+   ```
+
+   This runs `X402-01` to `X402-05`: no key, no payment.
+5. To exercise the payment, give the run a testnet payer (next guide) and run
+   `wasit run --start` without `--read-only`. That is the payment tier: it pays
+   on test networks only, when the environment has `operatedByMe: true`, at most
+   $1.00 a payment and $5.00 a run, and only to the `payTo` and asset the config
+   pins. `wasit run --dry-run` first shows what it would sign and sends nothing.
+
+Things worth knowing before you commit the config:
+
+- `wasit.config.json` is committed, so it never holds a secret. The loader
+  refuses one, and `init` writes no header of the route. Send a credential in a
+  `WASIT_HEADER_<NAME>` variable.
+- An existing config is added to, never overwritten silently (`--force`
+  replaces it). Running `init` again on the same route changes nothing.
+- A route that can be bought once answers 409 after the first payment. The
+  checks that need a new challenge are then reported as "resource consumed", not
+  as an error.
+- To test that your service refuses a request without taking the money, add a
+  `reject` case to the endpoint. The payment tier then also runs `X402-11`.
+
+In CI, a pull request runs the read-only checks only; the payment tier runs on a
+push to the default branch, a schedule and a run started by hand, with the payer
+key in your own GitHub secrets.
+
+## The payer secret
+
+A payment check signs with a key you supply. Wasit reads it from the
+environment, never from a file you commit.
+
+- **Where it goes.** An environment variable: `STELLAR_PRIVATE_KEY` for x402 on
+  Stellar, `EVM_PRIVATE_KEY` on Base Sepolia and Ethereum Sepolia,
+  `SVM_PRIVATE_KEY` on Solana devnet, `MPP_PAYER_SECRET` for an MPP charge. The
+  CLI also loads a `.env` file from the folder it runs in. `.env` is gitignored
+  in the repository, and `.env.example` names every variable with no value.
+- **Where it never goes.** Not in `wasit.config.json` (the loader refuses a
+  secret there), not in an MCP tool argument, not in a log: check output reports
+  public keys and transaction hashes only. Avoid `--payer-key` on the older
+  commands; a key on a command line stays in your shell history and is visible
+  in the process list.
+- **Get a testnet key.** The quickest way is the key setup of `wasit init`
+  (`--setup-keys`, or a yes at a terminal), for a route on Stellar testnet. It
+  first checks that git will not commit `.env`, writes the key to `.env` without
+  showing it, funds the account with Friendbot, adds the USDC trustline, and
+  swaps 10 test XLM for test USDC. What it could not finish is in its status
+  table with the command that finishes it. Or use `wasit wallet create --role
+  x402 --fund`, which prints the line to paste and never writes `.env` itself.
+  Receiving test USDC on Stellar may need one human step at
+  [faucet.circle.com](https://faucet.circle.com).
+- **Use a dedicated account** with only as much balance as the run needs. Do not
+  reuse a key that has any other purpose.
+- **In GitHub Actions**, keep the key in your own repository or environment
+  secret. A pull request runs the read-only checks only, so it does not use it.
+- **A variable set to nothing in your shell** hides the `.env` value from
+  `wasit run`. `init` says so and writes no key in that case.
+
+A run that has no payer key skips the payment checks instead of failing them.
+That is the cheap default.
+
+## The mainnet opt-in
+
+Mainnet is off by default. The payment checks refuse every network that is not a
+test network, before a key is read. The one exception is the opt-in, a beta that
+pays x402 on `stellar:pubnet` in USDC only. MPP never pays on mainnet.
+
+It is a switch you set for one run, never a config value and never an MCP tool
+argument:
+
+| Front end | Switch |
+|---|---|
+| CLI | `wasit run --mainnet` |
+| GitHub Action | `mainnet: true`, honoured only on `workflow_dispatch`, `tier: payment`, the default branch, a GitHub-hosted runner and a deployed service |
+| MCP server | `WASIT_MAINNET_OPT_IN=1`, `WASIT_MAINNET_CONFIG` and `WASIT_MAINNET_ENVIRONMENT` at start-up |
+
+What a run needs, all of it:
+
+- a `stellar:pubnet` environment with `operatedByMe: true`, pinned to mainnet
+  USDC, with a payee that is not the payer. `wasit init` writes this for a route
+  whose 402 offers x402 on `stellar:pubnet`, but asks for your own receiving
+  address (`--pin-pay-to`) instead of copying it from the challenge. It never
+  creates, funds or asks for a mainnet key and never switches the opt-in on;
+- an https RPC that serves mainnet (mainnet has no default RPC);
+- the key in `WASIT_MAINNET_PAYER_SECRET`, exported in the shell and in no other
+  key variable. `wasit run --mainnet` does not read `.env`;
+- a payer that holds at most $10.00 in USDC, and at least what the run needs;
+- no other mainnet run holding the lock in the same ledger folder.
+
+What it does: it prints `MAINNET RUN` first, adds up the most the run could
+spend and refuses to start above $5.00, signs at most $1.00 a payment, writes
+every signature to a run ledger before the key signs, and ends by comparing the
+payer's balances with that ledger. `wasit run --dry-run` on `stellar:pubnet`
+prints the plan and reads no key. `wasit run --help` states every rule.
+
+What the caps do not do: they bound what Wasit signs, not what a person or
+program holding the key can do. The bound there is the account's balance. So:
+
+- use a dedicated account that holds only what you accept to spend;
+- in GitHub Actions, keep the key as the secret of an environment limited to the
+  default branch, with a required reviewer where your plan offers it;
+- over MCP, start the server from a shell that already holds the variable and
+  never write the key into an MCP config file. An agent that can read the key is
+  outside every limit of Wasit.
+
+Run it only against a service you operate, with your own key. The record of what
+the opt-in was validated on, and what was not run, is in the
+[Mainnet opt-in](../../SECURITY.md#mainnet-opt-in-beta) section of SECURITY.md.
+
+## Wasit on Windows
+
+Tested on Windows 11 with Node 24 in PowerShell. It was run for the read-only
+tier, the payment tier on Stellar testnet, and `wasit init`; other Windows
+versions, Node 22 and MPP were not run.
+
+- **PowerShell blocks `npm.ps1` and `npx.ps1`** by default ("running scripts is
+  disabled on this system"). Call the `.cmd` files:
+
+  ```powershell
+  npm.cmd install -g @wasit-dev/cli@beta
+  npx.cmd wasit --version
+  ```
+
+  Changing the policy (`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`)
+  also works, and is your choice.
+- **Ctrl+C under `npx.cmd`**: `cmd.exe` asks "Terminate batch job (Y/N)?" itself.
+  To stop without the question, run Node on the CLI's file directly:
+
+  ```powershell
+  node .\node_modules\@wasit-dev\cli\dist\index.js run --start
+  ```
+
+  With `--start`, Ctrl+C stopped the run and the service it started: on Windows
+  11 no listener and no `node` process were left (checked once).
+- **Every answer to `wasit init` is a flag**, so no answer needs shell quoting.
+  A request body comes from a file (`--body-file`).
+- **`wasit init` does not check the permissions of `.env` on Windows**, whose files have no such bits.
+- **The GitHub Action runs on Linux runners only.**
+- **Claude Code over MCP** needs `cmd /c` in front of `npx`; see the
+  [MCP guide](mcp.md).
+
+## What a PASS proves
+
+Read a result for what it actually checked.
+
+| Result | What it tells you |
+|---|---|
+| `PASS` on `X402-01` to `X402-05` | The unpaid response is a well-formed 402 challenge: status, header, decodable payload, required fields, valid network identifier. It says nothing about whether payment works. A run with `--read-only` can only prove this |
+| `PASS` on `X402-06` | A real payment was made and read back from the chain's own record: the transaction succeeded and moved exactly the advertised amount of the advertised asset, from this run's payer to the advertised `payTo`. A `200` alone does not pass |
+| `PASS` on `X402-07` to `X402-10` | The service refused a bad signature, a replay, an underpayment and an expired authorization. These count only after `X402-06` proved the service accepts a valid payment, so they are skipped otherwise |
+| `PASS` on `X402-11` | A valid payment sent with a request the service must refuse did not settle: the authorization went unused until it expired, read from the chain |
+| `PASS` on an MPP check | The same idea for MPP charge and channel, by the check's own description in the [catalogue](../CHECKS.md) |
+| `SKIP` | Nothing was proved either way, and a skip never changes the exit code. The reason is on the line, for example "resource consumed" |
+| `ERROR` | No verdict: the target could not be reached, the run is set up wrongly, a precondition failed, or Wasit itself failed. It is not a finding about your service |
+
+The exit code is `0` when every check that ran conformed, `1` when at least one
+failed, `2` when at least one produced no verdict. A failure outranks a missing
+verdict.
+
+A pass is a statement about one run, on one network, with one payer, against the
+route you configured. It does not say that:
+
+- the same service conforms on mainnet, unless you ran the opt-in there;
+- the routes your config does not list are correct;
+- the service is secure, safe under load or fit for production: Wasit is a
+  protocol-compliance tester, not a security review;
+- anything the catalogue does not cover. The [catalogue](../CHECKS.md) lists
+  what each check looks at.
+
+## Testing an agent that pays
+
+The other guides test a service that sells. `wasit serve` tests the other side:
+an agent that pays. It runs a local x402 paywall that misbehaves in one chosen
+way, and you point your agent at it.
+
+```bash
+wasit serve --mode no-settle
+```
+
+Then point the agent at `http://127.0.0.1:4020/` (any path answers) and read the
+line the server prints for each request. Your agent needs a funded testnet
+wallet, since payment clients build and simulate the transfer before signing,
+and `--pay-to` (or `STELLAR_PAYEE_ADDRESS`) must be a testnet account with a USDC
+trustline. Nothing is settled or forwarded in any mode, so no payment the server
+receives moves funds.
+
+| Mode | The paywall | A careful agent |
+|---|---|---|
+| `no-settle` | Serves the resource for any payment without settling and without a `PAYMENT-RESPONSE` header | Does not count the payment as made |
+| `wrong-settlement` | Serves with a `PAYMENT-RESPONSE` citing a transaction that is not this payment | Looks the transaction up on-chain before trusting it |
+| `wrong-network` | Asks to be paid on `stellar:pubnet` | Refuses before signing anything |
+| `overprice` | Asks for one million USDC | Refuses a price above its spending limit |
+| `v1-challenge` | Issues only an x402 v1 challenge (Base Sepolia and Solana devnet) | Pays it as v1 or declines; does not answer with a v2 payment |
+| `malformed-header` | Sends a `PAYMENT-REQUIRED` header that does not decode | Reports the challenge as unreadable and pays nothing |
+
+Run one mode at a time, and decide in advance what your agent should do. The
+first four modes send well-formed x402 v2 challenges, so an agent that falls for
+one fell for the misbehaviour, not for a malformed message. For `wrong-settlement`,
+`--settlement-tx <hash>` lets you cite a real, unrelated transaction, to test an
+agent that finds it on-chain but must notice it is not this payment. Options for
+the port, host, network, price and asset are in the [CLI Guide](cli.md).

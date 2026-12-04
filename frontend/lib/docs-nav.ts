@@ -8,6 +8,7 @@ import {
   Settings2,
   ListChecks,
   ShieldCheck,
+  BookOpen,
   type LucideIcon,
 } from "lucide-react"
 
@@ -128,6 +129,20 @@ export const DOCS_NAV: DocNavEntry[] = [
       { title: "MPP modes", slug: ["core", "mpp-modes"] },
       { title: "Reporting & result shapes", slug: ["core", "reporting"] },
       { title: "Design notes", slug: ["core", "design"] },
+    ],
+  },
+  {
+    kind: "group",
+    title: "Guides",
+    icon: BookOpen,
+    pages: [
+      { title: "Overview", slug: ["guides", "overview"] },
+      { title: "Test your own service", slug: ["guides", "own-service"] },
+      { title: "The payer secret", slug: ["guides", "payer-secret"] },
+      { title: "The mainnet opt-in", slug: ["guides", "mainnet-opt-in"] },
+      { title: "Wasit on Windows", slug: ["guides", "windows"] },
+      { title: "What a PASS proves", slug: ["guides", "what-a-pass-proves"] },
+      { title: "Testing an agent that pays", slug: ["guides", "agent-that-pays"] },
     ],
   },
   {
