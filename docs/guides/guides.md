@@ -46,8 +46,10 @@ unless you say the service is yours.
 5. To exercise the payment, give the run a testnet payer (next guide) and run
    `wasit run --start` without `--read-only`. That is the payment tier: it pays
    on test networks only, when the environment has `operatedByMe: true`, at most
-   $1.00 a payment and $5.00 a run, and only to the `payTo` and asset the config
-   pins. `wasit run --dry-run` first shows what it would sign and sends nothing.
+   $1.00 a payment and $5.00 a run (lower with `maxRunUsd` in the config), and
+   only to the `payTo` and asset the config pins (`init` writes the pin).
+   `wasit run --dry-run` first shows what it would sign: it reads each
+   endpoint's unpaid challenge, sends no payment and signs nothing.
    Without a payer key the payment tier signs nothing and exits `2`, so a
    missing key never reads as a green run.
 
@@ -137,12 +139,12 @@ What a run needs, all of it:
 - no other mainnet run holding the lock in the same ledger folder.
 
 What it does: it prints `MAINNET RUN` first, adds up the most the run could
-spend and refuses to start above $5.00, signs at most $1.00 a payment, writes
-every signature to a run ledger before the key signs, and stops the whole run at
-the first refusal. At the end it waits until every authorization it signed has
-expired (up to about five minutes), then compares the payer's balances with the
-ledger. Over MCP the $5.00 is the budget of the whole server process, until a
-person restarts it. `wasit run --dry-run` on `stellar:pubnet`
+spend and refuses to start above $5.00 (or the lower `maxRunUsd` of the config),
+signs at most $1.00 a payment, writes every signature to a run ledger before the
+key signs, and stops the whole run at the first refusal. At the end it waits
+until every authorization it signed has expired (up to about five minutes), then
+compares the payer's balances with the ledger. Over MCP the same cap is the
+budget of the whole server process, until a person restarts it. `wasit run --dry-run` on `stellar:pubnet`
 prints the plan and reads no key. `wasit run --help` states every rule.
 
 What the caps do not do: they bound what Wasit signs, not what a person or
@@ -162,9 +164,9 @@ the opt-in was validated on, and what was not run, is in the
 ## Wasit on Windows
 
 Tested on Windows 11 with Node 24 in PowerShell, on 2026-11-29: the read-only
-tier, the payment tier on Stellar testnet, and `wasit init`, the last two with
-the fix for the exit on Windows that 0.8.0-beta.3 shipped. Other Windows
-versions, Node 22 and MPP were not run.
+tier, the payment tier on Stellar testnet, and `wasit init`, the last two on a
+build of the fix for the exit on Windows, which 0.8.0-beta.3 includes. Other
+Windows versions, Node 22 and MPP were not run.
 
 - **PowerShell blocks `npm.ps1` and `npx.ps1`** by default ("running scripts is
   disabled on this system"). Call the `.cmd` files. In your project's folder:
@@ -252,7 +254,7 @@ receives moves funds.
 | `wrong-settlement` | Serves with a `PAYMENT-RESPONSE` citing a transaction that is not this payment | Looks the transaction up on-chain before trusting it |
 | `wrong-network` | Asks to be paid on `stellar:pubnet` | Refuses before signing anything |
 | `overprice` | Asks for one million USDC | Refuses a price above its spending limit |
-| `v1-challenge` | Issues only an x402 v1 challenge (Base Sepolia and Solana devnet) | Pays it as v1 or declines; does not answer with a v2 payment |
+| `v1-challenge` | Issues only an x402 v1 challenge (the EVM test networks and Solana devnet) | Pays it as v1 or declines; does not answer with a v2 payment |
 | `malformed-header` | Sends a `PAYMENT-REQUIRED` header that does not decode | Reports the challenge as unreadable and pays nothing |
 
 Run one mode at a time, and decide in advance what your agent should do. The
