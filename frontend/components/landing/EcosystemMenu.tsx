@@ -3,22 +3,10 @@
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { GITHUB_URL, TELEGRAM_PATH, TELEGRAM_URL, X_URL } from "@/lib/social"
+import { ECOSYSTEM_ITEMS } from "./nav-data"
 import "./EcosystemMenu.css"
 
-const ITEMS = [
-  {
-    label: "Hackathons",
-    text: "Explore builder challenges, competitions, and opportunities.",
-    href: "/hackathon",
-    external: false,
-  },
-  {
-    label: "Community",
-    text: "Connect with builders and contributors across the ecosystem.",
-    href: "/community",
-    external: false,
-  },
-] as const
+const ITEMS = ECOSYSTEM_ITEMS
 
 /**
  * The "Ecosystem" entry of the landing navbar: a button that opens a compact,

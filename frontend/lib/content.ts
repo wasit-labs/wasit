@@ -476,24 +476,6 @@ export function getWhyItExistsMarkdown(): string {
  * job, done for every section rather than three hand-picked ones.
  */
 export function getAboutMarkdown(): string {
-  const readme = readRepoDoc("README.md");
-  const statusSection = extractSection(readme, "Status");
-  if (!statusSection) {
-    throw new Error(
-      'docs: README.md has no "## Status" section anymore — update getAboutMarkdown() in lib/content.ts.'
-    );
-  }
-
-  const status = statusSection
-    .replace(
-      /\(docs\/evidence\/([^)]+)\)/g,
-      "(https://github.com/wasit-dev/wasit/blob/main/docs/evidence/$1)"
-    )
-    .replace(/\(#design-notes\)/g, "(https://github.com/wasit-dev/wasit#design-notes)")
-    .replace(/\[docs\/CHECKS\.md\]\(docs\/CHECKS\.md\)/g, "[Check Catalogue](/docs/checks/overview)")
-    .replace(/\n+---\s*$/, "")
-    .trim();
-
   return `![Wasit Labs](/wasit-labs-logo.svg)
 
 # Introduction
@@ -535,8 +517,6 @@ Both are thin adapters over
 [\`@wasit-dev/core\`](https://www.npmjs.com/package/@wasit-dev/core) — there is
 only one implementation of each check, so a CLI run and an agent's run can
 never disagree about the same target.
-
-${status}
 `;
 }
 

@@ -5,12 +5,13 @@ import { Networks } from "@/components/landing/Networks";
 import { ProductBento } from "@/components/landing/ProductBento";
 import { ProductGlow } from "@/components/landing/ProductGlow";
 import { THEME_SCRIPT, ThemeToggle } from "@/components/landing/ThemeToggle";
-import { Silk } from "@/components/landing/Silk";
+import { WarpGradient } from "@/components/ui/warp-gradient";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 import { Who } from "@/components/landing/Who";
 import { ART_ACTIONS, ART_CLI, ART_MCP, LOGO_SPRITE } from "@/components/landing/art";
 import { DocsSearch } from "@/components/DocsSearch";
 import { EcosystemMenu } from "@/components/landing/EcosystemMenu";
+import { MobileMenu } from "@/components/landing/MobileMenu";
 import { HomeNav } from "@/components/landing/HomeNav";
 import "./landing.css";
 
@@ -73,13 +74,25 @@ export default function Home() {
             <div className="lp-nav-right">
               <DocsSearch />
               <ThemeToggle />
+              <MobileMenu base="" />
             </div>
           </header>
         </HomeNav>
         <div className="lp-top">
         <div aria-hidden="true" className="lp-hero-art">
-          <div className="lp-hero-bg" />
-          <Silk className="lp-silk" />
+          <WarpGradient
+            style={{ zIndex: 0 }}
+            colors={["var(--wg-1)", "var(--wg-2)", "var(--wg-3)", "var(--wg-4)"]}
+            pattern="bands"
+            density={0.4}
+            softness={1}
+            warp={0.8}
+            turbulence={0.2}
+            scale={0.6}
+            rotation={-20}
+            speed={0.5}
+            grain={0.18}
+          />
           <div className="lp-hero-veil" />
         </div>
 
@@ -159,8 +172,19 @@ export default function Home() {
 
         <div className="lp-cta-wrap lp-pad">
           <div className="lp-cta" data-rv="zoom">
-            <div aria-hidden="true" className="lp-cta-bg" />
-            <Silk className="lp-silk lp-silk-cta" />
+            <WarpGradient
+              style={{ zIndex: 0 }}
+              colors={["var(--wg-1)", "var(--wg-2)", "var(--wg-3)", "var(--wg-4)"]}
+              pattern="bands"
+              density={0.4}
+              softness={1}
+              warp={0.8}
+              turbulence={0.2}
+              scale={0.6}
+              rotation={20}
+              speed={0.5}
+              grain={0.18}
+            />
             <div aria-hidden="true" className="lp-cta-veil" />
             <div className="lp-cta-in">
               <h2 className="serif">Run your first check today</h2>

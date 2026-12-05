@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { ClientLogo } from "@/components/ClientLogo";
+import { PlayInView } from "@/components/landing/PlayInView";
 
 /**
  * The product section of the landing page: Wasit as a bento of what it is made
  * of. Each tile holds a small still picture that plays only while the pointer
  * is over the tile (CSS animations under :hover), so the page stays quiet
- * until someone looks at something. The command-line lines and the check names
+ * until someone looks at something. On a phone, which cannot hover, a tile plays while
+ * it is on screen instead (PlayInView adds `is-live`). The command-line lines and the check names
  * are Wasit's real ones; the picture is a sketch, not a recording.
  */
 const ACTION_URL = "https://github.com/wasit-dev/wasit/tree/main/action";
@@ -49,6 +51,7 @@ function Tile({ href, className, title, desc, children, external }: { href: stri
 export function ProductBento() {
   return (
     <div className="lp-pb-grid" data-rv-group>
+      <PlayInView />
       {/* x402: a request is answered 402, pays, and is answered 200. */}
       <Tile href="/docs/checks/x402" className="pb-x402" title="x402" desc="The 402 challenge, the signed payment and the replay.">
         <div className="pb-flow" aria-hidden="true">
