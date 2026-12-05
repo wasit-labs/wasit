@@ -181,20 +181,20 @@ not reuse a key that has any other purpose.
 
 ## Install-time guarantees
 
-What installing and starting Wasit does, as of `0.8.0-beta.3` (npm tag `beta`),
-each with how it was checked. They are statements about what these packages
+What installing and starting Wasit does, as of `0.8.0`, each with how it was
+checked. They are statements about what these packages
 do, not promises about a later version: the section changes when the facts do.
 
 - **No install scripts.** `@wasit-dev/core`, `@wasit-dev/cli` and
   `@wasit-dev/server` declare no `preinstall`, `install` or `postinstall`
-  script, and neither does any package they pull in. Checked on 2026-11-30 on a
-  clean `npm install @wasit-dev/cli@beta @wasit-dev/server@beta` (287 packages):
-  a walk of the installed tree found none, and no package marked for a native build (gypfile). The only
+  script, and neither does any package they pull in. Checked on 2026-12-05 on a
+  clean `npm install` of the three 0.8.0 tarballs packed for this release (286
+  packages): a walk of the installed tree found none, and no package marked for a native build (gypfile). The only
   hook of the three packages is `prepack` in `@wasit-dev/server`, which copies
   `docs/CHECKS.md` when the maintainer builds the package, not when you
   install it.
 - **No telemetry.** Wasit's code has no analytics, tracking or crash reporting
-  (a search of the published code for the usual names found none, 2026-11-30)
+  (a search of the packed 0.8.0 code for the usual names found none, 2026-12-05)
   and sends nothing to us. It contacts the service you point it at; the chain
   endpoints its checks read (the public ones of the test networks by default,
   the RPC you set on mainnet); and, for the key setup of `wasit init` and
@@ -278,9 +278,11 @@ would not appear in that file until it was resolved.
 
 ## Known advisories in a clean install
 
-In 0.8.0-beta.3 (npm tag `beta`), `npm run verify:clean-install` found no
-advisory in a fresh install of all three packages (2026-11-30), as in
-0.8.0-beta.2 (2026-11-28) and 0.8.0-beta.1 (2026-11-20). In 0.8.0-beta.2,
+In 0.8.0, `npm run verify:clean-install` found no advisory in a fresh install
+of all three packages (2026-12-05), as in 0.8.0-beta.3 (2026-11-30),
+0.8.0-beta.2 (2026-11-28) and 0.8.0-beta.1 (2026-11-20). The 0.8.0 install
+holds two majors of `@stellar/stellar-sdk`: 16.4.1 for core and MPP, 17.5.0
+nested under `@x402/stellar` 2.32.0. In 0.8.0-beta.2,
 `npm audit` on an install of `@wasit-dev/cli@beta` and
 `@wasit-dev/server@beta` from npm found none (2026-11-28); an install made
 after `@x402/*` 2.29.0 came out resolves `@x402/core` with `zod` 4.6 and none

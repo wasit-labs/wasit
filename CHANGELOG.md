@@ -2,6 +2,63 @@
 
 All notable changes to Wasit are recorded here. Versions follow [Semantic Versioning](https://semver.org/): patch releases are fixes, minor releases add checks or features without breaking existing usage, major releases break something.
 
+## [0.8.0] - 2026-12-05
+
+The release of the three pre-releases below, with what was added since
+0.8.0-beta.3. Coming from 0.7.0, read the sections of 0.8.0-beta.1,
+0.8.0-beta.2 and 0.8.0-beta.3 too: they are part of this release, and each
+says where results can change on upgrade. npm's `latest` tag moves from 0.7.0
+to 0.8.0.
+
+**Added.**
+- `wasit demo`: starts three small paywalls on the loopback address (one
+  conformant, one whose challenge header cannot be decoded, one that sends an
+  x402 version 1 challenge), runs the read-only x402 checks against each and
+  prints them as `wasit test` does. No wallet, key or project; no `.env` is
+  read, nothing is paid or signed, nothing leaves the machine, and its exit
+  code is 0 whatever the checks say.
+- `wasit init` writes a route that offers x402 on `stellar:pubnet` only (or
+  chosen with `--network stellar:pubnet`): the environment for the read-only
+  checks and, when the pin can be written, for the capped mainnet opt-in. It
+  does not copy the receiving address from the challenge: it asks for the
+  builder's own (`--pin-pay-to`, or a question at a terminal) and writes the
+  pin only when the two are the same and the asset is Circle's USDC; when they
+  differ it stops and shows both, and writes nothing. It never creates, funds,
+  reads or asks for a mainnet key, never writes `WASIT_MAINNET_PAYER_SECRET`
+  and never switches the opt-in on. MPP is never written on mainnet: the
+  chooser and the config writer both refuse it.
+- A CycloneDX 1.5 SBOM on the GitHub release, two files: the tree a clean
+  install of the three packages resolves, and the tree the GitHub Action
+  installs from the lockfile. `npm run sbom` writes them and checks each
+  against `npm ls`; CI runs it after the clean install.
+
+**Changed.**
+- The MCP server's README pins the version in every example
+  (`npx -y @wasit-dev/server@0.8.0`): without one, `npx` runs whatever npm tags
+  `latest` on the day the client starts the server.
+- SECURITY.md has a section on what installing and starting Wasit does, each
+  statement with how it was checked, and its key handling rule now says that
+  `wasit test`, `wasit mpp-charge` and `wasit mpp-channel` accept
+  `--payer-key` and `--commitment-key`, and which commands load a `.env`.
+- The READMEs describe 0.8.0.
+
+**Run before this release.** On the release build (2026-12-05): the offline
+tests, command line 503, core 1270, server 63, Action 210, and the type check
+of the three packages; `npm run verify:clean-install` on the three packed
+tarballs: version 0.8.0, the MCP handshake, no advisory, and no install script
+in the 286 packages a clean install of them holds. `wasit init` against a local
+paywall that asks for USDC on `stellar:pubnet` (`wasit serve --mode
+wrong-network`, which never settles): without `--pin-pay-to`, with another
+address and with a value that is not an address, it refused with exit 2 and
+wrote nothing; with the advertised address it wrote the environment with its
+pin, and a value set in `WASIT_MAINNET_PAYER_SECRET` reached no file and no
+line. On that config `wasit run --read-only` passed `X402-01` to `05`,
+`wasit run --dry-run` printed the plan without reading a key, and `wasit run`
+without `--mainnet` stopped with exit 2, nothing started, sent or signed. No
+file that signs, pays or reads a settlement changed after 0.8.0-beta.3: the
+changed sources are `wasit demo`, `wasit init`, the config writer and the route
+reader. The runs with payments of 0.8.0-beta.3 are listed under it.
+
 ## [0.8.0-beta.3] - 2026-11-30
 
 This pre-release fixes what a fresh install of 0.8.0-beta.2 (and of 0.7.0)
