@@ -157,9 +157,10 @@ program holding the key can do. The bound there is the account's balance. So:
   never write the key into an MCP config file. An agent that can read the key is
   outside every limit of Wasit.
 
-Run it only against a service you operate, with your own key. The record of what
-the opt-in was validated on, and what was not run, is in the
-[Mainnet opt-in](../../SECURITY.md#mainnet-opt-in-beta) section of SECURITY.md.
+Run it only against a service you operate, with your own key. The rules of the
+opt-in are in the [Mainnet opt-in](../../SECURITY.md#mainnet-opt-in-beta) section
+of SECURITY.md. The record of what it was validated on, and what was not run, is
+under [Testnet by default](../../SECURITY.md#testnet-by-default).
 
 ## Wasit on Windows
 
