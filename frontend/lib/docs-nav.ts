@@ -8,6 +8,7 @@ import {
   Settings2,
   ListChecks,
   ShieldCheck,
+  BookOpen,
   type LucideIcon,
 } from "lucide-react"
 
@@ -91,6 +92,10 @@ export const DOCS_NAV: DocNavEntry[] = [
     icon: SquareTerminal,
     pages: [
       { title: "Overview", slug: ["cli", "overview"] },
+      { title: "Demo", slug: ["cli", "demo"] },
+      { title: "Init", slug: ["cli", "init"] },
+      { title: "Run", slug: ["cli", "run"] },
+      { title: "CI report", slug: ["cli", "ci-report"] },
       { title: "Interactive mode", slug: ["cli", "interactive"] },
       { title: "Wallet setup", slug: ["cli", "wallet"] },
       { title: "Exit codes", slug: ["cli", "exit-codes"] },
@@ -131,10 +136,25 @@ export const DOCS_NAV: DocNavEntry[] = [
   },
   {
     kind: "group",
+    title: "Guides",
+    icon: BookOpen,
+    pages: [
+      { title: "Overview", slug: ["guides", "overview"] },
+      { title: "Test your own service", slug: ["guides", "own-service"] },
+      { title: "The payer secret", slug: ["guides", "payer-secret"] },
+      { title: "The mainnet opt-in (beta)", slug: ["guides", "mainnet-opt-in"] },
+      { title: "Wasit on Windows", slug: ["guides", "windows"] },
+      { title: "What a PASS proves", slug: ["guides", "what-a-pass-proves"] },
+      { title: "Testing an agent that pays", slug: ["guides", "agent-that-pays"] },
+    ],
+  },
+  {
+    kind: "group",
     title: "Configuration",
     icon: Settings2,
     pages: [
       { title: "Overview", slug: ["configuration", "overview"] },
+      { title: "The config file", slug: ["configuration", "config-file"] },
       { title: "What each check needs", slug: ["configuration", "check-requirements"] },
       { title: "Networks", slug: ["configuration", "networks"] },
       { title: "Getting testnet keys", slug: ["configuration", "testnet-keys"] },

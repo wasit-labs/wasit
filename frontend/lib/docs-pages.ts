@@ -32,17 +32,20 @@ compile, no native dependency, and no service to run.
 
 - **Node.js 22 or newer.** All three packages declare \`"node": ">=22"\`.
 - **npm**, which ships with Node.
-- **macOS, Linux, or Windows.** Nothing in Wasit is platform-specific.
+- **macOS, Linux, or Windows.** On Windows, PowerShell blocks \`npm.ps1\`
+  and \`npx.ps1\` by default: see [Wasit on Windows](/docs/guides/windows).
+  The GitHub Action runs on Linux runners.
 
 Continuous integration builds and tests on Node 22 and Node 24. Node 26
 works too — the full build, typecheck and test suite has been run on it.
 
 > **Note** — Wasit is built for testnets: Stellar testnet by default, and
 > Base Sepolia, Ethereum Sepolia and Solana devnet for the x402 payment
-> checks. The one mainnet it can pay on is Stellar's, and only when you
-> name \`stellar:pubnet\` and pass your own \`--rpc-url\`: there is no
-> default endpoint for it, so it cannot be reached by accident. Do not do
-> this; see the [Security Policy](/docs/security/overview).
+> checks. A payment on any other network is refused before a key is read,
+> with one exception: the mainnet opt-in (beta), which pays x402 on Stellar
+> mainnet in USDC, only when you switch it on for one run and every rule
+> holds. See [The mainnet opt-in](/docs/guides/mainnet-opt-in) and the
+> [Security Policy](/docs/security/mainnet-opt-in).
 
 ## A testnet account
 
@@ -76,17 +79,18 @@ cannot run it at all.
 
 | Client | Works with Wasit |
 | --- | --- |
-| Claude Code | Verified — exact \`claude mcp add\` command in the [MCP Guide](/docs/mcp/overview) |
-| Claude Desktop | Verified — config file snippet in the [MCP Guide](/docs/mcp/overview) |
-| VS Code (GitHub Copilot) | Compatible, not yet verified — supports local stdio servers |
-| Cursor | Compatible, not yet verified — supports local stdio servers |
+| Claude Code | Run end to end — exact \`claude mcp add\` command in the [MCP Guide](/docs/mcp/overview) |
+| GitHub Copilot CLI | Run end to end (1.0.91) — command in the [MCP Guide](/docs/mcp/overview) |
+| VS Code (GitHub Copilot agent mode) | Run end to end (VS Code 1.140, 3 October 2026) — \`.vscode/mcp.json\` in the [MCP Guide](/docs/mcp/overview) |
+| Claude Desktop | Compatible, no run recorded — config file snippet in the [MCP Guide](/docs/mcp/overview) |
+| Cursor, Codex | Compatible, no run recorded — configs follow each client's own documentation |
 | ChatGPT | **Not compatible** — its connectors are remote HTTP only |
 
-> **Note** — "Verified" means the exact steps in the MCP Guide were run
-> against this package. "Compatible, not yet verified" means the client
-> documents support for local stdio MCP servers, which is all Wasit
-> needs, but nobody has run it there yet. If you do, the repo would
-> welcome the report.
+> **Note** — "Run end to end" means the client ran Wasit's MCP server
+> against the bundled fixtures, the payment checks included, as the MCP
+> Guide records. "Compatible, no run recorded" means the client documents
+> support for local stdio MCP servers, which is all Wasit needs, but no
+> run of it is on record. If you do, the repo would welcome the report.
 
 The CLI needs none of this. Only the MCP server does.
 `;
@@ -146,7 +150,7 @@ outranks a missing one.
 npx @wasit-dev/cli checks
 \`\`\`
 
-Lists all sixteen checks with the subcommand that runs each, and flags
+Lists all seventeen checks with the subcommand that runs each, and flags
 the ones that are negative, destructive, or spend funds. It contacts
 nothing.
 
@@ -162,6 +166,12 @@ channel suite. If you only need the read-only checks, [Try it in one
 command](/docs/start/try-it) is the whole story and you can stop there.
 
 Three steps: install the CLI, generate testnet keys, fund them.
+
+> **Note** — testing a service of your own on Stellar testnet?
+> \`wasit init --url <your paid route> --operated-by-me --setup-keys\` writes
+> the config, makes the key, funds it and gets it test USDC in one command:
+> see [Test your own service](/docs/guides/own-service). This page is the
+> manual route, and the one for the single-URL commands.
 
 ## Install the CLI
 
@@ -327,12 +337,16 @@ documents every exported function and result shape.
 
 ## The MCP server
 
-Not installed by hand. The client launches it, usually through \`npx\`, so
-it stays up to date without a global install:
+Not installed by hand. The client launches it through \`npx\`, at the
+version its config names, with no global install:
 
 \`\`\`bash
-npx -y @wasit-dev/server
+npx -y @wasit-dev/server@0.8.0
 \`\`\`
+
+Keep the version in the config. Without it, \`npx\` runs whatever npm tags
+\`latest\` on the day the client starts the server; with it, an upgrade
+happens when you change the number.
 
 The [MCP Guide](/docs/mcp/overview) has the exact registration command for
 Claude Code and the config file for Claude Desktop.
@@ -365,7 +379,7 @@ Copy-Item .env.example .env
 
 ## Run the checks against your own fixtures
 
-Three fixture servers ship with the repo — real servers built on the
+Fixture servers ship with the repo — real servers built on the
 official SDKs, not mocks. Each runs in its own terminal:
 
 \`\`\`bash
@@ -418,7 +432,7 @@ where it went.
 wasit checks
 \`\`\`
 
-Contacts nothing and needs no keys. If this prints sixteen checks, the
+Contacts nothing and needs no keys. If this prints seventeen checks, the
 install is sound and the problem in any later failure is configuration or
 the target, not Wasit.
 

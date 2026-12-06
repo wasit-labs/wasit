@@ -5,10 +5,18 @@ Protocol, so an agent can run a compliance check and read the result as
 structured data.
 
 Transport is stdio. As of `@wasit-dev/server@0.1.0` the package is published on
-npm, so no local checkout is required to run it — `npx @wasit-dev/server`
+npm, so no local checkout is required to run it — `npx -y @wasit-dev/server@0.8.0`
 downloads and runs the binary on demand. A local checkout still works the same
 way (`node packages/server/dist/index.js`) and is only needed if you're
 developing Wasit itself.
+
+**Every example pins the version.** They name `@wasit-dev/server@0.8.0`, the
+release this guide was written for. Without a version, `npx` runs whatever npm
+tags `latest` on the day the client starts the server, so a new release would
+run in your agent without you choosing it. With the version in the config, an
+upgrade happens when you change the number. `npm view @wasit-dev/server version`
+shows the newest release; read its entry in the
+[changelog](../../CHANGELOG.md) before you move to it.
 
 ## Claude Code & Claude Desktop
 
@@ -23,7 +31,7 @@ claude mcp add --transport stdio wasit \
   --env STELLAR_PRIVATE_KEY=S... \
   --env MPP_PAYER_SECRET=S... \
   --env COMMITMENT_SECRET_HEX=... \
-  -- npx -y @wasit-dev/server
+  -- npx -y @wasit-dev/server@0.8.0
 ```
 
 This registers the server at `local` scope (current project only). Add
@@ -40,7 +48,7 @@ The quickest safe start needs no keys and settles nothing. Register the server
 without any `--env`:
 
 ```bash
-claude mcp add --transport stdio wasit -- npx -y @wasit-dev/server
+claude mcp add --transport stdio wasit -- npx -y @wasit-dev/server@0.8.0
 ```
 
 Then ask Claude Code to run only the read-only checks, for example "run
@@ -57,7 +65,7 @@ server. In Windows PowerShell 5.1 the bare `--` is swallowed, so `-y` reaches
 separator:
 
 ```powershell
-claude mcp add --transport stdio wasit '--' cmd /c npx -y @wasit-dev/server
+claude mcp add --transport stdio wasit '--' cmd /c npx -y @wasit-dev/server@0.8.0
 ```
 
 A user reported this working on Windows 11 with PowerShell 5.1, Claude Code
@@ -78,7 +86,7 @@ Add a `wasit` entry under `mcpServers`:
   "mcpServers": {
     "wasit": {
       "command": "npx",
-      "args": ["-y", "@wasit-dev/server"],
+      "args": ["-y", "@wasit-dev/server@0.8.0"],
       "env": {
         "MPP_STELLAR_NETWORK": "stellar:testnet",
         "STELLAR_PRIVATE_KEY": "S...",
@@ -113,7 +121,7 @@ In `~/.codex/config.toml`, or `.codex/config.toml` for one project:
 ```toml
 [mcp_servers.wasit]
 command = "npx"
-args = ["-y", "@wasit-dev/server"]
+args = ["-y", "@wasit-dev/server@0.8.0"]
 env_vars = ["STELLAR_PRIVATE_KEY", "MPP_PAYER_SECRET", "COMMITMENT_SECRET_HEX"]
 
 [mcp_servers.wasit.env]
@@ -122,7 +130,7 @@ MPP_STELLAR_NETWORK = "stellar:testnet"
 
 `env_vars` forwards those variables from the shell Codex was started in, so
 export them first (`set -a; source .env; set +a`). For the read-only checks
-alone, `codex mcp add wasit -- npx -y @wasit-dev/server` is enough. Check it
+alone, `codex mcp add wasit -- npx -y @wasit-dev/server@0.8.0` is enough. Check it
 with `codex mcp list`.
 
 ### Cursor
@@ -135,7 +143,7 @@ project:
   "mcpServers": {
     "wasit": {
       "command": "npx",
-      "args": ["-y", "@wasit-dev/server"],
+      "args": ["-y", "@wasit-dev/server@0.8.0"],
       "envFile": "${workspaceFolder}/.env"
     }
   }
@@ -156,7 +164,7 @@ For Copilot's agent mode, in `.vscode/mcp.json`. The top-level key is
     "wasit": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@wasit-dev/server"],
+      "args": ["-y", "@wasit-dev/server@0.8.0"],
       "envFile": "${workspaceFolder}/.env"
     }
   }
@@ -183,7 +191,7 @@ copilot mcp add wasit \
   --env STELLAR_PRIVATE_KEY=S... \
   --env MPP_PAYER_SECRET=S... \
   --env COMMITMENT_SECRET_HEX=... \
-  -- npx -y @wasit-dev/server
+  -- npx -y @wasit-dev/server@0.8.0
 ```
 
 By hand, the entry goes under `mcpServers` with `"type": "local"`, the same
@@ -198,7 +206,7 @@ of every config file: `set -a; source .env; set +a`, then `copilot`.
 ### Other clients
 
 Any MCP client that runs stdio servers takes the same three things: `command`
-set to `npx`, `args` set to `["-y", "@wasit-dev/server"]`, and the environment
+set to `npx`, `args` set to `["-y", "@wasit-dev/server@0.8.0"]`, and the environment
 variables `MPP_STELLAR_NETWORK`, `STELLAR_PRIVATE_KEY`, `MPP_PAYER_SECRET` and
 `COMMITMENT_SECRET_HEX`, plus `EVM_PRIVATE_KEY` for x402 payment checks on Base
 Sepolia (`network: "eip155:84532"`) or Ethereum Sepolia (`"eip155:11155111"`), and
@@ -228,6 +236,7 @@ their owners, shown only to say which client a configuration is for.
 | `wasit_mpp_charge_test` | `MPP-01` | Settles a real payment every call |
 | `wasit_mpp_channel_test` | `MPP-10`–`12`, `14` | Free |
 | `wasit_mpp_channel_test_with_close` | + `MPP-13` | **Destroys a channel** |
+| `wasit_x402_mainnet_test` | `X402-01`–`10`, and `X402-11` for an endpoint with a `reject` case, on Stellar mainnet | **Real funds** (beta): at most $1.00 a payment and $5.00 for the whole server process |
 
 The fourth is registered **only** when the server is started with
 `WASIT_ALLOW_DESTRUCTIVE=1` or `--allow-destructive`. Without that opt-in it
@@ -235,11 +244,24 @@ does not appear in `tools/list` at all. Set it as an extra `--env
 WASIT_ALLOW_DESTRUCTIVE=1` (Claude Code) or `"env"` entry (Claude Desktop) if
 you intend to use it — otherwise leave it out, which is the safer default.
 
+The fifth is registered **only** when the server is started with all three of
+`WASIT_MAINNET_OPT_IN=1`, `WASIT_MAINNET_CONFIG` (an absolute path to a
+`wasit.config.json`) and `WASIT_MAINNET_ENVIRONMENT` (one environment of it),
+and every rule of the opt-in holds; otherwise the server does not start. The
+config is read once, at start-up. The tool's only argument is the name of an
+x402 endpoint of that environment: the agent gives no URL, network, payee,
+amount or RPC. This is the weakest of the three mainnet switches: read
+[The mainnet opt-in](guides.md#the-mainnet-opt-in) before you use it, and never
+write `WASIT_MAINNET_PAYER_SECRET` into a client's config file.
+
+Started with `WASIT_RPC_URL`, the server reads the chain through that RPC on
+every call and refuses an `rpcUrl` argument.
+
 Verify which tools a configuration exposes:
 
 ```bash
 echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' \
-  | npx -y @wasit-dev/server \
+  | npx -y @wasit-dev/server@0.8.0 \
   | python3 -c "import sys,json; print([t['name'] for t in json.load(sys.stdin)['result']['tools']])"
 ```
 
@@ -252,7 +274,9 @@ Its optional `rpcUrl`, like the CLI's `--rpc-url`, overrides the Soroban RPC
 endpoint `X402-06` reads to verify the settlement on-chain. Its optional
 `readOnly` (a boolean) skips the payment checks `X402-06` to `10` even when a
 payer key is set: it is the safe way to try Wasit on a service you have not
-tested before.
+tested before. Its `network` is a test network: on any other,
+`stellar:pubnet` included, the payment checks stop before anything is signed.
+`X402-11` needs the `reject` case of a config endpoint, so this tool skips it.
 
 ## Resource
 

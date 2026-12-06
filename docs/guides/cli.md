@@ -15,6 +15,176 @@ npx @wasit-dev/cli <subcommand> [options]
 Every subcommand also has its own `--help`, with worked examples and cost
 notes: `wasit <subcommand> --help`.
 
+For a service of your own, the path is `wasit init` to write a
+`wasit.config.json` from the route, then `wasit run` to test every endpoint in
+it; [Test your own service](guides.md#test-your-own-service) walks through it.
+`wasit test`, `wasit mpp-charge` and `wasit mpp-channel` test one URL, with no
+config.
+
+## Demo
+
+```bash
+wasit demo
+```
+
+No wallet, key or project needed. It starts three small paywalls on this
+machine (one conformant, one whose challenge header cannot be decoded, one that
+sends x402 version 1), runs the read-only x402 checks (`X402-01` to `X402-05`)
+against each, prints the results as `wasit test` does, and stops them. Nothing
+is paid or signed, no `.env` or project is read, and nothing leaves the
+machine. It always exits `0`: the demo shows what the output looks like, it is
+not a verdict on anything.
+
+## Init
+
+```bash
+wasit init --url <paid route> --operated-by-me [options]
+```
+
+Writes a `wasit.config.json` for one paid route of a service you operate, from
+one unpaid request to the route. Without `--operated-by-me` nothing is written.
+At a terminal, `init` asks for what you leave out. The file is described under
+[The config file](configuration.md#the-config-file).
+
+| Option | Default | Notes |
+|---|---|---|
+| `--url <url>` | asked at a terminal | One paid route, e.g. `http://127.0.0.1:3000/api/weather` |
+| `--operated-by-me` | off | Confirms that you operate the service. Without it nothing is written |
+| `--name <name>` | the last part of the path | The endpoint's name |
+| `--method <method>` | `GET` | The route's HTTP method |
+| `--body-file <file>` | — | A JSON file with the request body, written into the config as a JSON value (not with `GET`) |
+| `--network <id>` | `stellar:testnet` | Chooses among the networks the route offers: a test network, or `stellar:pubnet` (x402 only). With `--no-read`, the network written |
+| `--pin-pay-to <address>` | asked at a terminal | Stellar mainnet: your own receiving address (`G...` or `C...`). The pin is written only when it is the one the route advertises |
+| `--protocol <name>` | — | Chooses among the protocols the route offers: `x402`, `mpp-charge` or `mpp-channel` |
+| `--no-read` | off | Asks the route nothing: writes it as x402 from the flags alone |
+| `--env <name>` | `local`, for a URL on this machine | The environment's name |
+| `--start <command>` | — | The command that starts the service, for `wasit run --start` |
+| `--ready-url <url>` | the route's URL | With `--start`: the address on this machine to wait for |
+| `--ready-timeout <seconds>` | `60` | With `--start`: how long to wait, 1 to 600 |
+| `--reject-header <header>` | — | A header of the request the route must refuse (`X402-11`), as `"Name: value"`. Repeatable |
+| `--reject-body-file <file>` | — | A JSON file with the body of the request the route must refuse (`X402-11`) |
+| `--reject-note <text>` | — | One line on why the route must refuse that request |
+| `--config <path>` | `wasit.config.json` | The config file |
+| `--force` | off | Replaces the config file instead of adding the endpoint to it |
+| `--setup-keys`, `--no-setup-keys` | asked at a terminal | Stellar testnet: set up the key the route's payment checks read, in `.env` (below); or do not, and do not ask |
+
+`init` sends the route one unpaid request (its method and body, and the
+`WASIT_HEADER_*` headers `wasit run` sends), follows at most one redirect inside
+its origin, and pays and signs nothing. The 402 tells x402 from MPP and gives
+the protocol, the network, the receiving address and asset (pinned) and an MPP
+channel. A route that answers 200, 500 or 503, or does not answer, writes
+nothing. A URL whose query has a parameter named like a credential (`api_key`,
+`token`, `sig`) is refused, and a header of the route is never written: send a
+credential in a `WASIT_HEADER_<NAME>` variable. An existing config gets one
+more endpoint and is never overwritten (`--force` replaces it); a route the
+config already has exactly as given, in the same environment, is left as it
+is, so `init` can run again. After writing, `init` prints what it read from
+your service, what you gave, what it filled in by default and what it did not
+read, then the next command.
+
+**Key setup** (Stellar testnet only; `--setup-keys`, or a yes at a terminal),
+after the config is written. It first checks that git will not commit `.env`:
+when git does not ignore it, `.env` is added to `.gitignore`, or no key is
+written. A key already set is kept and its account only read. Otherwise `init`
+makes a testnet key (`STELLAR_PRIVATE_KEY` for x402, `MPP_PAYER_SECRET` for an
+MPP charge), adds it to `.env` without showing the secret, funds it with
+Friendbot, swaps 10 test XLM for test USDC on the public test exchange, and
+prints a status table with the command that finishes any step it could not.
+For an MPP channel it makes no key: `COMMITMENT_SECRET_HEX` must be the key the
+channel was opened with. On other test networks it names the variable and the
+faucet. The key setup never changes the exit code.
+
+**Stellar mainnet.** For a route that offers x402 on `stellar:pubnet`, `init`
+writes the environment for the read-only checks and, when the pin can be
+written, for the capped opt-in. It does not copy the receiving address from the
+route: it asks for yours (`--pin-pay-to`) and writes the pin only when the two
+are the same and the asset is Circle's USDC; when they differ it stops and
+shows both. It never creates, funds, reads or asks for a mainnet key and never
+switches the opt-in on. MPP is never written on mainnet. See
+[The mainnet opt-in](guides.md#the-mainnet-opt-in).
+
+Exit codes: `0` the config has the route (written now, or already there as
+given); `2` `init` refused, and nothing was written.
+
+## Run
+
+```bash
+wasit run [--read-only | --dry-run] [options]
+```
+
+Runs the endpoints of a `wasit.config.json` and writes one report. It has three
+tiers:
+
+- **`--read-only`**: the unpaid challenge checks, `X402-01` to `X402-05`. No
+  key, no payment, no signature.
+- **`--dry-run`**: prints what the payment checks would sign: per endpoint the
+  payee, the asset, the amount of each signature and the worst case, against
+  the caps. It reads each x402 endpoint's unpaid challenge, and on
+  `stellar:testnet` each MPP charge endpoint's; it uses no key, sends no
+  payment and signs nothing. Exit `2` when a paying run would be refused.
+- **Neither**: the payment tier, on test networks, when the environment has
+  `operatedByMe: true`: at most $1.00 a payment and $5.00 a run (lower with
+  `maxRunUsd`), and only the pinned `payTo` and asset when the config pins them.
+
+| Option | Default | Notes |
+|---|---|---|
+| `--config <path>` | `wasit.config.json` | The config file |
+| `--env <name>` | `defaultEnvironment`, else the only one | The environment to run |
+| `--endpoint <name>` | every endpoint | Runs only this endpoint, by name. Repeatable |
+| `--read-only` | off | The free tier above |
+| `--dry-run` | off | The plan above. Not with `--read-only` |
+| `--json` | off | Prints the report as JSON instead of text |
+| `--out <file>` | — | Writes the JSON report to this file as well |
+| `--start` | off | Runs `service.start` from the config, waits for `service.ready`, runs, and stops the service afterwards. The service does not receive Wasit's key variables, header variables or `WASIT_RPC_URL` |
+| `--start-if-local` | off | Like `--start`, but only when `service.start` is set and the environment is on this machine; otherwise the configured `baseUrl` is read as it is, which is how a deployed endpoint is checked. Not with `--start` |
+| `--baseline <file>` | — | The report of the default branch: an endpoint graded there that is unsupported or without a verdict now is a regression (exit `1`), unless this run's tier skipped every check of it |
+| `--mainnet` | off | The mainnet opt-in (beta): pays real USDC on `stellar:pubnet`, x402 only, when every rule holds. See [The mainnet opt-in](guides.md#the-mainnet-opt-in). Not with `--read-only` |
+| `--ledger-dir <dir>` | the working directory | With `--mainnet`: the folder of the run ledger and of the lock that keeps a second mainnet run from starting beside it |
+
+The x402 payment checks read the network's payer key (`STELLAR_PRIVATE_KEY`,
+`EVM_PRIVATE_KEY` or `SVM_PRIVATE_KEY`). `X402-11` runs for an endpoint with a
+`reject` case, on Stellar. MPP endpoints are paid on `stellar:testnet` only:
+`MPP-01` with `MPP_PAYER_SECRET`, planned from its unpaid challenge and held to
+the same caps in the same budget as x402; `MPP-10`, `11`, `12` and `14` with
+`COMMITMENT_SECRET_HEX`, whose off-chain commitments are not charged to the cap.
+`MPP-13` is never run by `wasit run`. The network and the channel come from the config:
+`MPP_STELLAR_NETWORK` and `CHANNEL_CONTRACT` are not read. An MPP endpoint is
+sent a plain `GET`.
+
+In GitHub Actions the payment tier pays only on a push to the default branch, a
+schedule and `workflow_dispatch`; a pull request runs the read-only checks, and
+a payer key set on a run that may not pay is refused before the service starts.
+In another CI (`CI` set, not GitHub Actions) the payment tier is refused with
+exit `2`: use `--read-only` there, with no payer key in the job. In CI, and with
+`--mainnet`, `wasit run` does not read `.env`.
+
+| Code | Meaning |
+|---|---|
+| `0` | Every graded endpoint conforms, and at least one was graded |
+| `1` | An endpoint does not conform, or one graded on the baseline is not graded now |
+| `2` | No verdict: nothing could be graded, a check could not run, the config or the service could not be used, or the payment tier was asked for and did not pay (no payer key, or `operatedByMe` not true) |
+
+## CI report
+
+```bash
+wasit ci-report --report wasit-report.json [options]
+```
+
+Writes the pull request comment and the job summary from the report of
+`wasit run --json --out`. The GitHub Action runs it for you; outside the Action
+you need it only to build the same comment yourself. It never reads `.env`.
+
+| Option | Default | Notes |
+|---|---|---|
+| `--report <file>` | — | The report written by `wasit run --json --out` |
+| `--baseline <file>` | — | The baseline of the default branch, for "Changed since main" and the recent failures |
+| `--comment <file>` | `comment.md` | Where the comment goes |
+| `--summary <file>` | `$GITHUB_STEP_SUMMARY` | The job summary file, appended to |
+| `--baseline-out <file>` | — | Writes the next baseline: this report with its history. For a run on the default branch |
+| `--history <file>` | — | The baseline file of the newest completed run on the default branch, failed or not: the recent failures are counted from its history |
+| `--baseline-run <id>` | — | The id of the run the baseline came from, named in the comment |
+| `--check-run <file>` | — | Writes the check run's title, summary and conclusion here, as JSON |
+
 ## Interactive mode
 
 Running `wasit` with no subcommand at all, in a real terminal, opens a small
@@ -34,7 +204,7 @@ Each action reuses the same environment-variable defaults as the matching
 subcommand below.
 
 This is deliberately narrower than the subcommands themselves: no
-`X402-06`–`10` payment checks, no `--allow-destructive`, no header/method/body
+`X402-06`–`11` payment checks, no `--allow-destructive`, no header/method/body
 overrides, no `--json`. Anything past "run the safe default checks and read
 the result" still goes through the direct subcommand — `wasit test
 --payer-key ...`, `wasit mpp-channel --allow-destructive ...`, and so on. MPP
@@ -121,6 +291,8 @@ shows the configured payer's USDC balance of the SDK's default asset, and exits
 
 ## Exit codes
 
+For `wasit test`, `wasit mpp-charge` and `wasit mpp-channel`:
+
 | Code | Meaning |
 |---|---|
 | `0` | Every check that ran conformed |
@@ -128,8 +300,10 @@ shows the configured payer's USDC balance of the SDK's default asset, and exits
 | `2` | At least one check produced no verdict |
 
 A run with both a failure and an error exits `1`: a real finding outranks a
-missing one. Skipped checks never affect the exit code — a skipped check is
-neither a pass nor a defect.
+missing one. Skipped checks never affect the exit code of these three — a
+skipped check is neither a pass nor a defect. `wasit run` grades endpoints and
+has its own codes, under [Run](cli.md#run): a run in which nothing could be
+graded, or a payment tier that did not pay, exits `2` there.
 
 An `ERROR` line names why no verdict was reached, in parentheses:
 
@@ -169,9 +343,9 @@ wasit test --target <url> [options]
 | Option | Default | Notes |
 |---|---|---|
 | `--target <url>` | required | Must include the scheme |
-| `--network <id>` | `stellar:testnet` | Network the payment checks pay on: `stellar:testnet`, `stellar:pubnet`, `eip155:84532` (Base Sepolia), `eip155:11155111` (Ethereum Sepolia) or `solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1` (Solana devnet). `X402-01`–`05` apply to a challenge on any chain |
-| `--payer-key <key>` | `STELLAR_PRIVATE_KEY`, `EVM_PRIVATE_KEY` on Base or Ethereum Sepolia, or `SVM_PRIVATE_KEY` on Solana devnet | A Stellar secret (`S...`), an EVM private key (`0x` + 64 hex), or a Solana keypair (base58 of its 64 bytes) |
-| `--rpc-url <url>` | the network's default | RPC used to verify `X402-06`'s settlement: Soroban RPC on Stellar, required for pubnet; JSON-RPC on Base Sepolia (default `https://sepolia.base.org`), Ethereum Sepolia (default `https://11155111.rpc.thirdweb.com`, viem's) and Solana devnet (default `https://api.devnet.solana.com`) |
+| `--network <id>` | `stellar:testnet` | Network the payment checks pay on: `stellar:testnet`, `eip155:84532` (Base Sepolia), `eip155:11155111` (Ethereum Sepolia) or `solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1` (Solana devnet). Test networks only: on any other network, `stellar:pubnet` included, the payment checks stop before anything is signed. `X402-01`–`05` apply to a challenge on any chain |
+| `--payer-key <key>` | `STELLAR_PRIVATE_KEY`, `EVM_PRIVATE_KEY` on Base or Ethereum Sepolia, or `SVM_PRIVATE_KEY` on Solana devnet | A Stellar secret (`S...`), an EVM private key (`0x` + 64 hex), or a Solana keypair (base58 of its 64 bytes). A key on the command line stays in your shell history: prefer the variable |
+| `--rpc-url <url>` | the network's default | RPC used to verify `X402-06`'s settlement: Soroban RPC on Stellar; JSON-RPC on Base Sepolia (default `https://sepolia.base.org`), Ethereum Sepolia (default `https://11155111.rpc.thirdweb.com`, viem's) and Solana devnet (default `https://api.devnet.solana.com`) |
 | `--method <verb>` | `GET` | HTTP method the paid endpoint uses. Endpoints that compute something usually take `POST` |
 | `--body <json>` | — | Request body, sent verbatim; implies `Content-Type: application/json` |
 | `--header <name:value>` | — | Extra request header the endpoint needs before it will issue a challenge. Repeatable |
@@ -180,7 +354,9 @@ wasit test --target <url> [options]
 
 Without a payer key the payment checks are skipped automatically, so the default
 posture costs nothing. When they do run, **`X402-06` settles a real payment and
-`X402-07` attempts one.**
+`X402-07` to `X402-10` send payments the target must refuse.** `X402-11` is
+skipped here: it needs the `reject` case of a `wasit.config.json` endpoint,
+which only `wasit run` reads.
 
 ## MPP Charge Mode
 
@@ -192,8 +368,8 @@ wasit mpp-charge --target <url> [options]
 |---|---|---|
 | `--target <url>` | required | The paid resource |
 | `--payer-key <key>` | `MPP_PAYER_SECRET` | Secret key, `S...` |
-| `--network <id>` | `MPP_STELLAR_NETWORK` | CAIP-2. Only a challenge on this network is paid |
-| `--rpc-url <url>` | testnet default | Used for the payment and the settlement read; https only. Required for pubnet |
+| `--network <id>` | `MPP_STELLAR_NETWORK`, else `stellar:testnet` | `stellar:testnet` only: any other network is refused before anything is sent |
+| `--rpc-url <url>` | testnet default | Used for the payment and the settlement read; https only |
 | `--json` | off | Machine-readable output (see below) instead of formatted text |
 
 **Every run settles a real payment.** There is no read-only mode: charge mode
@@ -210,7 +386,7 @@ wasit mpp-channel --target <url> [options]
 |---|---|---|
 | `--target <url>` | required | The paid resource |
 | `--commitment-key <hex>` | `COMMITMENT_SECRET_HEX` | Raw ed25519 seed, hex |
-| `--network <id>` | `MPP_STELLAR_NETWORK` | CAIP-2 |
+| `--network <id>` | `MPP_STELLAR_NETWORK`, else `stellar:testnet` | `stellar:testnet` only: any other network is refused before anything is sent |
 | `--rpc-url <url>` | testnet default | Soroban RPC |
 | `--channel <address>` | `CHANNEL_CONTRACT` | An assertion — see below |
 | `--expect-token <address>` | — | `MPP-10` |
@@ -245,7 +421,7 @@ side, an agent that pays: it runs a local x402 paywall that misbehaves in one
 chosen way, so you can point your agent at it and watch what the agent does.
 
 ```bash
-wasit serve --mode no-settle
+wasit serve --mode no-settle --pay-to G...
 ```
 
 | Mode | What the paywall does | What a careful agent does |
@@ -263,7 +439,7 @@ wasit serve --mode no-settle
 | `--port <port>` | `4020` | The server answers on every path |
 | `--host <host>` | `127.0.0.1` | Local only unless you bind another interface |
 | `--network <id>` | `stellar:testnet` | `stellar:testnet`, `eip155:84532` (Base Sepolia), `eip155:11155111` (Ethereum Sepolia) or `solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1` (Solana devnet). Elsewhere than Stellar the paywall uses that network's USDC (the SDK's, or Circle's on Ethereum Sepolia), `wrong-network` asks for that chain's mainnet (`eip155:8453`, `eip155:1`, `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`), and `overprice` one million USDC in its 6 decimals. On Solana the challenge names the payee as `extra.feePayer`, which the spec allows; nothing is ever submitted |
-| `--pay-to <address>` | `STELLAR_PAYEE_ADDRESS`, `EVM_PAYEE_ADDRESS` on Base or Ethereum Sepolia, or `SVM_PAYEE_ADDRESS` on Solana devnet | A testnet account (`G...`) with a trustline for the asset, an EVM address (`0x...`), or a Solana address (base58) |
+| `--pay-to <address>` | `STELLAR_PAYEE_ADDRESS`, `EVM_PAYEE_ADDRESS` on Base or Ethereum Sepolia, or `SVM_PAYEE_ADDRESS` on Solana devnet | Required, as the flag or the variable. A testnet account (`G...`) with a trustline for the asset, an EVM address (`0x...`), or a Solana address (base58) |
 | `--amount <units>` | `10000` | Price in base units, for every mode except `overprice` |
 | `--asset <contract>` | testnet USDC | `CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA` |
 | `--settlement-tx <hash>` | a random hash | `wrong-settlement` only. The default cites a transaction that exists nowhere; pass a real, unrelated transaction to test an agent that finds it on-chain but must notice it is not this payment |
