@@ -52,7 +52,7 @@ describe("action.yml", () => {
     assert.deepEqual(Object.keys(action.inputs).filter((name) => /mainnet|pubnet|optin/i.test(name)), ["mainnet"]);
     assert.equal(action.inputs.mainnet.default, "false");
     const text = action.inputs.mainnet.description;
-    assert.match(text, /^Beta\. true pays on Stellar mainnet \(stellar:pubnet\), real funds,/);
+    assert.match(text, /^true pays on Stellar mainnet \(stellar:pubnet\), real funds,/);
     for (const rule of [/workflow_dispatch/, /GitHub-hosted/, /tier: payment/, /WASIT_MAINNET_PAYER_SECRET/, /exit 2/, /wasit-mainnet-ledger/]) {
       assert.match(text, rule);
     }

@@ -13,8 +13,8 @@
  * call what it cannot see.
  *
  * Mainnet is never a tool argument (spec B5): the existing tools refuse any
- * network that is not a test network, always. The mainnet opt-in (beta, B18
- * O3) is start-up only: `WASIT_MAINNET_OPT_IN=1` with `WASIT_MAINNET_CONFIG`
+ * network that is not a test network, always. The mainnet opt-in (B18 O3) is
+ * start-up only: `WASIT_MAINNET_OPT_IN=1` with `WASIT_MAINNET_CONFIG`
  * and `WASIT_MAINNET_ENVIRONMENT`, read once (`mainnet.ts`); any rule broken
  * stops this server before it starts, and with them it registers
  * `wasit_x402_mainnet_test`, whose only argument is an endpoint name of that
@@ -656,7 +656,7 @@ if (MAINNET_SETUP !== undefined) {
   server.registerTool(
     MAINNET_TOOL,
     {
-      title: "Test x402 compliance on Stellar mainnet, with real funds (beta)",
+      title: "Test x402 compliance on Stellar mainnet, with real funds",
       description: mainnetToolDescription(setup),
       inputSchema: {
         endpoint: z.enum(names).describe("The name of an x402 endpoint of the config this server read at start-up"),

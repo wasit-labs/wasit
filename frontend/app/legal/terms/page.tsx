@@ -87,7 +87,7 @@ export default function TermsPage() {
                 <strong>Networks.</strong> Wasit is built and tested for test
                 networks: Stellar testnet, and for x402 also Base Sepolia,
                 Ethereum Sepolia and Solana devnet. Payments on any other network
-                are refused by default. A beta opt-in can sign x402 payments on
+                are refused by default. An opt-in can sign x402 payments on
                 Stellar mainnet; it is off by default, capped, and described in
                 the <Link href="/docs/security/overview">Security policy</Link>.
               </li>

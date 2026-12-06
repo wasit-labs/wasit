@@ -1,5 +1,5 @@
 /**
- * The MCP server's mainnet opt-in (spec B5, B18 O3). Beta.
+ * The MCP server's mainnet opt-in (spec B5, B18 O3).
  *
  * Start-up only, read once: `WASIT_MAINNET_OPT_IN=1` together with
  * `WASIT_MAINNET_CONFIG` (an absolute path to a wasit.config.json) and
@@ -207,7 +207,7 @@ export function readMainnetStartup(env: Env, args: readonly string[]): MainnetSt
 export function mainnetToolDescription(setup: MainnetSetup): string {
   const pin = setup.run.pinned;
   return (
-    `Beta. Runs the x402 checks (X402-01..10, and X402-11 for an endpoint with a reject case) on Stellar mainnet ` +
+    `Runs the x402 checks (X402-01..10, and X402-11 for an endpoint with a reject case) on Stellar mainnet ` +
     `(${STELLAR_PUBNET}) with REAL FUNDS, against an endpoint of environment ${setup.environment} of the config this ` +
     `server read at start-up. It pays only ${pin?.payTo ?? "the pinned payee"} in USDC, at most $1.00 a payment, and at ` +
     `most ${formatUsd(setup.budget.capUsd)} for this whole server process, shared by every call (a restart resets it). ` +
