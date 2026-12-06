@@ -107,10 +107,10 @@ payment is not sent again.
 **Note on networks (0.7.0).** In 0.8.0-beta.1 the payment checks pay on test
 networks only: `stellar:pubnet` and any other network are refused before a key
 is read (see the revision note above). From 0.8.0-beta.2 the one exception is
-the mainnet opt-in (beta): x402 on `stellar:pubnet`, in USDC, through
+the mainnet opt-in: x402 on `stellar:pubnet`, in USDC, through
 `wasit run --mainnet`, the Action's `mainnet: true` or the MCP server's
 start-up setting, with its own caps and rules
-([SECURITY.md](../SECURITY.md#mainnet-opt-in-beta)). MPP stays on
+([SECURITY.md](../SECURITY.md#mainnet-opt-in)). MPP stays on
 `stellar:testnet`. In 0.7.0: `X402-01`–`05` read the challenge only, so they
 apply to an x402 service on any chain. The payment checks pay through the
 `exact` scheme on the network the run names: `stellar:testnet` (the default),

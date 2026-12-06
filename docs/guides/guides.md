@@ -113,7 +113,7 @@ a missing key ends it with exit `2` (no verdict) rather than a green run: use
 ## The mainnet opt-in
 
 Mainnet is off by default. The payment checks refuse every network that is not a
-test network, before a key is read. The one exception is the opt-in, a beta that
+test network, before a key is read. The one exception is the opt-in, which
 pays x402 on `stellar:pubnet` in USDC only. MPP never pays on mainnet.
 
 It is a switch you set for one run, never a config value and never an MCP tool
@@ -158,7 +158,7 @@ program holding the key can do. The bound there is the account's balance. So:
   outside every limit of Wasit.
 
 Run it only against a service you operate, with your own key. The rules of the
-opt-in are in the [Mainnet opt-in](../../SECURITY.md#mainnet-opt-in-beta) section
+opt-in are in the [Mainnet opt-in](../../SECURITY.md#mainnet-opt-in) section
 of SECURITY.md. The record of what it was validated on, and what was not run, is
 under [Testnet by default](../../SECURITY.md#testnet-by-default).
 
@@ -166,7 +166,7 @@ under [Testnet by default](../../SECURITY.md#testnet-by-default).
 
 Tested on Windows 11 with Node 24 in PowerShell, on 2026-11-29: the read-only
 tier, the payment tier on Stellar testnet, and `wasit init`, the last two on a
-build of the fix for the exit on Windows, which 0.8.0-beta.3 includes. Other
+build of the fix for the exit on Windows, which 0.8.0 includes. Other
 Windows versions, Node 22 and MPP were not run.
 
 - **PowerShell blocks `npm.ps1` and `npx.ps1`** by default ("running scripts is
@@ -220,7 +220,9 @@ not graded now; `2` when there is no verdict: a check could not run, nothing
 could be graded (every check skipped), or the payment tier was asked for and
 did not pay. A failure outranks a missing verdict. `wasit test`, `mpp-charge`
 and `mpp-channel` exit `0` when nothing failed or errored, so a skipped check
-does not change their exit code.
+does not change their exit code. `wasit test` also exits `2` for a service it
+could not grade at all, such as one that sends only an x402 v1 challenge: a
+skip that leaves nothing graded is not a pass.
 
 A pass is a statement about one run, on one network, with one payer, against the
 route you configured. It does not say that:

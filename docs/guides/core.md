@@ -13,8 +13,8 @@ different front end entirely.
 
 **Test networks.** Several checks settle real transactions on-chain. The
 payment checks pay on test networks only; the one exception is the mainnet
-opt-in (beta), x402 on `stellar:pubnet`, which the front ends open through
-core and which [SECURITY.md](../../SECURITY.md#mainnet-opt-in-beta) describes.
+opt-in, x402 on `stellar:pubnet`, which the front ends open through
+core and which [SECURITY.md](../../SECURITY.md#mainnet-opt-in) describes.
 
 ## Install & usage
 

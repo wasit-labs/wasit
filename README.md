@@ -384,7 +384,7 @@ users actually experience. The revision notes in
 - Expand the catalogue as the x402 and MPP specs stabilise
 - Evidence documents under `docs/evidence/` for each verified run
 
-Not planned: MPP payments on mainnet, contract auditing, a hosted service. Mainnet stays an opt-in for x402 on Stellar, in beta.
+Not planned: MPP payments on mainnet, contract auditing, a hosted service. Mainnet stays an opt-in for x402 on Stellar.
 
 ---
 

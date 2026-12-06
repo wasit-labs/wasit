@@ -71,12 +71,12 @@ Each endpoint:
 
 | Key | Default | What it holds |
 |---|---|---|
-| `name` | required | 1 to 64 letters, digits, dots, underscores or hyphens, unique in the file |
+| `name` | required | 1 to 64 letters, digits, dots, underscores or hyphens, starting with a letter or digit, unique in the file |
 | `protocol` | required | `x402`, `mpp-charge` or `mpp-channel` |
 | `path` | required | Starts with a single `/` and is joined to `baseUrl`; it may carry a query, and a path that would leave the origin of `baseUrl` is refused |
 | `method` | `GET` | The HTTP method |
 | `headers` | — | Header names to string values. A header named like a credential (`authorization`, `cookie`, or a name with `key`, `token`, `secret` or `password` in it) is refused: send it in a `WASIT_HEADER_<NAME>` variable |
-| `body` | — | A JSON value, which Wasit serialises, or a string, sent as it is. At most 64 KiB, and not with `GET` |
+| `body` | — | A JSON value, which Wasit serialises, or a string, sent as it is. At most 64 KiB, and not with `GET` or `HEAD` |
 | `reject` | — | x402: the request the service must refuse, for `X402-11`. A `method`, `headers` or `body` over the endpoint's own request, and a one-line `note` |
 | `channel` | — | `mpp-channel` only: the channel contract (`C...`) commitments are signed for |
 | `expect` | — | `mpp-channel` only: `token` (`C...`), `from` and `to` (`G...`), and `refundWaitingPeriod` in ledgers, which `MPP-10` checks on chain |
@@ -121,7 +121,7 @@ MPP pays on `stellar:testnet` only: any other network is refused before
 anything is sent.
 
 The payment checks pay on test networks. The one exception is the mainnet
-opt-in (beta), which pays x402 on `stellar:pubnet` in USDC only; any other
+opt-in, which pays x402 on `stellar:pubnet` in USDC only; any other
 payment on `stellar:pubnet` is refused before a key is read. Only testnet has a
 default RPC endpoint. Pubnet deliberately has none, so a mainnet run must name
 an https RPC that serves it (`rpcUrl` or `WASIT_RPC_URL`) rather than silently

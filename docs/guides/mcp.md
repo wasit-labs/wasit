@@ -236,7 +236,7 @@ their owners, shown only to say which client a configuration is for.
 | `wasit_mpp_charge_test` | `MPP-01` | Settles a real payment every call |
 | `wasit_mpp_channel_test` | `MPP-10`–`12`, `14` | Free |
 | `wasit_mpp_channel_test_with_close` | + `MPP-13` | **Destroys a channel** |
-| `wasit_x402_mainnet_test` | `X402-01`–`10`, and `X402-11` for an endpoint with a `reject` case, on Stellar mainnet | **Real funds** (beta): at most $1.00 a payment and $5.00 for the whole server process |
+| `wasit_x402_mainnet_test` | `X402-01`–`10`, and `X402-11` for an endpoint with a `reject` case, on Stellar mainnet | **Real funds:** at most $1.00 a payment and $5.00 for the whole server process |
 
 The fourth is registered **only** when the server is started with
 `WASIT_ALLOW_DESTRUCTIVE=1` or `--allow-destructive`. Without that opt-in it

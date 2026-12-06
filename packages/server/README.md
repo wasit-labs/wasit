@@ -4,7 +4,7 @@ MCP server exposing [Wasit](https://github.com/wasit-dev/wasit)'s **x402** / **M
 
 The suite logic isn't reimplemented here — this is a thin adapter over [`@wasit-dev/core`](https://www.npmjs.com/package/@wasit-dev/core), the same package [`@wasit-dev/cli`](https://www.npmjs.com/package/@wasit-dev/cli) runs. An agent's run and a CLI run against the same target can never disagree.
 
-**Testnet by default.** Several tools settle real transactions. The tools an agent can call with a network pay on test networks only: any other network, `stellar:pubnet` included, is refused before a key is read. The one exception is the [mainnet opt-in](#mainnet-beta) (beta, new in 0.8.0), which a person sets when the server starts, never an agent.
+**Testnet by default.** Several tools settle real transactions. The tools an agent can call with a network pay on test networks only: any other network, `stellar:pubnet` included, is refused before a key is read. The one exception is the [mainnet opt-in](#mainnet) (new in 0.8.0), which a person sets when the server starts, never an agent.
 
 ## Install
 
@@ -75,7 +75,7 @@ Full snippets are in the [MCP guide](https://github.com/wasit-dev/wasit/blob/mai
 | `wasit_mpp_charge_test` | `MPP-01` | Settles a real payment every call |
 | `wasit_mpp_channel_test` | `MPP-10`–`12`, `14` | Free |
 | `wasit_mpp_channel_test_with_close` | + `MPP-13` | **Destroys a channel — permanent** |
-| `wasit_x402_mainnet_test` | `X402-01`–`11` on `stellar:pubnet` | **Real USDC (beta).** Registered only with the [mainnet opt-in](#mainnet-beta) |
+| `wasit_x402_mainnet_test` | `X402-01`–`11` on `stellar:pubnet` | **Real USDC.** Registered only with the [mainnet opt-in](#mainnet) |
 
 `wasit_x402_test` also takes an optional `readOnly` (skips the payment checks even when a payer key is set) and optional `method`, `body` and `headers` for a paid endpoint that is not a plain `GET`, matching the CLI's `--method`, `--body` and `--header`. Every probe, including the payment checks, uses the same request shape. Header values appear in the agent's transcript, so never pass a credential as a header; test an endpoint that needs one with the CLI instead. Its optional `rpcUrl`, like the CLI's `--rpc-url`, overrides the Soroban RPC endpoint `X402-06` reads to verify the settlement on-chain.
 
@@ -101,7 +101,7 @@ Signing keys are read from the server process's own environment, never accepted 
 
 `WASIT_RPC_URL`, read when the server starts, fixes the RPC of every tool call, and a tool call that names another `rpcUrl` is then refused before anything is sent. A result that reads the chain names its RPC by origin, where it came from, and when it is not Wasit's default (in the text and in `structuredContent.rpc`). New in 0.8.0-beta.1.
 
-## Mainnet (beta)
+## Mainnet
 
 Started with all three of `WASIT_MAINNET_OPT_IN=1`, `WASIT_MAINNET_CONFIG` (the absolute path of a `wasit.config.json`) and `WASIT_MAINNET_ENVIRONMENT` (one environment of it), the server reads that config once and registers `wasit_x402_mainnet_test`. Its only argument is the name of an x402 endpoint of that environment: the agent gives no URL, network, RPC, payee or amount, and an edit of the file changes nothing until the server is restarted. The server does not start (exit 2, the reasons on stderr) unless the environment is on `stellar:pubnet` with `operatedByMe: true`, pins mainnet USDC, has an https RPC and an x402 endpoint, `WASIT_MAINNET_PAYER_SECRET` is set, and it is not running in CI.
 

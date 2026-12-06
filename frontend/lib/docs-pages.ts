@@ -42,7 +42,7 @@ works too — the full build, typecheck and test suite has been run on it.
 > **Note** — Wasit is built for testnets: Stellar testnet by default, and
 > Base Sepolia, Ethereum Sepolia and Solana devnet for the x402 payment
 > checks. A payment on any other network is refused before a key is read,
-> with one exception: the mainnet opt-in (beta), which pays x402 on Stellar
+> with one exception: the mainnet opt-in, which pays x402 on Stellar
 > mainnet in USDC, only when you switch it on for one run and every rule
 > holds. See [The mainnet opt-in](/docs/guides/mainnet-opt-in) and the
 > [Security Policy](/docs/security/mainnet-opt-in).
@@ -113,16 +113,26 @@ PASS  X402-01  402 Response Status
       Server responded with 402 as required.
 
 PASS  X402-02  Payment Header Present
-      Challenge header present on the 402 response.
+      Payment header found.
 
 FAIL  X402-03  Header Payload Decodable
-      Base64 decoded, but the result is not valid JSON.
+      Failed to decode/parse: Unterminated string in JSON at position 446
+      Fix: Base64-encode the JSON PaymentRequired object for the header; raw JSON or a truncated value does not decode.
+      Docs: https://usewasit.dev/docs/checks/x402
 
-2 passed, 1 failed.
+SKIP  X402-04  Required Fields Present
+      Skipped: the payment header did not decode to JSON, so no payload was available to inspect.
+
+SKIP  X402-05  Network Identifier Valid
+      Skipped: the payment header did not decode to JSON, so no payload was available to inspect.
+
+2 passed, 1 failed, 2 skipped.
 \`\`\`
 
 Every result carries its own detail line, passes included — a check that
-passed still tells you what it accepted.
+passed still tells you what it accepted. A failure also carries a \`Fix:\` and
+a \`Docs:\` line, and the checks that needed what it broke are skipped, not
+failed. \`wasit demo\` shows this with no service of your own.
 
 > **Note** — \`--read-only\` is what keeps this free. Drop it and the
 > payment checks \`X402-06\` to \`10\` run as soon as a payer key such as
@@ -142,7 +152,10 @@ Useful immediately, because it is what a CI job reads:
 | \`2\` | At least one check produced no verdict — unreachable target, bad config |
 
 A run with both a failure and an error exits \`1\`: a real finding
-outranks a missing one.
+outranks a missing one. \`wasit test\` also exits \`2\` for a service it could
+not grade at all, such as one that sends only an x402 v1 challenge (its
+checks are skipped as unsupported): a skip that leaves nothing graded is not
+a pass.
 
 ## Browse the checks without running any
 
@@ -179,7 +192,8 @@ Three steps: install the CLI, generate testnet keys, fund them.
 npm install -g @wasit-dev/cli
 \`\`\`
 
-Identical on every platform. [Packages](/docs/install/packages) covers
+The command is the same on every platform; on Windows PowerShell, which
+blocks \`npm.ps1\`, write \`npm.cmd\` (see [Wasit on Windows](/docs/guides/windows)). [Packages](/docs/install/packages) covers
 running it without a global install, and the other two packages.
 
 ## Create a working directory
@@ -402,7 +416,9 @@ npm run typecheck -w packages/core
 npm run typecheck -w packages/cli
 \`\`\`
 
-The whole suite is offline: no keys, no target, no network. Run
+The suite needs no keys and no target of yours. A few tests still call the
+public Stellar testnet RPC, so a slow RPC can make one of them time out:
+run it again. Run
 \`npm run build\` before \`npm run typecheck -w packages/cli\`, since the CLI
 typechecks against core's compiled declarations.
 `;

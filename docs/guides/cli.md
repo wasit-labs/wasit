@@ -138,7 +138,7 @@ tiers:
 | `--start` | off | Runs `service.start` from the config, waits for `service.ready`, runs, and stops the service afterwards. The service does not receive Wasit's key variables, header variables or `WASIT_RPC_URL` |
 | `--start-if-local` | off | Like `--start`, but only when `service.start` is set and the environment is on this machine; otherwise the configured `baseUrl` is read as it is, which is how a deployed endpoint is checked. Not with `--start` |
 | `--baseline <file>` | — | The report of the default branch: an endpoint graded there that is unsupported or without a verdict now is a regression (exit `1`), unless this run's tier skipped every check of it |
-| `--mainnet` | off | The mainnet opt-in (beta): pays real USDC on `stellar:pubnet`, x402 only, when every rule holds. See [The mainnet opt-in](guides.md#the-mainnet-opt-in). Not with `--read-only` |
+| `--mainnet` | off | The mainnet opt-in: pays real USDC on `stellar:pubnet`, x402 only, when every rule holds. See [The mainnet opt-in](guides.md#the-mainnet-opt-in). Not with `--read-only` |
 | `--ledger-dir <dir>` | the working directory | With `--mainnet`: the folder of the run ledger and of the lock that keeps a second mainnet run from starting beside it |
 
 The x402 payment checks read the network's payer key (`STELLAR_PRIVATE_KEY`,
@@ -300,8 +300,12 @@ For `wasit test`, `wasit mpp-charge` and `wasit mpp-channel`:
 | `2` | At least one check produced no verdict |
 
 A run with both a failure and an error exits `1`: a real finding outranks a
-missing one. Skipped checks never affect the exit code of these three — a
-skipped check is neither a pass nor a defect. `wasit run` grades endpoints and
+missing one. A skipped check is neither a pass nor a defect, and for
+`wasit mpp-charge` and `wasit mpp-channel` it never changes the exit code.
+`wasit test` also grades the service as a whole: when nothing could be graded
+(an x402 v1 challenge, which Wasit skips as unsupported) or the payment checks
+were asked for on a network Wasit cannot pay on, it exits `2` even though
+nothing failed. `wasit run` grades endpoints and
 has its own codes, under [Run](cli.md#run): a run in which nothing could be
 graded, or a payment tier that did not pay, exits `2` there.
 

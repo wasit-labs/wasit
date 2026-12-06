@@ -14,7 +14,7 @@ it does not pay on at all. Several checks settle real transactions, and one
 permanently closes a payment channel.
 
 Every payment on a network that is not a test network is refused before a key
-is read, with one exception: the mainnet opt-in (beta, below), which pays x402
+is read, with one exception: the mainnet opt-in (below), which pays x402
 on `stellar:pubnet` in USDC only. MPP never pays on mainnet.
 
 The opt-in was validated on 2026-11-23 on a service of our own, with two
@@ -50,7 +50,7 @@ commitment is signed only when it names the run's channel, amount and network.
 The advisory is
 [GHSA-7c36-rg54-r3v8](https://github.com/wasit-dev/wasit/security/advisories/GHSA-7c36-rg54-r3v8).
 
-## Mainnet opt-in (beta)
+## Mainnet opt-in
 
 Three switches, one per front end, never read from the config or from a tool
 argument: `wasit run --mainnet`; the Action's `mainnet: true`, honoured only on

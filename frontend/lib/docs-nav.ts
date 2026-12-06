@@ -142,7 +142,7 @@ export const DOCS_NAV: DocNavEntry[] = [
       { title: "Overview", slug: ["guides", "overview"] },
       { title: "Test your own service", slug: ["guides", "own-service"] },
       { title: "The payer secret", slug: ["guides", "payer-secret"] },
-      { title: "The mainnet opt-in (beta)", slug: ["guides", "mainnet-opt-in"] },
+      { title: "The mainnet opt-in", slug: ["guides", "mainnet-opt-in"] },
       { title: "Wasit on Windows", slug: ["guides", "windows"] },
       { title: "What a PASS proves", slug: ["guides", "what-a-pass-proves"] },
       { title: "Testing an agent that pays", slug: ["guides", "agent-that-pays"] },
@@ -180,7 +180,7 @@ export const DOCS_NAV: DocNavEntry[] = [
     pages: [
       { title: "Overview", slug: ["security", "overview"] },
       { title: "Testnet by default", slug: ["security", "testnet-only"] },
-      { title: "Mainnet opt-in (beta)", slug: ["security", "mainnet-opt-in"] },
+      { title: "Mainnet opt-in", slug: ["security", "mainnet-opt-in"] },
       { title: "Authorization", slug: ["security", "authorization"] },
       { title: "Checks that spend money", slug: ["security", "spend-money"] },
       { title: "Destructive checks", slug: ["security", "destructive-checks"] },
