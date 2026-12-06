@@ -1,0 +1,45 @@
+/* The phone menu (components/landing/MobileMenu.tsx). It is drawn into <body>, outside
+   the .lp wrapper, so it carries its own colours: dark by default, light with the site's
+   light theme (html[data-lp-theme="light"]). */
+
+.lp-icon-btn.lp-mm-btn { display: none; }
+@media (max-width: 860px) {
+  .lp-icon-btn.lp-mm-btn { display: inline-flex; align-items: center; justify-content: center; }
+  .lp-nav .lp-nav-links { display: none; }
+}
+
+.lp-mm { position: fixed; inset: 0; z-index: 100; overflow: clip; font-family: var(--font-inter), system-ui, sans-serif; -webkit-font-smoothing: antialiased; --mm-bg: #000000; --mm-fg: #ffffff; --mm-muted: rgba(255,255,255,0.62); --mm-line: rgba(255,255,255,0.18); --mm-hover: rgba(255,255,255,0.07); }
+html[data-lp-theme="light"] .lp-mm { --mm-bg: #ffffff; --mm-fg: #0a0a0a; --mm-muted: rgba(0,0,0,0.6); --mm-line: rgba(0,0,0,0.16); --mm-hover: rgba(0,0,0,0.045); }
+
+/* Two coloured layers arrive before the panel and stay behind it, as in Staggered Menu. */
+.lp-mm-layer { position: absolute; inset: 0; }
+.lp-mm-layer-0 { background: #0b3a73; }
+.lp-mm-layer-1 { background: #2a8dff; }
+
+.lp-mm-panel { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--mm-bg); color: var(--mm-fg); overflow-y: auto; overscroll-behavior: contain; }
+
+.lp-mm-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; min-height: 73px; padding: 0 22px; background: var(--mm-bg); border-bottom: 1px solid var(--mm-line); font-size: 20px; }
+.lp-mm-bar button { display: inline-flex; align-items: center; gap: 12px; padding: 10px 0; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.lp-mm-title { padding-left: 34px; }
+.lp-mm-bar button:focus-visible, .lp-mm a:focus-visible, .lp-mm-list button:focus-visible { outline: 2px solid #2a8dff; outline-offset: 2px; }
+
+.lp-mm-body { padding: 18px 22px 48px; }
+.lp-mm-list { list-style: none; margin: 0; padding: 0; }
+
+/* Top level: one large row per item; the item with a second panel has an arrow at the side. */
+.lp-mm-root li + li { border-top: 1px solid var(--mm-line); }
+.lp-mm-root a, .lp-mm-root button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 20px 0; background: none; border: 0; color: inherit; font: inherit; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; text-align: left; text-decoration: none; cursor: pointer; }
+.lp-mm-root a:active, .lp-mm-root button:active { background: var(--mm-hover); }
+.lp-mm-root svg { flex: none; color: var(--mm-muted); }
+
+/* Second panel: a muted heading, then rows with a title and a line of text. */
+.lp-mm-kicker { margin: 18px 0 14px; font-size: 22px; color: var(--mm-muted); }
+.lp-mm-list:not(.lp-mm-root) a { display: block; padding: 18px 12px; margin: 0 -12px; color: inherit; text-decoration: none; }
+.lp-mm-list:not(.lp-mm-root) a:active { background: var(--mm-hover); }
+.lp-mm-list:not(.lp-mm-root) strong { display: block; font-size: 24px; font-weight: 650; }
+.lp-mm-list:not(.lp-mm-root) small { display: block; margin-top: 6px; font-size: 16px; line-height: 1.45; color: var(--mm-muted); }
+.lp-mm-rule { height: 0; margin: 28px 0; border: 0; border-top: 1px dashed var(--mm-line); }
+.lp-mm-follow { display: flex; align-items: center; gap: 22px; font-size: 18px; color: var(--mm-muted); }
+.lp-mm-follow a { display: inline-flex; padding: 6px; color: var(--mm-fg); }
+
+@media (prefers-reduced-motion: reduce) { .lp-mm * { transition: none !important; } }

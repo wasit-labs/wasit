@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { DocsSearch } from "@/components/DocsSearch"
 import { EcosystemMenu } from "./EcosystemMenu"
+import { MobileMenu } from "./MobileMenu"
 import { ThemeToggle } from "./ThemeToggle"
 import "./SiteNav.css"
 
@@ -30,6 +31,7 @@ export function SiteNav() {
       <div className="lp-nav-right">
         <DocsSearch />
         <ThemeToggle />
+        <MobileMenu base="/" />
       </div>
     </header>
   )

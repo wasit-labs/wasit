@@ -14,7 +14,7 @@ it does not pay on at all. Several checks settle real transactions, and one
 permanently closes a payment channel.
 
 Every payment on a network that is not a test network is refused before a key
-is read, with one exception: the mainnet opt-in (beta, below), which pays x402
+is read, with one exception: the mainnet opt-in (below), which pays x402
 on `stellar:pubnet` in USDC only. MPP never pays on mainnet.
 
 The opt-in was validated on 2026-11-23 on a service of our own, with two
@@ -39,7 +39,7 @@ network the challenge named, through the SDK's default endpoint for it, so a
 target asking for `stellar:pubnet` could have a mainnet transfer signed by the
 payer key if that account holds mainnet funds (read from the SDK's source, not
 run). Use a payer key that has never held mainnet funds. The advisory is
-[GHSA-wm3g-w88q-73xx](https://github.com/wasit-dev/wasit/security/advisories/GHSA-wm3g-w88q-73xx).
+[GHSA-wm3g-w88q-73xx](https://github.com/wasit-labs/wasit/security/advisories/GHSA-wm3g-w88q-73xx).
 
 In 0.7.0, `MPP-01` paid on `stellar:pubnet` when the run named it, with no cap,
 and a channel commitment was signed without checking the bytes the RPC returned
@@ -48,9 +48,9 @@ commitment valid on mainnet. Both are fixed from 0.8.0-beta.1 on:
 every network but the test networks is refused before a key is read, and a
 commitment is signed only when it names the run's channel, amount and network.
 The advisory is
-[GHSA-7c36-rg54-r3v8](https://github.com/wasit-dev/wasit/security/advisories/GHSA-7c36-rg54-r3v8).
+[GHSA-7c36-rg54-r3v8](https://github.com/wasit-labs/wasit/security/advisories/GHSA-7c36-rg54-r3v8).
 
-## Mainnet opt-in (beta)
+## Mainnet opt-in
 
 Three switches, one per front end, never read from the config or from a tool
 argument: `wasit run --mainnet`; the Action's `mainnet: true`, honoured only on
@@ -117,9 +117,11 @@ settles. Every payment Wasit signs for a chain is held to $1.00, and a run to
 $5.00; the MPP channel checks sign off-chain commitments, for which Wasit sends
 no transaction, and those are not charged to the cap.
 
-The default posture is the cheap one. `X402-06` to `X402-10` are skipped
-entirely when no payer key is present, and `--read-only` (CLI) or
-`readOnly: true` (MCP) restricts an x402 run to the free checks. `MPP-01` has
+The default posture is the cheap one. `wasit test` and `wasit_x402_test` skip
+`X402-06` to `X402-10` entirely when no payer key is present; `wasit run`
+without `--read-only` exits `2` instead, so a missing key is never read as a
+pass. `--read-only` (CLI) or `readOnly: true` (MCP) restricts an x402 run to the
+free checks. `MPP-01` has
 no read-only mode and always spends when it runs.
 
 Over MCP these tools declare `idempotentHint: false` and say plainly in their
@@ -173,28 +175,30 @@ minimum with them.
 - **Keys are never logged, persisted, or transmitted anywhere except to the
   Stellar network as part of a signed transaction.** Check output reports
   public keys and transaction hashes; it does not report secrets.
-- **`.env` is gitignored.** `.env.example` documents every variable by name
-  with no values.
+- **`.env` stays out of git.** In this repository it is gitignored, and
+  `.env.example` documents every variable by name with no values. In your
+  project, the key setup of `wasit init` checks that git ignores `.env` before
+  it writes a key there.
 
 Use a dedicated testnet account with only as much balance as the run needs. Do
 not reuse a key that has any other purpose.
 
 ## Install-time guarantees
 
-What installing and starting Wasit does, as of `0.8.0-beta.3` (npm tag `beta`),
-each with how it was checked. They are statements about what these packages
+What installing and starting Wasit does, as of `0.8.0`, each with how it was
+checked. They are statements about what these packages
 do, not promises about a later version: the section changes when the facts do.
 
 - **No install scripts.** `@wasit-dev/core`, `@wasit-dev/cli` and
   `@wasit-dev/server` declare no `preinstall`, `install` or `postinstall`
-  script, and neither does any package they pull in. Checked on 2026-11-30 on a
-  clean `npm install @wasit-dev/cli@beta @wasit-dev/server@beta` (287 packages):
-  a walk of the installed tree found none, and no package marked for a native build (gypfile). The only
+  script, and neither does any package they pull in. Checked on 2026-12-05 on a
+  clean `npm install` of the three 0.8.0 tarballs packed for this release (286
+  packages): a walk of the installed tree found none, and no package marked for a native build (gypfile). The only
   hook of the three packages is `prepack` in `@wasit-dev/server`, which copies
   `docs/CHECKS.md` when the maintainer builds the package, not when you
   install it.
 - **No telemetry.** Wasit's code has no analytics, tracking or crash reporting
-  (a search of the published code for the usual names found none, 2026-11-30)
+  (a search of the packed 0.8.0 code for the usual names found none, 2026-12-05)
   and sends nothing to us. It contacts the service you point it at; the chain
   endpoints its checks read (the public ones of the test networks by default,
   the RPC you set on mainnet); and, for the key setup of `wasit init` and
@@ -211,6 +215,12 @@ do, not promises about a later version: the section changes when the facts do.
   one run, never a config value or an MCP tool argument; it signs at most $1.00 a
   payment and $5.00 a run, with the builder's own dedicated key in
   `WASIT_MAINNET_PAYER_SECRET` (Mainnet opt-in above).
+- **A software bill of materials with each release.** From 0.8.0, the GitHub
+  release carries two CycloneDX 1.5 files: `wasit-<version>-npm.cdx.json`,
+  every package a clean install of the three npm packages resolves, each with
+  the hash npm serves for it; and `wasit-<version>-action.cdx.json`, every
+  package in the lockfile the GitHub Action installs from. `npm run sbom` in
+  this repository writes both and checks each against the tree it describes.
 
 ## Reporting and disclosure
 
@@ -278,9 +288,11 @@ would not appear in that file until it was resolved.
 
 ## Known advisories in a clean install
 
-In 0.8.0-beta.3 (npm tag `beta`), `npm run verify:clean-install` found no
-advisory in a fresh install of all three packages (2026-11-30), as in
-0.8.0-beta.2 (2026-11-28) and 0.8.0-beta.1 (2026-11-20). In 0.8.0-beta.2,
+In 0.8.0, `npm run verify:clean-install` found no advisory in a fresh install
+of all three packages (2026-12-05), as in 0.8.0-beta.3 (2026-11-30),
+0.8.0-beta.2 (2026-11-28) and 0.8.0-beta.1 (2026-11-20). The 0.8.0 install
+holds two majors of `@stellar/stellar-sdk`: 16.4.1 for core and MPP, 17.5.0
+nested under `@x402/stellar` 2.32.0. In 0.8.0-beta.2,
 `npm audit` on an install of `@wasit-dev/cli@beta` and
 `@wasit-dev/server@beta` from npm found none (2026-11-28); an install made
 after `@x402/*` 2.29.0 came out resolves `@x402/core` with `zod` 4.6 and none
@@ -315,10 +327,10 @@ arrive by two routes:
 `@stellar/mpp`, `@x402/stellar` and the three `@wasit-dev/*` packages appear in
 that count only because npm marks a package that depends on an affected one.
 Wasit 0.7.0's own code has the two MPP defects of
-[GHSA-7c36-rg54-r3v8](https://github.com/wasit-dev/wasit/security/advisories/GHSA-7c36-rg54-r3v8),
+[GHSA-7c36-rg54-r3v8](https://github.com/wasit-labs/wasit/security/advisories/GHSA-7c36-rg54-r3v8),
 fixed in 0.8.0-beta.1; versions up to 0.6.0 have the `MPP-01` network issue
 described under [Testnet by default](#testnet-by-default),
-[GHSA-wm3g-w88q-73xx](https://github.com/wasit-dev/wasit/security/advisories/GHSA-wm3g-w88q-73xx).
+[GHSA-wm3g-w88q-73xx](https://github.com/wasit-labs/wasit/security/advisories/GHSA-wm3g-w88q-73xx).
 
 There is no downstream fix. The levers are `@stellar/mpp`'s two peer ranges,
 reported upstream as

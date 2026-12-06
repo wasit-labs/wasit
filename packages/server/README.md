@@ -1,22 +1,24 @@
 # @wasit-dev/server
 
-MCP server exposing [Wasit](https://github.com/wasit-dev/wasit)'s **x402** / **MPP** conformance checks as tools, for Claude Code, Claude Desktop, GitHub Copilot, Codex, Cursor, VS Code, and any other MCP-compatible agent.
+MCP server exposing [Wasit](https://github.com/wasit-labs/wasit)'s **x402** / **MPP** conformance checks as tools, for Claude Code, Claude Desktop, GitHub Copilot, Codex, Cursor, VS Code, and any other MCP-compatible agent.
 
 The suite logic isn't reimplemented here — this is a thin adapter over [`@wasit-dev/core`](https://www.npmjs.com/package/@wasit-dev/core), the same package [`@wasit-dev/cli`](https://www.npmjs.com/package/@wasit-dev/cli) runs. An agent's run and a CLI run against the same target can never disagree.
 
-**Testnet by default.** Several tools settle real transactions. The tools an agent can call with a network pay on test networks only: any other network, `stellar:pubnet` included, is refused before a key is read. The one exception is the [mainnet opt-in](#mainnet-beta) (beta, new in 0.8.0-beta.2; npm tag `beta`, `latest` is 0.7.0), which a person sets when the server starts, never an agent. In 0.8.0-beta.1 there is no opt-in: its variables stop the server at start.
+**Testnet by default.** Several tools settle real transactions. The tools an agent can call with a network pay on test networks only: any other network, `stellar:pubnet` included, is refused before a key is read. The one exception is the [mainnet opt-in](#mainnet) (new in 0.8.0), which a person sets when the server starts, never an agent.
 
 ## Install
 
 Nothing to install ahead of time — an MCP client launches it on demand:
 
 ```bash
-npx -y @wasit-dev/server
+npx -y @wasit-dev/server@0.8.0
 ```
 
 Transport is stdio. Requires Node.js `>=22`.
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wasit-dev/Wasit/main/docs/media/clients/claude-paper.svg" /><img src="https://raw.githubusercontent.com/wasit-dev/Wasit/main/docs/media/clients/claude-ink.svg" height="22" alt="" /></picture> Claude Code
+Every example here pins the version. Without one, `npx` runs whatever npm tags `latest` on the day the client starts the server, so a new release would run in your agent without you choosing it. With the version in the config, an upgrade happens when you change the number: `npm view @wasit-dev/server version` shows the newest release.
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wasit-labs/Wasit/main/docs/media/clients/claude-paper.svg" /><img src="https://raw.githubusercontent.com/wasit-labs/Wasit/main/docs/media/clients/claude-ink.svg" height="22" alt="" /></picture> Claude Code
 
 ```bash
 claude mcp add --transport stdio wasit \
@@ -24,12 +26,12 @@ claude mcp add --transport stdio wasit \
   --env STELLAR_PRIVATE_KEY=S... \
   --env MPP_PAYER_SECRET=S... \
   --env COMMITMENT_SECRET_HEX=... \
-  -- npx -y @wasit-dev/server
+  -- npx -y @wasit-dev/server@0.8.0
 ```
 
-Verify it connected with `claude mcp list`, then ask directly — for example "run wasit_x402_test against https://my-service.example.com". Remove it later with `claude mcp remove wasit`. To try it with no keys and nothing settled, register it without any `--env` and ask for read-only checks (`readOnly: true`). On native Windows, put `cmd /c` before `npx`, and in PowerShell 5.1 quote the separator: `claude mcp add --transport stdio wasit '--' cmd /c npx -y @wasit-dev/server` (see the [MCP guide](https://github.com/wasit-dev/wasit/blob/main/docs/guides/mcp.md#claude-code)).
+Verify it connected with `claude mcp list`, then ask directly — for example "run wasit_x402_test against https://my-service.example.com". Remove it later with `claude mcp remove wasit`. To try it with no keys and nothing settled, register it without any `--env` and ask for read-only checks (`readOnly: true`). On native Windows, put `cmd /c` before `npx`, and in PowerShell 5.1 quote the separator: `claude mcp add --transport stdio wasit '--' cmd /c npx -y @wasit-dev/server@0.8.0` (see the [MCP guide](https://github.com/wasit-labs/wasit/blob/main/docs/guides/mcp.md#claude-code)).
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wasit-dev/Wasit/main/docs/media/clients/claude-paper.svg" /><img src="https://raw.githubusercontent.com/wasit-dev/Wasit/main/docs/media/clients/claude-ink.svg" height="22" alt="" /></picture> Claude Desktop
+## <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wasit-labs/Wasit/main/docs/media/clients/claude-paper.svg" /><img src="https://raw.githubusercontent.com/wasit-labs/Wasit/main/docs/media/clients/claude-ink.svg" height="22" alt="" /></picture> Claude Desktop
 
 Settings → Developer → Edit Config, then add a `wasit` entry under `mcpServers`:
 
@@ -38,7 +40,7 @@ Settings → Developer → Edit Config, then add a `wasit` entry under `mcpServe
   "mcpServers": {
     "wasit": {
       "command": "npx",
-      "args": ["-y", "@wasit-dev/server"],
+      "args": ["-y", "@wasit-dev/server@0.8.0"],
       "env": {
         "MPP_STELLAR_NETWORK": "stellar:testnet",
         "STELLAR_PRIVATE_KEY": "S...",
@@ -54,16 +56,16 @@ Fully quit and restart Claude Desktop (not just close the window — use the Cla
 
 ## Codex, Cursor, VS Code and other clients
 
-Any stdio-based MCP client works the same way: `command: "npx"`, `args: ["-y", "@wasit-dev/server"]`, plus the environment variables above. Where each client keeps it:
+Any stdio-based MCP client works the same way: `command: "npx"`, `args: ["-y", "@wasit-dev/server@0.8.0"]`, plus the environment variables above. Where each client keeps it:
 
 | Client | Config file | Shape |
 |---|---|---|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wasit-dev/Wasit/main/docs/media/clients/openai-paper.svg" /><img src="https://raw.githubusercontent.com/wasit-dev/Wasit/main/docs/media/clients/openai-ink.svg" height="18" alt="" /></picture> Codex | `~/.codex/config.toml` | `[mcp_servers.wasit]` with `command`, `args`, and `env_vars` to forward keys from your shell |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wasit-dev/Wasit/main/docs/media/clients/cursor-paper.svg" /><img src="https://raw.githubusercontent.com/wasit-dev/Wasit/main/docs/media/clients/cursor-ink.svg" height="18" alt="" /></picture> Cursor | `.cursor/mcp.json` or `~/.cursor/mcp.json` | `mcpServers.wasit`, with `envFile` pointing at your `.env` |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wasit-dev/Wasit/main/docs/media/clients/vscode-paper.svg" /><img src="https://raw.githubusercontent.com/wasit-dev/Wasit/main/docs/media/clients/vscode-ink.svg" height="18" alt="" /></picture> VS Code (Copilot agent mode) | `.vscode/mcp.json` | `servers.wasit` with `"type": "stdio"` and `envFile` |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wasit-dev/Wasit/main/docs/media/clients/copilot-paper.svg" /><img src="https://raw.githubusercontent.com/wasit-dev/Wasit/main/docs/media/clients/copilot-ink.svg" height="18" alt="" /></picture> GitHub Copilot CLI | `~/.copilot/mcp-config.json` | `copilot mcp add wasit --env KEY=VALUE … -- npx -y @wasit-dev/server`, or export the keys before starting `copilot`; it does not read `envFile` |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wasit-labs/Wasit/main/docs/media/clients/openai-paper.svg" /><img src="https://raw.githubusercontent.com/wasit-labs/Wasit/main/docs/media/clients/openai-ink.svg" height="18" alt="" /></picture> Codex | `~/.codex/config.toml` | `[mcp_servers.wasit]` with `command`, `args`, and `env_vars` to forward keys from your shell |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wasit-labs/Wasit/main/docs/media/clients/cursor-paper.svg" /><img src="https://raw.githubusercontent.com/wasit-labs/Wasit/main/docs/media/clients/cursor-ink.svg" height="18" alt="" /></picture> Cursor | `.cursor/mcp.json` or `~/.cursor/mcp.json` | `mcpServers.wasit`, with `envFile` pointing at your `.env` |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wasit-labs/Wasit/main/docs/media/clients/vscode-paper.svg" /><img src="https://raw.githubusercontent.com/wasit-labs/Wasit/main/docs/media/clients/vscode-ink.svg" height="18" alt="" /></picture> VS Code (Copilot agent mode) | `.vscode/mcp.json` | `servers.wasit` with `"type": "stdio"` and `envFile` |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wasit-labs/Wasit/main/docs/media/clients/copilot-paper.svg" /><img src="https://raw.githubusercontent.com/wasit-labs/Wasit/main/docs/media/clients/copilot-ink.svg" height="18" alt="" /></picture> GitHub Copilot CLI | `~/.copilot/mcp-config.json` | `copilot mcp add wasit --env KEY=VALUE … -- npx -y @wasit-dev/server@0.8.0`, or export the keys before starting `copilot`; it does not read `envFile` |
 
-Full snippets are in the [MCP guide](https://github.com/wasit-dev/wasit/blob/main/docs/guides/mcp.md#codex-cursor-vs-code-and-other-clients). Keep keys out of a config file that might be committed. Client names and logos are trademarks of their owners. Use an absolute path to `node`/the server entrypoint instead if launching from a local checkout, since a client starts the process from a working directory you don't control.
+Full snippets are in the [MCP guide](https://github.com/wasit-labs/wasit/blob/main/docs/guides/mcp.md#codex-cursor-vs-code-and-other-clients). Keep keys out of a config file that might be committed. Client names and logos are trademarks of their owners. Use an absolute path to `node`/the server entrypoint instead if launching from a local checkout, since a client starts the process from a working directory you don't control.
 
 ## Tools
 
@@ -73,7 +75,7 @@ Full snippets are in the [MCP guide](https://github.com/wasit-dev/wasit/blob/mai
 | `wasit_mpp_charge_test` | `MPP-01` | Settles a real payment every call |
 | `wasit_mpp_channel_test` | `MPP-10`–`12`, `14` | Free |
 | `wasit_mpp_channel_test_with_close` | + `MPP-13` | **Destroys a channel — permanent** |
-| `wasit_x402_mainnet_test` | `X402-01`–`11` on `stellar:pubnet` | **Real USDC (beta).** Registered only with the [mainnet opt-in](#mainnet-beta) |
+| `wasit_x402_mainnet_test` | `X402-01`–`11` on `stellar:pubnet` | **Real USDC.** Registered only with the [mainnet opt-in](#mainnet) |
 
 `wasit_x402_test` also takes an optional `readOnly` (skips the payment checks even when a payer key is set) and optional `method`, `body` and `headers` for a paid endpoint that is not a plain `GET`, matching the CLI's `--method`, `--body` and `--header`. Every probe, including the payment checks, uses the same request shape. Header values appear in the agent's transcript, so never pass a credential as a header; test an endpoint that needs one with the CLI instead. Its optional `rpcUrl`, like the CLI's `--rpc-url`, overrides the Soroban RPC endpoint `X402-06` reads to verify the settlement on-chain.
 
@@ -83,7 +85,7 @@ Verify which tools a given configuration exposes:
 
 ```bash
 echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' \
-  | npx -y @wasit-dev/server \
+  | npx -y @wasit-dev/server@0.8.0 \
   | python3 -c "import sys,json; print([t['name'] for t in json.load(sys.stdin)['result']['tools']])"
 ```
 
@@ -99,7 +101,7 @@ Signing keys are read from the server process's own environment, never accepted 
 
 `WASIT_RPC_URL`, read when the server starts, fixes the RPC of every tool call, and a tool call that names another `rpcUrl` is then refused before anything is sent. A result that reads the chain names its RPC by origin, where it came from, and when it is not Wasit's default (in the text and in `structuredContent.rpc`). New in 0.8.0-beta.1.
 
-## Mainnet (beta)
+## Mainnet
 
 Started with all three of `WASIT_MAINNET_OPT_IN=1`, `WASIT_MAINNET_CONFIG` (the absolute path of a `wasit.config.json`) and `WASIT_MAINNET_ENVIRONMENT` (one environment of it), the server reads that config once and registers `wasit_x402_mainnet_test`. Its only argument is the name of an x402 endpoint of that environment: the agent gives no URL, network, RPC, payee or amount, and an edit of the file changes nothing until the server is restarted. The server does not start (exit 2, the reasons on stderr) unless the environment is on `stellar:pubnet` with `operatedByMe: true`, pins mainnet USDC, has an https RPC and an x402 endpoint, `WASIT_MAINNET_PAYER_SECRET` is set, and it is not running in CI.
 
@@ -132,8 +134,8 @@ Every tool returns both prose and `structuredContent`:
 - [Website](https://usewasit.dev)
 - [`@wasit-dev/cli`](https://www.npmjs.com/package/@wasit-dev/cli) — the same checks, from a terminal
 - [`@wasit-dev/core`](https://www.npmjs.com/package/@wasit-dev/core) — the underlying check suite
-- [Full MCP guide](https://github.com/wasit-dev/wasit/blob/main/docs/guides/mcp.md) — Claude Desktop logs, other clients, the destructive-tool design rationale in full
+- [Full MCP guide](https://github.com/wasit-labs/wasit/blob/main/docs/guides/mcp.md) — Claude Desktop logs, other clients, the destructive-tool design rationale in full
 
 ## License
 
-Apache-2.0 — see [LICENSE](https://github.com/wasit-dev/wasit/blob/main/LICENSE).
+Apache-2.0 — see [LICENSE](https://github.com/wasit-labs/wasit/blob/main/LICENSE).

@@ -75,6 +75,6 @@ jobs:
       # cannot read the key from Wasit's process; code that ran earlier in the job
       # as the runner's user is not kept from it, nor from the job's token, which
       # the action gives to the steps that call gh.
-      - uses: wasit-dev/wasit/action@<tag-or-commit-sha>
+      - uses: wasit-labs/wasit/action@<tag-or-commit-sha>
         with:
           config: wasit.config.json

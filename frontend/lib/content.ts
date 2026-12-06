@@ -166,7 +166,7 @@ export function extractSection(markdown: string, heading: string): string | null
  * by docLinkHref() below — see components/docs-article.tsx, which passes
  * it to react-markdown as `urlTransform`.
  */
-const REPO_BLOB_BASE = "https://github.com/wasit-dev/wasit/blob/main/";
+const REPO_BLOB_BASE = "https://github.com/wasit-labs/wasit/blob/main/";
 
 /**
  * Repo files the docs site republishes, and the group key each one is
@@ -176,6 +176,7 @@ const REPO_BLOB_BASE = "https://github.com/wasit-dev/wasit/blob/main/";
  * and is sent to GitHub instead.
  */
 const SITE_GROUP_BY_REPO_PATH: Record<string, string> = {
+  "docs/guides/guides.md": "guides",
   "docs/guides/cli.md": "cli",
   "docs/guides/mcp.md": "mcp",
   "docs/guides/core.md": "core",
@@ -258,6 +259,7 @@ export function docLinkHref(href: string, sourceFile: string): string {
  * pages all start ["cli", ...]).
  */
 const GROUP_SOURCE_FILES: Record<string, string> = {
+  guides: "docs/guides/guides.md",
   cli: "docs/guides/cli.md",
   mcp: "docs/guides/mcp.md",
   core: "docs/guides/core.md",
@@ -440,11 +442,11 @@ export function getWhyItExistsMarkdown(): string {
     .replace(/^##\s+The Problem\s*\n+/, "")
     .replace(
       /\(docs\/CHECKS\.md(#[^)]*)?\)/g,
-      "(https://github.com/wasit-dev/wasit/blob/main/docs/CHECKS.md$1)"
+      "(https://github.com/wasit-labs/wasit/blob/main/docs/CHECKS.md$1)"
     )
     .replace(
       /\(docs\/findings\/upstream-sdk\.md\)/g,
-      "(https://github.com/wasit-dev/wasit/blob/main/docs/findings/upstream-sdk.md)"
+      "(https://github.com/wasit-labs/wasit/blob/main/docs/findings/upstream-sdk.md)"
     )
     .trim();
 
@@ -476,24 +478,6 @@ export function getWhyItExistsMarkdown(): string {
  * job, done for every section rather than three hand-picked ones.
  */
 export function getAboutMarkdown(): string {
-  const readme = readRepoDoc("README.md");
-  const statusSection = extractSection(readme, "Status");
-  if (!statusSection) {
-    throw new Error(
-      'docs: README.md has no "## Status" section anymore — update getAboutMarkdown() in lib/content.ts.'
-    );
-  }
-
-  const status = statusSection
-    .replace(
-      /\(docs\/evidence\/([^)]+)\)/g,
-      "(https://github.com/wasit-dev/wasit/blob/main/docs/evidence/$1)"
-    )
-    .replace(/\(#design-notes\)/g, "(https://github.com/wasit-dev/wasit#design-notes)")
-    .replace(/\[docs\/CHECKS\.md\]\(docs\/CHECKS\.md\)/g, "[Check Catalogue](/docs/checks/overview)")
-    .replace(/\n+---\s*$/, "")
-    .trim();
-
   return `![Wasit Labs](/wasit-labs-logo.svg)
 
 # Introduction
@@ -535,8 +519,6 @@ Both are thin adapters over
 [\`@wasit-dev/core\`](https://www.npmjs.com/package/@wasit-dev/core) — there is
 only one implementation of each check, so a CLI run and an agent's run can
 never disagree about the same target.
-
-${status}
 `;
 }
 

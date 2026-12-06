@@ -167,7 +167,7 @@ const ALL_HACKATHONS: Hackathon[] = [
         links: [
           { label: "Security policy", href: "/docs/security/overview", note: "How keys are handled and which services you may test." },
           { label: "Changelog", href: "/changelog", note: "Explore changes and improvements across Wasit releases." },
-          { label: "Wasit on GitHub", href: "https://github.com/wasit-dev/wasit", note: "Source code, issues, and contributions." },
+          { label: "Wasit on GitHub", href: "https://github.com/wasit-labs/wasit", note: "Source code, issues, and contributions." },
           { label: "@wasit-dev/cli on npm", href: "https://www.npmjs.com/package/@wasit-dev/cli", note: "Explore the Wasit command line package." },
         ],
       },

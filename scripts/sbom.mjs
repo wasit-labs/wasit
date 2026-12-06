@@ -15,7 +15,7 @@
  *   so run this script at the release tag.
  *
  * `npm sbom` refuses a tree with an unmet peer range, and @stellar/mpp's
- * peer ranges are not met (https://github.com/wasit-dev/Wasit/issues/3).
+ * peer ranges are not met (https://github.com/wasit-labs/Wasit/issues/3).
  * The tree is therefore read with --legacy-peer-deps, which leaves peer
  * edges out of that validation; the packages it reads are the same. The
  * unmet ranges are printed, so the release notes can name them.

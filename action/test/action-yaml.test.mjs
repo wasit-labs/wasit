@@ -52,7 +52,7 @@ describe("action.yml", () => {
     assert.deepEqual(Object.keys(action.inputs).filter((name) => /mainnet|pubnet|optin/i.test(name)), ["mainnet"]);
     assert.equal(action.inputs.mainnet.default, "false");
     const text = action.inputs.mainnet.description;
-    assert.match(text, /^Beta\. true pays on Stellar mainnet \(stellar:pubnet\), real funds,/);
+    assert.match(text, /^true pays on Stellar mainnet \(stellar:pubnet\), real funds,/);
     for (const rule of [/workflow_dispatch/, /GitHub-hosted/, /tier: payment/, /WASIT_MAINNET_PAYER_SECRET/, /exit 2/, /wasit-mainnet-ledger/]) {
       assert.match(text, rule);
     }
@@ -363,12 +363,12 @@ describe("the template workflow for builders", () => {
     assert.equal(job.steps[0].with["persist-credentials"], false);
     assert.equal(uses[1], "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020");
     assert.equal(String(job.steps[1].with["node-version"]), "22");
-    assert.match(uses[2], /^wasit-dev\/wasit\/action@/);
+    assert.match(uses[2], /^wasit-labs\/wasit\/action@/);
   });
 
   it("does not invent a version of the Action: it has a placeholder to replace, not a branch or a made-up commit", () => {
     const reference = Object.values(workflow.jobs)[0].steps.at(-1).uses;
-    assert.equal(reference, "wasit-dev/wasit/action@<tag-or-commit-sha>");
+    assert.equal(reference, "wasit-labs/wasit/action@<tag-or-commit-sha>");
     assert.match(text, /replace .*<tag-or-commit-sha>/i);
   });
 

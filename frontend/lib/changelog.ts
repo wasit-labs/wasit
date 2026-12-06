@@ -15,7 +15,7 @@ export type Release = {
   tagUrl: string | null
 }
 
-const REPO = "https://github.com/wasit-dev/wasit"
+const REPO = "https://github.com/wasit-labs/wasit"
 
 /** `## [0.7.0] — 2026-10-08` or `## [0.8.0-beta.3] - 2026-11-30`. Other `##` headings are skipped. */
 const RELEASE_HEADING = /^\[([^\]]+)\]\s+[-—]\s+(\d{4}-\d{2}-\d{2})\s*$/

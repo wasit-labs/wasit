@@ -1,6 +1,6 @@
 {
   "name": "@wasit-dev/core",
-  "version": "0.8.0-beta.3",
+  "version": "0.8.0",
   "description": "Check suite for x402/MPP protocol-conformance testing on Stellar. Powers the wasit CLI and wasit-mcp server.",
   "type": "module",
   "main": "dist/index.js",
@@ -10,12 +10,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wasit-dev/wasit.git",
+    "url": "git+https://github.com/wasit-labs/wasit.git",
     "directory": "packages/core"
   },
-  "homepage": "https://github.com/wasit-dev/wasit#readme",
+  "homepage": "https://github.com/wasit-labs/wasit#readme",
   "bugs": {
-    "url": "https://github.com/wasit-dev/wasit/issues"
+    "url": "https://github.com/wasit-labs/wasit/issues"
   },
   "keywords": [
     "stellar",

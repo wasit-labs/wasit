@@ -120,7 +120,7 @@ try {
   // Reported, never failed on. @stellar/mpp's peer ranges sit two majors
   // behind the SDK this project uses, so a clean install nests an older
   // Stellar package that the checkout deduplicates away — the condition
-  // tracked in https://github.com/wasit-dev/Wasit/issues/3, which only
+  // tracked in https://github.com/wasit-labs/Wasit/issues/3, which only
   // upstream can resolve. Failing here would block every release over
   // something we cannot fix; printing it means nobody has to remember
   // that the checkout's tree is not the shipped one.

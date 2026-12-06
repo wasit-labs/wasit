@@ -1,0 +1,51 @@
+name: GitHub Packages
+
+# Puts a copy of the three packages on GitHub Packages when a release is published, next to
+# npm. GitHub requires the scope to equal the organization, so the copies there are
+# @wasit-labs/core, cli and server; scripts/github-packages.mjs makes them from the same
+# tarballs npm gets. npm stays the place to install from: GitHub's npm registry asks for a
+# token even to read a public package.
+#
+# It runs for a stable release, not a pre-release, and by hand with the tag to publish. The
+# checkout is the release's tag, so what is uploaded is what the tag holds.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "The release tag to publish, for example v0.8.0"
+        required: true
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    name: Publish to GitHub Packages
+    if: github.event_name == 'workflow_dispatch' || github.event.release.prerelease == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.event.release.tag_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: package-lock.json
+          registry-url: https://npm.pkg.github.com
+
+      - run: npm ci
+
+      # Core first: cli and server compile against its emitted declarations.
+      - run: npm run build -w packages/core
+      - run: npm run build -w packages/cli
+      - run: npm run build -w packages/server
+
+      - name: Publish @wasit-labs/core, cli and server
+        run: node scripts/github-packages.mjs --publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

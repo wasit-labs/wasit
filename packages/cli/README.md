@@ -6,9 +6,9 @@ Protocol-compliance testing for **x402** and **MPP** on Stellar, from your termi
 
 For both MPP charge payments and x402 payments it verifies the settlement independently — via Stellar RPC and the token contract's own on-chain transfer event, rather than the response the service returns.
 
-**Testnet by default.** Several checks settle real transactions. The payment checks pay on test networks only: any other network, `stellar:pubnet` included, is refused before a key is read, but for `wasit run --mainnet` (beta, below). Do not use production keys: the mainnet opt-in takes a dedicated account only.
+**Testnet by default.** Several checks settle real transactions. The payment checks pay on test networks only: any other network, `stellar:pubnet` included, is refused before a key is read, but for `wasit run --mainnet` (below). Do not use production keys: the mainnet opt-in takes a dedicated account only.
 
-**This README describes 0.8.0-beta.3**, a pre-release on npm under the `beta` tag (`npm install -g @wasit-dev/cli@beta`). `latest` is still 0.7.0. New in 0.8.0-beta.3: fixes for what a fresh install pulled in (the address-bound Stellar credentials of `@stellar/stellar-sdk` 17, `@solana/kit` 8 and version 1 Solana transactions), the x402 libraries pinned to the versions the suites ran on, a clean exit on Windows, and `X402-10` on Stellar waiting on the chain (see the CHANGELOG). New in 0.8.0-beta.2: `wasit init`, which writes the config from one unpaid request to your route and can set up a testnet payer; MPP charge and channel checks in `wasit run`; the capped mainnet opt-in, `wasit run --mainnet` (beta, x402 only); and "resource consumed", the result for a single-use route. New in 0.8.0-beta.1: `wasit run` for a whole service from a `wasit.config.json`, `wasit ci-report`, the GitHub Action, a seventeenth check (`X402-11`), and a cap on every payment Wasit signs.
+**New in 0.8.0**, compared with 0.7.0: `wasit run` for a whole service from a `wasit.config.json`; `wasit init`, which writes that config from one unpaid request to your route (on a test network, or x402 on Stellar mainnet) and can set up a testnet payer; `wasit demo`; MPP charge and channel checks in `wasit run`; `wasit ci-report` and the GitHub Action; a seventeenth check (`X402-11`); a cap on every payment Wasit signs; the capped mainnet opt-in, `wasit run --mainnet` (x402 on Stellar only); "resource consumed", the result for a single-use route; and fixes for what a fresh install pulled in. The CHANGELOG has the details.
 
 ## Install
 
@@ -33,11 +33,13 @@ payment.
 
 Tested on Windows 11 with Node 24 in PowerShell (2026-11-29, `0.8.0-beta.2`), for the read-only run (`wasit run --read-only --start`); no other Windows version has been run.
 
-- PowerShell blocks `npm.ps1` and `npx.ps1` by default ("running scripts is disabled on this system"). Call the `.cmd` files instead: `npm.cmd install -g @wasit-dev/cli@beta`, `npx.cmd wasit --version`. Changing the policy (`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`) also works, and is your choice.
+- PowerShell blocks `npm.ps1` and `npx.ps1` by default ("running scripts is disabled on this system"). Call the `.cmd` files instead: `npm.cmd install -g @wasit-dev/cli`, `npx.cmd wasit --version`. Changing the policy (`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`) also works, and is your choice.
 - Pressing Ctrl+C while `npx.cmd` runs `wasit` makes `cmd.exe` ask "Terminate batch job (Y/N)?" itself. To stop without that question, run Node on the CLI's file directly: `node .\node_modules\@wasit-dev\cli\dist\index.js run --start`.
 - The GitHub Action runs on Linux runners only.
 
 ## Quick start
+
+To see what the output looks like before you point it at anything, `wasit demo` runs the read-only checks against three small paywalls it starts on your machine: no key, no project, nothing leaves the machine.
 
 The default posture costs nothing — no keys required:
 
@@ -55,6 +57,14 @@ wasit run --read-only                                                   # what i
 ```
 
 ## Commands
+
+### `wasit demo`: the checks against paywalls that ship with it (new in 0.8.0)
+
+```bash
+wasit demo
+```
+
+No wallet, key or project needed. It starts three small paywalls on this machine (one conformant, one whose challenge header cannot be decoded, one that sends x402 version 1), runs the read-only x402 checks (`X402-01`–`05`) against each, prints the results as `wasit test` does, and stops them. Nothing is paid or signed, no `.env` or project is read, and nothing leaves the machine. Its exit code is `0` whatever the checks say: the demo shows what the output looks like, it is not a verdict on anything.
 
 ### `wasit test` — x402
 
@@ -114,22 +124,25 @@ wasit mpp-channel --target <url> [options]
 
 `--channel` **asserts**, it does not select: the channel under test is resolved from the target's own 402 challenge, so every check in a run reports on the same contract. When `--channel` differs from what the target advertises, `MPP-10` fails and inspects nothing.
 
-### `wasit init`: write the config for one route (new in 0.8.0-beta.2)
+### `wasit init`: write the config for one route (new in 0.8.0)
 
 ```bash
 wasit init --url http://127.0.0.1:3000/api/weather --operated-by-me
 wasit init --url http://127.0.0.1:3000/api/chat --method POST --body-file body.json --operated-by-me --start "npm start"
 wasit init --url http://127.0.0.1:3000/mpp/chat --operated-by-me --protocol mpp-charge
+wasit init --url https://api.example.com/paid --env mainnet --operated-by-me --pin-pay-to G...
 wasit init                             # at a terminal: asks for what you leave out
 ```
 
 Writes a `wasit.config.json` for one paid route of a service you operate. It sends the route one unpaid request (the method and body you give, and the `WASIT_HEADER_*` headers `wasit run` sends), follows at most one redirect inside the route's origin, and pays and signs nothing. The 402 tells x402 from MPP and gives the protocol, the network, the receiving address and asset (pinned), and for an MPP channel its contract. A route that answers 200, 500 or 503, or does not answer, writes nothing; `--no-read` writes the route from the flags alone, as x402.
 
-Nothing is written without `--operated-by-me` (at a terminal, `init` asks): Wasit tests only services their operator runs. At a terminal `init` asks only for what the flags leave out; without one it asks nothing and names the missing flags (exit 2). An existing config is added to, never overwritten (`--force` replaces it), and a route it already has exactly as given is left as it is, so `init` can run again. It writes test networks only, never a header of the route (send a credential in a `WASIT_HEADER_<NAME>` variable), and never a key or a `WASIT_HEADER_*` value. A URL whose query has a parameter named like a credential (`api_key`, `token`, `sig`), given with `--url` or reached by the redirect, is refused, and nothing is written. After writing it prints what it read from your service, what you gave, what it filled in by default and what it did not read, then the next command: `wasit run --read-only` for x402, `wasit run --dry-run` for MPP, which has no read-only checks. Exit codes: `0` the config has the route (written now, or already there as given); `2` `init` refused and nothing was written.
+Nothing is written without `--operated-by-me` (at a terminal, `init` asks): Wasit tests only services their operator runs. At a terminal `init` asks only for what the flags leave out; without one it asks nothing and names the missing flags (exit 2). An existing config is added to, never overwritten (`--force` replaces it), and a route it already has exactly as given is left as it is, so `init` can run again. It writes a test network, or x402 on Stellar mainnet (below); never a header of the route (send a credential in a `WASIT_HEADER_<NAME>` variable), and never a key or a `WASIT_HEADER_*` value. A URL whose query has a parameter named like a credential (`api_key`, `token`, `sig`), given with `--url` or reached by the redirect, is refused, and nothing is written. After writing it prints what it read from your service, what you gave, what it filled in by default and what it did not read, then the next command: `wasit run --read-only` for x402, `wasit run --dry-run` for MPP, which has no read-only checks. Exit codes: `0` the config has the route (written now, or already there as given); `2` `init` refused and nothing was written.
 
 **Key setup (Stellar testnet only)**, with `--setup-keys` or a yes at a terminal, after the config is written. First `init` checks that git will not commit `.env`: it must not be tracked and must be ignored, else `.env` is added to `.gitignore` (asked at a terminal) or no key is written. A key that is already set is kept and its account only read. Otherwise `init` makes a testnet key (`STELLAR_PRIVATE_KEY` for x402, `MPP_PAYER_SECRET` for MPP charge), appends it to `.env` without showing the secret, funds it with Friendbot, adds the USDC trustline and swaps 10 test XLM for test USDC on the public test exchange, then prints a status table; what it could not finish is in the table with the command that finishes it. An MPP channel gets no key: `COMMITMENT_SECRET_HEX` must be the key the channel was opened with. A variable set to nothing in your shell hides `.env` from `wasit run`, so `init` says so and writes no key. The key setup never changes the exit code.
 
-### `wasit run`: a whole service from `wasit.config.json` (new in 0.8.0-beta.1)
+**Stellar mainnet.** For a route that offers x402 on `stellar:pubnet` only (or with `--network stellar:pubnet`), `init` writes the environment for the read-only checks and, when the pin can be written, for the capped opt-in. It does not copy the receiving address from the route: it asks for yours (`--pin-pay-to`, or a question at a terminal) and writes the pin only when the two are the same and the asset is Circle's USDC; when they differ it stops and shows both. It never creates, funds, reads or asks for a mainnet key, never writes `WASIT_MAINNET_PAYER_SECRET`, and never switches the opt-in on (`wasit run --mainnet`, for one run). MPP is never written on mainnet.
+
+### `wasit run`: a whole service from `wasit.config.json` (new in 0.8.0)
 
 ```bash
 wasit run --read-only --start           # the free checks, X402-01 to 05, with the service started from the config
@@ -139,15 +152,15 @@ wasit run --start                       # the payment tier, on a test network
 
 `wasit.config.json` (version 1) holds a service's endpoints, methods, request bodies and environments. The loader is strict: an unknown key is an error, and secrets, the mainnet opt-in and per-payment caps have no place in it. `wasit run` runs every endpoint (`--env`, `--endpoint`) and writes one report (`--json`, `--out`); it can start the service itself (`--start`, `--start-if-local`) and compare with the report of the default branch (`--baseline`).
 
-Without `--read-only` or `--dry-run` the run is the payment tier. It pays on test networks only, when the environment has `operatedByMe: true` and the chain's key variable is set: at most $1.00 a payment and $5.00 a run (`maxRunUsd` can only lower it), only to the `payTo` and asset the config pins. In GitHub Actions it pays only on a push to the default branch, a schedule and `workflow_dispatch`; a pull request runs the read-only checks. In another CI the payment tier is refused with exit 2: use `--read-only` there. On `stellar:pubnet` a paying run needs `--mainnet` (beta, x402 only, real USDC): it runs only when every rule of the mainnet opt-in holds, says `MAINNET RUN` in its first line, writes every signature to a run ledger before the key signs, and refuses a payer that holds less than the run needs to finish its checks (it says how much is missing), and ends by comparing the payer's balances with that ledger (consistent, explained by checks that FAILed, or inconsistent: exit 2); it does not read `.env`, so export `WASIT_MAINNET_PAYER_SECRET` in the shell; `wasit run --help` lists the rules. `wasit run --dry-run` on `stellar:pubnet` reads no key. A run that will pay checks its RPC before it starts the service, so an RPC that `service.start` itself starts is not up yet and the run stops with exit 2: start such an RPC before `wasit run`. `wasit run --help` lists every option.
+Without `--read-only` or `--dry-run` the run is the payment tier. It pays on test networks only, when the environment has `operatedByMe: true` and the chain's key variable is set: at most $1.00 a payment and $5.00 a run (`maxRunUsd` can only lower it), only to the `payTo` and asset the config pins. In GitHub Actions it pays only on a push to the default branch, a schedule and `workflow_dispatch`; a pull request runs the read-only checks. In another CI the payment tier is refused with exit 2: use `--read-only` there. On `stellar:pubnet` a paying run needs `--mainnet` (x402 only, real USDC): it runs only when every rule of the mainnet opt-in holds, says `MAINNET RUN` in its first line, writes every signature to a run ledger before the key signs, and refuses a payer that holds less than the run needs to finish its checks (it says how much is missing), and ends by comparing the payer's balances with that ledger (consistent, explained by checks that FAILed, or inconsistent: exit 2); it does not read `.env`, so export `WASIT_MAINNET_PAYER_SECRET` in the shell; `wasit run --help` lists the rules. `wasit run --dry-run` on `stellar:pubnet` reads no key. A run that will pay checks its RPC before it starts the service, so an RPC that `service.start` itself starts is not up yet and the run stops with exit 2: start such an RPC before `wasit run`. `wasit run --help` lists every option.
 
 For an endpoint with a `reject` case in the config, on Stellar, the payment tier also runs `X402-11`: a valid payment is sent with the request the service must refuse, and the chain is read until that payment's authorization has expired, up to six minutes.
 
-**MPP in `wasit run` (new in 0.8.0-beta.2).** MPP endpoints run in the payment tier on `stellar:testnet` only, by the same rules as x402: `MPP-01` (charge) with `MPP_PAYER_SECRET`, planned from its unpaid challenge and held to the same caps, in the same budget as x402, and `MPP-10`, `11`, `12` and `14` (channel) with `COMMITMENT_SECRET_HEX`, with the channel and its expected terms from the config. With a channel in the config, commitments are signed for that channel only, and a route whose challenge names another gets none. The channel checks sign commitments off-chain and Wasit sends no transaction for them, so they are not charged to the cap. `MPP-13`, which closes a channel for good, is never run by `wasit run`. The network and the channel come from the config: `MPP_STELLAR_NETWORK` and `CHANNEL_CONTRACT` are not read. An MPP endpoint is sent a plain GET: one with a method, a body or headers is not sent anything. A mainnet run pays its x402 endpoints only.
+**MPP in `wasit run` (new in 0.8.0).** MPP endpoints run in the payment tier on `stellar:testnet` only, by the same rules as x402: `MPP-01` (charge) with `MPP_PAYER_SECRET`, planned from its unpaid challenge and held to the same caps, in the same budget as x402, and `MPP-10`, `11`, `12` and `14` (channel) with `COMMITMENT_SECRET_HEX`, with the channel and its expected terms from the config. With a channel in the config, commitments are signed for that channel only, and a route whose challenge names another gets none. The channel checks sign commitments off-chain and Wasit sends no transaction for them, so they are not charged to the cap. `MPP-13`, which closes a channel for good, is never run by `wasit run`. The network and the channel come from the config: `MPP_STELLAR_NETWORK` and `CHANNEL_CONTRACT` are not read. An MPP endpoint is sent a plain GET: one with a method, a body or headers is not sent anything. A mainnet run pays its x402 endpoints only.
 
-**Single-use routes (new in 0.8.0-beta.2).** A route that can be bought once answers 409 where a new 402 was expected, after `X402-06`'s payment was served. `X402-07`, `09`, `10` and `11` need a new challenge to pay, so they are skipped as "resource consumed" (nothing is signed for them, and the route is not asked again); `X402-08`, the replay, needs none and still runs. A 409 before any payment of the run skips `X402-06` with that reason.
+**Single-use routes (new in 0.8.0).** A route that can be bought once answers 409 where a new 402 was expected, after `X402-06`'s payment was served. `X402-07`, `09`, `10` and `11` need a new challenge to pay, so they are skipped as "resource consumed" (nothing is signed for them, and the route is not asked again); `X402-08`, the replay, needs none and still runs. A 409 before any payment of the run skips `X402-06` with that reason.
 
-### `wasit ci-report`: the pull request comment and the job summary (new in 0.8.0-beta.1)
+### `wasit ci-report`: the pull request comment and the job summary (new in 0.8.0)
 
 ```bash
 wasit ci-report --report wasit-report.json --comment comment.md
@@ -194,7 +207,7 @@ must be a testnet account with a USDC trustline. See `wasit serve --help`.
 
 ### The interactive dashboard
 
-Running `wasit` with no arguments in a terminal opens a menu: the same three check runners, a catalogue browser, and a wallet screen, driven by arrow keys. A run shows a live elapsed timer and per-check progress, and `s` saves the finished run to `wasit-<protocol>-<timestamp>.json` — the same shape `--json` prints. Piped or in CI it prints help instead, so nothing that scripts Wasit today changes behaviour. See [`docs/guides/cli.md`](https://github.com/wasit-dev/wasit/blob/main/docs/guides/cli.md).
+Running `wasit` with no arguments in a terminal opens a menu: the same three check runners, a catalogue browser, and a wallet screen, driven by arrow keys. A run shows a live elapsed timer and per-check progress, and `s` saves the finished run to `wasit-<protocol>-<timestamp>.json` — the same shape `--json` prints. Piped or in CI it prints help instead, so nothing that scripts Wasit today changes behaviour. See [`docs/guides/cli.md`](https://github.com/wasit-labs/wasit/blob/main/docs/guides/cli.md).
 
 ## Reading output
 
@@ -239,21 +252,21 @@ A run with both a failure and an error exits `1` — a real finding outranks a m
 | `CHANNEL_CONTRACT` | `mpp-channel` (optional assertion) |
 | `CHANNEL_CONTRACT_DISPOSABLE` | `mpp-channel --allow-destructive` |
 | `WASIT_USDC_DISTRIBUTOR_SECRET` | `wallet fund --asset usdc` (optional) |
-| `WASIT_MAINNET_PAYER_SECRET` | `run --mainnet` only (beta): a dedicated account's secret, exported in the shell, never in `.env` |
+| `WASIT_MAINNET_PAYER_SECRET` | `run --mainnet` only: a dedicated account's secret, exported in the shell, never in `.env` |
 
 All keys are **testnet only**, except `WASIT_MAINNET_PAYER_SECRET`, which `wasit run --mainnet` reads from the shell alone (a dedicated account; see `wasit run`). `wasit` also reads a `.env` file in the current working directory — pass `--payer-key` / `--commitment-key` directly to override it for a single run. `wasit run` does not read `.env` in CI, nor with `--mainnet`.
 
 ## What's checked
 
-Seventeen checks across x402 and MPP (`X402-11` is new in 0.8.0-beta.1), each traced to a written spec clause — the full catalogue, with pass criteria and spec references, is in [`docs/CHECKS.md`](https://github.com/wasit-dev/wasit/blob/main/docs/CHECKS.md).
+Seventeen checks across x402 and MPP (`X402-11` is new in 0.8.0), each traced to a written spec clause — the full catalogue, with pass criteria and spec references, is in [`docs/CHECKS.md`](https://github.com/wasit-labs/wasit/blob/main/docs/CHECKS.md).
 
 ## Related
 
 - [Website](https://usewasit.dev)
 - [`@wasit-dev/core`](https://www.npmjs.com/package/@wasit-dev/core) — the check suite this CLI runs, if you're building your own tooling on top
 - [`@wasit-dev/server`](https://www.npmjs.com/package/@wasit-dev/server) — the same checks as MCP tools, for Claude Code and other agents
-- [Full documentation](https://github.com/wasit-dev/wasit) — CLI guide, MCP guide, configuration, design notes
+- [Full documentation](https://github.com/wasit-labs/wasit) — CLI guide, MCP guide, configuration, design notes
 
 ## License
 
-Apache-2.0 — see [LICENSE](https://github.com/wasit-dev/wasit/blob/main/LICENSE).
+Apache-2.0 — see [LICENSE](https://github.com/wasit-labs/wasit/blob/main/LICENSE).

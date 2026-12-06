@@ -3,7 +3,7 @@ description: >-
   Runs Wasit's x402 and MPP checks against your service inside the job,
   comments the result on the pull request, and compares it with main. The
   payment tier pays on test networks, on push to the default branch, schedule
-  and workflow_dispatch; with mainnet: true (beta) it pays x402 on Stellar
+  and workflow_dispatch; with mainnet: true it pays x402 on Stellar
   mainnet, on workflow_dispatch only. Runs on pull_request, push, schedule, workflow_dispatch
   and merge_group, and refuses any other event. Linux runners. Needs Node 22
   or later (add actions/setup-node before this step).
@@ -38,7 +38,7 @@ inputs:
     default: ""
   mainnet:
     description: >-
-      Beta. true pays on Stellar mainnet (stellar:pubnet), real funds, in USDC
+      true pays on Stellar mainnet (stellar:pubnet), real funds, in USDC
       only, at most $1.00 a payment and $5.00 a run: honoured only on
       workflow_dispatch, on a GitHub-hosted runner, with tier: payment, and
       every other rule of wasit run --mainnet holds (the default branch, a

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="frontend/public/logo-light.svg" />
-  <img src="frontend/public/logo-dark.svg" alt="Wasit" width="360" />
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/wasit-labs-logo-light.svg" />
+  <img src="docs/media/wasit-labs-logo-dark.svg" alt="Wasit Labs" width="300" />
 </picture>
 
 # Wasit
@@ -17,7 +17,7 @@ token contract's transfer event on Stellar, the token's `Transfer` log on Base
 and Ethereum, the token balances on Solana. x402 is tested on Stellar testnet,
 Base Sepolia, Ethereum Sepolia and Solana devnet; MPP on Stellar testnet.
 
-[![CI](https://github.com/wasit-dev/wasit/actions/workflows/ci.yml/badge.svg)](https://github.com/wasit-dev/wasit/actions/workflows/ci.yml)
+[![CI](https://github.com/wasit-labs/wasit/actions/workflows/ci.yml/badge.svg)](https://github.com/wasit-labs/wasit/actions/workflows/ci.yml)
 [![Testnets](https://img.shields.io/badge/Testnets-Stellar%20%C2%B7%20Base%20%C2%B7%20Ethereum%20%C2%B7%20Solana-7c3aed)](docs/guides/cli.md)
 [![x402](https://img.shields.io/badge/Protocol-x402%20v2-0891b2)](https://x402.org)
 [![MPP](https://img.shields.io/badge/Protocol-MPP-111827)](https://paymentauth.org)
@@ -42,7 +42,6 @@ Base Sepolia, Ethereum Sepolia and Solana devnet; MPP on Stellar testnet.
 - [Who You May Point It At](#who-you-may-point-it-at)
 - [What a Passing Result Means](#what-a-passing-result-means)
 - [The Problem](#the-problem)
-- [Status](#status)
 - [Install](#install)
 - [Building from source](#building-from-source)
 - [Trying It](#trying-it)
@@ -177,33 +176,6 @@ Wasit exists so these are found by a tool, before they are found by a user.
 
 ---
 
-## Status
-
-| Area                                   | Status                                                                                                                                                                                                       |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| x402 read-only checks (`X402-01`–`05`) | Done, on a challenge from any chain; verified against a real facilitator                                                                                                                                     |
-| x402 payment checks (`X402-06`–`10`)  | Done on Stellar testnet, Base Sepolia, Ethereum Sepolia and Solana devnet, settlement verified from each chain's own record                                                                                    |
-| MPP charge mode (`MPP-01`)             | Done, settlement verified from contract events; pays only on the run's network                                                                                                                               |
-| MPP channel mode (`MPP-10`–`14`)       | Done, including destructive close                                                                                                                                                                            |
-| CLI                                    | Done — six subcommands in 0.7.0, `wasit serve` among them, eight in 0.8.0-beta.1 (`wasit run`, `wasit ci-report`) and nine in 0.8.0-beta.2 (`wasit init`), plus an interactive dashboard                                                                                                                              |
-| Testnet wallet tooling                 | Done — `wasit wallet` create/fund/status on Stellar testnet, and for the x402 payer on Base Sepolia, Ethereum Sepolia and Solana devnet                                                                      |
-| MCP server                             | Done, three tools, one more behind the destructive opt-in, and one behind the mainnet opt-in (beta, 0.8.0-beta.2)                                                                                                                                                                     |
-| `wasit.config.json`, `wasit run`, `wasit ci-report` | Since 0.8.0-beta.1 (npm tag `beta`): every endpoint of a service from one config, a read-only tier and a payment tier, and the pull request comment and job summary from the report. In 0.8.0-beta.2: `wasit init` writes the config for a route from one unpaid request, and `wasit run` runs MPP charge and channel on Stellar testnet |
-| GitHub Action (`action/`)              | Since 0.8.0-beta.1: runs `wasit run` in a workflow; on a pull request it comments and, with `checks: write`, adds a check, "Wasit conformance"; it pays only on a push to the default branch, a schedule or a run started by hand, on test networks, and on Stellar mainnet only with `mainnet: true` (beta, 0.8.0-beta.2, below) |
-| `X402-11`, rejected request not settled | Since 0.8.0-beta.1: on Stellar, through `wasit run`, for an endpoint with a `reject` case |
-| Error taxonomy and exit codes          | Done                                                                                                                                                                                                         |
-| Wasit's own test suite                 | Done — offline (no keys, no target, no network); type-check and tests both run in CI                                                                                                                          |
-| Testing against third-party services   | Done — one third-party service, [defi-copilot](docs/evidence/2026-09-28-authorized-third-party-run.md), tested with its operator's written authorization as a local instance, plus Stellar's own reference implementations ([x402](docs/evidence/2026-09-06-reference-implementation-run.md), [MPP](docs/evidence/2026-09-24-official-sdk-reference-run.md)); reported in aggregate in [conformance-findings.md](docs/findings/conformance-findings.md) |
-| Upstream reports to SDK maintainers    | Filed — [stellar-mpp-sdk#66](https://github.com/stellar/stellar-mpp-sdk/issues/66), [#67](https://github.com/stellar/stellar-mpp-sdk/issues/67), [#70](https://github.com/stellar/stellar-mpp-sdk/issues/70) (closed; fix merged, unreleased), [#82](https://github.com/stellar/stellar-mpp-sdk/issues/82) (fixed in [#83](https://github.com/stellar/stellar-mpp-sdk/pull/83), verified), [#89](https://github.com/stellar/stellar-mpp-sdk/issues/89) |
-| Published to npm                       | Yes — `@wasit-dev/core`, `@wasit-dev/cli`, `@wasit-dev/server`: 0.7.0 under `latest`, 0.8.0-beta.3 under `beta` |
-| Mainnet                                | Beta, x402 on Stellar only, since 0.8.0-beta.2: `wasit run --mainnet`, the Action's `mainnet: true` and the MCP server's start-up opt-in pay USDC on `stellar:pubnet`, at most $1.00 a payment and $5.00 a run, from a dedicated payer holding at most $10.00; validated on our own service on 2026-11-23 ([SECURITY.md](SECURITY.md#mainnet-opt-in-beta)). Any other payment off the test networks is refused before a key is read. MPP never pays on mainnet |
-
-Seventeen checks are implemented. Sixteen are reachable from both front ends; `X402-11`, new in 0.8.0-beta.1, runs through `wasit run`. Every one is
-traced to a written spec clause in [docs/CHECKS.md](docs/CHECKS.md); a check that
-cannot be traced is out of scope by construction.
-
----
-
 ## Install
 
 Requires Node.js `>=22`.
@@ -215,14 +187,13 @@ npx @wasit-dev/cli test --target https://your-service.example/paid --read-only
 # or keep it around
 npm install -g @wasit-dev/cli
 wasit test --target https://your-service.example/paid --read-only
-
-# the pre-release, 0.8.0-beta.3: wasit init, wasit run (x402 and MPP), wasit ci-report, X402-11 and the mainnet opt-in (beta)
-npm install -g @wasit-dev/cli@beta
 ```
 
 That runs `X402-01` through `X402-05` against your own service. It costs
 nothing, needs no keys, and settles no transaction. `wasit checks` lists every
 check the tool can run, and `--json` on any run gives machine-readable output.
+`wasit demo` runs the read-only checks against three small paywalls it starts on
+your machine, before you have a service to point it at.
 
 Running `wasit` with no arguments in a terminal opens an interactive dashboard
 — the same checks, plus a check catalogue browser and a testnet wallet screen,
@@ -247,7 +218,7 @@ Only needed to change Wasit itself, or to run the bundled fixture servers below.
 Developed and verified on Node **v26.8.1**; CI runs Node 22 and 24.
 
 ```bash
-git clone https://github.com/wasit-dev/wasit.git
+git clone https://github.com/wasit-labs/wasit.git
 cd wasit
 npm install
 npm run build
@@ -413,7 +384,7 @@ users actually experience. The revision notes in
 - Expand the catalogue as the x402 and MPP specs stabilise
 - Evidence documents under `docs/evidence/` for each verified run
 
-Not planned: MPP payments on mainnet, contract auditing, a hosted service. Mainnet stays an opt-in for x402 on Stellar, in beta.
+Not planned: MPP payments on mainnet, contract auditing, a hosted service. Mainnet stays an opt-in for x402 on Stellar.
 
 ---
 

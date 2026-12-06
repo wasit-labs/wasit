@@ -43,7 +43,7 @@ export default function TermsPage() {
             <h2 id="open-source-license">2. Open-source License</h2>
             <p>
               The Wasit source code is licensed under the{" "}
-              <a href="https://github.com/wasit-dev/wasit/blob/main/LICENSE" target="_blank" rel="noreferrer noopener">
+              <a href="https://github.com/wasit-labs/wasit/blob/main/LICENSE" target="_blank" rel="noreferrer noopener">
                 Apache License 2.0
               </a>. That license, not this page, governs your rights to
               use, modify, and redistribute the code. If the two ever
@@ -87,7 +87,7 @@ export default function TermsPage() {
                 <strong>Networks.</strong> Wasit is built and tested for test
                 networks: Stellar testnet, and for x402 also Base Sepolia,
                 Ethereum Sepolia and Solana devnet. Payments on any other network
-                are refused by default. A beta opt-in can sign x402 payments on
+                are refused by default. An opt-in can sign x402 payments on
                 Stellar mainnet; it is off by default, capped, and described in
                 the <Link href="/docs/security/overview">Security policy</Link>.
               </li>
@@ -161,7 +161,7 @@ export default function TermsPage() {
             <h2 id="contact">10. Contact</h2>
             <p>
               Questions about these terms can be raised as an issue on{" "}
-              <a href="https://github.com/wasit-dev/wasit" target="_blank" rel="noreferrer noopener">
+              <a href="https://github.com/wasit-labs/wasit" target="_blank" rel="noreferrer noopener">
                 GitHub
               </a>{" "}
               or via{" "}
