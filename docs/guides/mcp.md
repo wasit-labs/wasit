@@ -69,7 +69,7 @@ claude mcp add --transport stdio wasit '--' cmd /c npx -y @wasit-dev/server@0.8.
 ```
 
 A user reported this working on Windows 11 with PowerShell 5.1, Claude Code
-2.1.183 and Node 24 (2026-10-24, wasit-dev/Wasit#15).
+2.1.183 and Node 24 (2026-10-24, wasit-labs/Wasit#15).
 
 ### Claude Desktop
 

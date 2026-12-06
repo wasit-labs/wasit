@@ -2,7 +2,7 @@
 
 All notable changes to Wasit are recorded here. Versions follow [Semantic Versioning](https://semver.org/): patch releases are fixes, minor releases add checks or features without breaking existing usage, major releases break something.
 
-## [0.8.0] - 2026-12-05
+## [0.8.0] - 2026-12-06
 
 The release of the three pre-releases below, with what was added since
 0.8.0-beta.3. Coming from 0.7.0, read the sections of 0.8.0-beta.1,

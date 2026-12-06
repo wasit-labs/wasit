@@ -373,7 +373,7 @@ Only needed to change Wasit itself, or to run the bundled fixture servers
 that let you try a full settlement run against something you control.
 
 \`\`\`bash
-git clone https://github.com/wasit-dev/wasit.git
+git clone https://github.com/wasit-labs/wasit.git
 cd wasit
 npm install
 npm run build

@@ -22,7 +22,7 @@ export default function ChangelogPage() {
         <p>Follow the latest updates, improvements, and releases across Wasit Labs products.</p>
         <p className="cl-source">
           Rendered from{" "}
-          <a href="https://github.com/wasit-dev/wasit/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer noopener">
+          <a href="https://github.com/wasit-labs/wasit/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer noopener">
             CHANGELOG.md
           </a>{" "}
           in the repository.

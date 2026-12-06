@@ -365,7 +365,7 @@ that cites another transaction fails, even a real and successful one
 
 ### A Solana settlement is reported as failing although it settled (`X402-06`)
 
-Known limit, reported in [issue #22](https://github.com/wasit-dev/Wasit/issues/22)
+Known limit, reported in [issue #22](https://github.com/wasit-labs/Wasit/issues/22)
 and not yet fixed. On Solana, Wasit reads the settlement transaction with
 `getTransaction(..., { maxSupportedTransactionVersion: 0 })`
 (`packages/core/src/x402/chains/svm.ts`). The report says that an RPC answers

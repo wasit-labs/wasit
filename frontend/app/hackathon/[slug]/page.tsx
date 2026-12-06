@@ -108,7 +108,7 @@ export default async function HackathonPage({ params }: { params: Promise<{ slug
               timeline={formatDateRange(h.starts, h.ends)}
               prizePool={h.prizePool}
               builds={builds}
-              issuesUrl="https://github.com/wasit-dev/wasit/issues"
+              issuesUrl="https://github.com/wasit-labs/wasit/issues"
             />
           </Suspense>
       </div>

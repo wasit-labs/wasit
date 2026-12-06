@@ -15,7 +15,7 @@ import { MobileMenu } from "@/components/landing/MobileMenu";
 import { HomeNav } from "@/components/landing/HomeNav";
 import "./landing.css";
 
-const ACTION_URL = "https://github.com/wasit-dev/wasit/tree/main/action";
+const ACTION_URL = "https://github.com/wasit-labs/wasit/tree/main/action";
 
 const Arrow = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

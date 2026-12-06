@@ -20,7 +20,7 @@ In a project on TypeScript 6 or 7, npm prints `ERESOLVE overriding peer dependen
 warnings while installing: they come from `@solana/kit` 5, which the Solana support
 depends on through `@x402/svm`, and which declares an optional peer `typescript ^5`.
 The install succeeds and core runs; measured with TypeScript 5.8, 6.0 and 7.0
-([evidence](https://github.com/wasit-dev/wasit/blob/main/docs/evidence/2026-10-05-0.7.0-verification-runs.md#installing-alongside-typescript)).
+([evidence](https://github.com/wasit-labs/wasit/blob/main/docs/evidence/2026-10-05-0.7.0-verification-runs.md#installing-alongside-typescript)).
 
 ## Usage
 
@@ -84,7 +84,7 @@ Every check function returns `Promise<CheckResult[]>` and never rejects for a ta
 | `skipped(id, name, reason, kind?)` | Builds a non-destructive `SKIP` result. `kind` says what sort of reason it is: `read-only`, `needs-payer`, `unsupported`, `resource-consumed`, `not-applicable` or `dependency` |
 | `skippedDestructive(id, name, reason)` | Builds a `SKIP` result for a destructive check not opted into |
 
-The full check catalogue — every check's exact pass criteria and spec reference — is in [`docs/CHECKS.md`](https://github.com/wasit-dev/wasit/blob/main/docs/CHECKS.md).
+The full check catalogue — every check's exact pass criteria and spec reference — is in [`docs/CHECKS.md`](https://github.com/wasit-labs/wasit/blob/main/docs/CHECKS.md).
 
 ### Catalogue and structured output
 
@@ -98,7 +98,7 @@ The full check catalogue — every check's exact pass criteria and spec referenc
 
 `outcome` is a name — `"conformant"`, `"non-conformant"`, `"no-verdict"` — not an exit code. `no-verdict` must never be read as `conformant`.
 
-The catalogue is a short-form companion to [`docs/CHECKS.md`](https://github.com/wasit-dev/wasit/blob/main/docs/CHECKS.md), which stays the source of truth for pass criteria and spec citations.
+The catalogue is a short-form companion to [`docs/CHECKS.md`](https://github.com/wasit-labs/wasit/blob/main/docs/CHECKS.md), which stays the source of truth for pass criteria and spec citations.
 
 ### Errors
 
@@ -153,8 +153,8 @@ There is deliberately no network parameter anywhere in this layer. Friendbot, th
 - [Website](https://usewasit.dev)
 - [`@wasit-dev/cli`](https://www.npmjs.com/package/@wasit-dev/cli) — terminal front end
 - [`@wasit-dev/server`](https://www.npmjs.com/package/@wasit-dev/server) — MCP front end, for Claude Code and other agents
-- [Full documentation](https://github.com/wasit-dev/wasit)
+- [Full documentation](https://github.com/wasit-labs/wasit)
 
 ## License
 
-Apache-2.0 — see [LICENSE](https://github.com/wasit-dev/wasit/blob/main/LICENSE).
+Apache-2.0 — see [LICENSE](https://github.com/wasit-labs/wasit/blob/main/LICENSE).

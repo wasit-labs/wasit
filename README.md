@@ -17,7 +17,7 @@ token contract's transfer event on Stellar, the token's `Transfer` log on Base
 and Ethereum, the token balances on Solana. x402 is tested on Stellar testnet,
 Base Sepolia, Ethereum Sepolia and Solana devnet; MPP on Stellar testnet.
 
-[![CI](https://github.com/wasit-dev/wasit/actions/workflows/ci.yml/badge.svg)](https://github.com/wasit-dev/wasit/actions/workflows/ci.yml)
+[![CI](https://github.com/wasit-labs/wasit/actions/workflows/ci.yml/badge.svg)](https://github.com/wasit-labs/wasit/actions/workflows/ci.yml)
 [![Testnets](https://img.shields.io/badge/Testnets-Stellar%20%C2%B7%20Base%20%C2%B7%20Ethereum%20%C2%B7%20Solana-7c3aed)](docs/guides/cli.md)
 [![x402](https://img.shields.io/badge/Protocol-x402%20v2-0891b2)](https://x402.org)
 [![MPP](https://img.shields.io/badge/Protocol-MPP-111827)](https://paymentauth.org)
@@ -218,7 +218,7 @@ Only needed to change Wasit itself, or to run the bundled fixture servers below.
 Developed and verified on Node **v26.8.1**; CI runs Node 22 and 24.
 
 ```bash
-git clone https://github.com/wasit-dev/wasit.git
+git clone https://github.com/wasit-labs/wasit.git
 cd wasit
 npm install
 npm run build

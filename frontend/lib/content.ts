@@ -166,7 +166,7 @@ export function extractSection(markdown: string, heading: string): string | null
  * by docLinkHref() below — see components/docs-article.tsx, which passes
  * it to react-markdown as `urlTransform`.
  */
-const REPO_BLOB_BASE = "https://github.com/wasit-dev/wasit/blob/main/";
+const REPO_BLOB_BASE = "https://github.com/wasit-labs/wasit/blob/main/";
 
 /**
  * Repo files the docs site republishes, and the group key each one is
@@ -442,11 +442,11 @@ export function getWhyItExistsMarkdown(): string {
     .replace(/^##\s+The Problem\s*\n+/, "")
     .replace(
       /\(docs\/CHECKS\.md(#[^)]*)?\)/g,
-      "(https://github.com/wasit-dev/wasit/blob/main/docs/CHECKS.md$1)"
+      "(https://github.com/wasit-labs/wasit/blob/main/docs/CHECKS.md$1)"
     )
     .replace(
       /\(docs\/findings\/upstream-sdk\.md\)/g,
-      "(https://github.com/wasit-dev/wasit/blob/main/docs/findings/upstream-sdk.md)"
+      "(https://github.com/wasit-labs/wasit/blob/main/docs/findings/upstream-sdk.md)"
     )
     .trim();
 

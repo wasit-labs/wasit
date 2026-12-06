@@ -184,7 +184,7 @@ export function DocsSidebar(props: React.ComponentProps<typeof Sidebar>) {
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton asChild tooltip="GitHub">
-              <a href="https://github.com/wasit-dev/wasit" target="_blank" rel="noreferrer noopener">
+              <a href="https://github.com/wasit-labs/wasit" target="_blank" rel="noreferrer noopener">
                 <GitHubIcon />
                 <span>GitHub</span>
               </a>

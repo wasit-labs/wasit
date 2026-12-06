@@ -39,7 +39,7 @@ network the challenge named, through the SDK's default endpoint for it, so a
 target asking for `stellar:pubnet` could have a mainnet transfer signed by the
 payer key if that account holds mainnet funds (read from the SDK's source, not
 run). Use a payer key that has never held mainnet funds. The advisory is
-[GHSA-wm3g-w88q-73xx](https://github.com/wasit-dev/wasit/security/advisories/GHSA-wm3g-w88q-73xx).
+[GHSA-wm3g-w88q-73xx](https://github.com/wasit-labs/wasit/security/advisories/GHSA-wm3g-w88q-73xx).
 
 In 0.7.0, `MPP-01` paid on `stellar:pubnet` when the run named it, with no cap,
 and a channel commitment was signed without checking the bytes the RPC returned
@@ -48,7 +48,7 @@ commitment valid on mainnet. Both are fixed from 0.8.0-beta.1 on:
 every network but the test networks is refused before a key is read, and a
 commitment is signed only when it names the run's channel, amount and network.
 The advisory is
-[GHSA-7c36-rg54-r3v8](https://github.com/wasit-dev/wasit/security/advisories/GHSA-7c36-rg54-r3v8).
+[GHSA-7c36-rg54-r3v8](https://github.com/wasit-labs/wasit/security/advisories/GHSA-7c36-rg54-r3v8).
 
 ## Mainnet opt-in
 
@@ -327,10 +327,10 @@ arrive by two routes:
 `@stellar/mpp`, `@x402/stellar` and the three `@wasit-dev/*` packages appear in
 that count only because npm marks a package that depends on an affected one.
 Wasit 0.7.0's own code has the two MPP defects of
-[GHSA-7c36-rg54-r3v8](https://github.com/wasit-dev/wasit/security/advisories/GHSA-7c36-rg54-r3v8),
+[GHSA-7c36-rg54-r3v8](https://github.com/wasit-labs/wasit/security/advisories/GHSA-7c36-rg54-r3v8),
 fixed in 0.8.0-beta.1; versions up to 0.6.0 have the `MPP-01` network issue
 described under [Testnet by default](#testnet-by-default),
-[GHSA-wm3g-w88q-73xx](https://github.com/wasit-dev/wasit/security/advisories/GHSA-wm3g-w88q-73xx).
+[GHSA-wm3g-w88q-73xx](https://github.com/wasit-labs/wasit/security/advisories/GHSA-wm3g-w88q-73xx).
 
 There is no downstream fix. The levers are `@stellar/mpp`'s two peer ranges,
 reported upstream as

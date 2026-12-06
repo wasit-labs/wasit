@@ -5,7 +5,7 @@ satisfies it, followed by an index of every recorded run. For the one-page
 narrative, read the [completion summary](2026-09-20-completion-summary.md).
 
 **Builder:** Muhammad Dzakwan Najmi · **Program:** Stellar Chapter Ambassador
-Indonesia Instaward · **Repo:** [wasit-dev/wasit](https://github.com/wasit-dev/wasit)
+Indonesia Instaward · **Repo:** [wasit-labs/wasit](https://github.com/wasit-labs/wasit)
 · **Site:** [usewasit.dev](https://usewasit.dev) · **Packages:** `@wasit-dev/core`,
 `@wasit-dev/cli`, `@wasit-dev/server` at 0.7.0 · **As of:** 2026-10-08
 
@@ -22,7 +22,7 @@ Indonesia Instaward · **Repo:** [wasit-dev/wasit](https://github.com/wasit-dev/
 
 | Evidence the SOW asks for | Proof |
 |---|---|
-| Public GitHub repo | [github.com/wasit-dev/wasit](https://github.com/wasit-dev/wasit) |
+| Public GitHub repo | [github.com/wasit-labs/wasit](https://github.com/wasit-labs/wasit) |
 | Published check catalogue | [docs/CHECKS.md](../CHECKS.md): thirteen checks, each traced to a spec clause |
 | Terminal recording / GIF | [`docs/media/d1-x402.gif`](../media/d1-x402.gif), recorded from `npx -y @wasit-dev/cli@0.4.0`: 7/7 on a full run, including a settled payment and a refused corrupted signature |
 
@@ -57,7 +57,7 @@ and filed upstream as [#66](https://github.com/stellar/stellar-mpp-sdk/issues/66
 | Evidence the SOW asks for | Proof |
 |---|---|
 | MCP config | [docs/guides/mcp.md](../guides/mcp.md): exact `claude mcp add` command and Claude Desktop config |
-| Screen recording of a check triggered from Claude Code via MCP | Embedded in the [v0.4.0 release](https://github.com/wasit-dev/wasit/releases/tag/v0.4.0): `wasit_mpp_charge_test` followed by `wasit_mpp_channel_test` in one session |
+| Screen recording of a check triggered from Claude Code via MCP | Embedded in the [v0.4.0 release](https://github.com/wasit-labs/wasit/releases/tag/v0.4.0): `wasit_mpp_charge_test` followed by `wasit_mpp_channel_test` in one session |
 
 Supporting, not SOW rows:
 [npm package](https://www.npmjs.com/package/@wasit-dev/server) ·

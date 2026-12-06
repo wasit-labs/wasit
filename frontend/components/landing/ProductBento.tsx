@@ -10,7 +10,7 @@ import { PlayInView } from "@/components/landing/PlayInView";
  * it is on screen instead (PlayInView adds `is-live`). The command-line lines and the check names
  * are Wasit's real ones; the picture is a sketch, not a recording.
  */
-const ACTION_URL = "https://github.com/wasit-dev/wasit/tree/main/action";
+const ACTION_URL = "https://github.com/wasit-labs/wasit/tree/main/action";
 
 const CHECKS = [
   "X402-01 · 402 Response Status",

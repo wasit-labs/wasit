@@ -207,7 +207,7 @@ must be a testnet account with a USDC trustline. See `wasit serve --help`.
 
 ### The interactive dashboard
 
-Running `wasit` with no arguments in a terminal opens a menu: the same three check runners, a catalogue browser, and a wallet screen, driven by arrow keys. A run shows a live elapsed timer and per-check progress, and `s` saves the finished run to `wasit-<protocol>-<timestamp>.json` — the same shape `--json` prints. Piped or in CI it prints help instead, so nothing that scripts Wasit today changes behaviour. See [`docs/guides/cli.md`](https://github.com/wasit-dev/wasit/blob/main/docs/guides/cli.md).
+Running `wasit` with no arguments in a terminal opens a menu: the same three check runners, a catalogue browser, and a wallet screen, driven by arrow keys. A run shows a live elapsed timer and per-check progress, and `s` saves the finished run to `wasit-<protocol>-<timestamp>.json` — the same shape `--json` prints. Piped or in CI it prints help instead, so nothing that scripts Wasit today changes behaviour. See [`docs/guides/cli.md`](https://github.com/wasit-labs/wasit/blob/main/docs/guides/cli.md).
 
 ## Reading output
 
@@ -258,15 +258,15 @@ All keys are **testnet only**, except `WASIT_MAINNET_PAYER_SECRET`, which `wasit
 
 ## What's checked
 
-Seventeen checks across x402 and MPP (`X402-11` is new in 0.8.0), each traced to a written spec clause — the full catalogue, with pass criteria and spec references, is in [`docs/CHECKS.md`](https://github.com/wasit-dev/wasit/blob/main/docs/CHECKS.md).
+Seventeen checks across x402 and MPP (`X402-11` is new in 0.8.0), each traced to a written spec clause — the full catalogue, with pass criteria and spec references, is in [`docs/CHECKS.md`](https://github.com/wasit-labs/wasit/blob/main/docs/CHECKS.md).
 
 ## Related
 
 - [Website](https://usewasit.dev)
 - [`@wasit-dev/core`](https://www.npmjs.com/package/@wasit-dev/core) — the check suite this CLI runs, if you're building your own tooling on top
 - [`@wasit-dev/server`](https://www.npmjs.com/package/@wasit-dev/server) — the same checks as MCP tools, for Claude Code and other agents
-- [Full documentation](https://github.com/wasit-dev/wasit) — CLI guide, MCP guide, configuration, design notes
+- [Full documentation](https://github.com/wasit-labs/wasit) — CLI guide, MCP guide, configuration, design notes
 
 ## License
 
-Apache-2.0 — see [LICENSE](https://github.com/wasit-dev/wasit/blob/main/LICENSE).
+Apache-2.0 — see [LICENSE](https://github.com/wasit-labs/wasit/blob/main/LICENSE).
