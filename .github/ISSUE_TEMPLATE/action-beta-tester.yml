@@ -1,0 +1,86 @@
+name: Action beta tester report
+description: You ran the Wasit GitHub Action in your own repository. Tell us how it went.
+title: "Action beta tester: <your project>, x402 on Stellar <testnet or mainnet>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for trying the Wasit GitHub Action. This report is what we count as one beta tester: **the Action installed in your own repository, one pull request run that you report, and the network that run used.**
+
+        **Do not paste a key, a `.env` file or the output of `wallet create`.** On a pull request the Action is read-only: it pays nothing and signs nothing.
+  - type: input
+    id: repository
+    attributes:
+      label: Your repository
+      description: A link to the repository where you installed the Action. If it is private, write "private" and say what you can share.
+      placeholder: https://github.com/you/your-service
+    validations:
+      required: true
+  - type: input
+    id: run
+    attributes:
+      label: The pull request run you are reporting
+      description: A link to the pull request (or the workflow run) with the Wasit check and its comment. If it is private, paste the comment text below instead.
+      placeholder: https://github.com/you/your-service/pull/1
+    validations:
+      required: true
+  - type: dropdown
+    id: network
+    attributes:
+      label: The network that run used
+      options:
+        - Stellar testnet
+        - Stellar mainnet, read-only checks only (X402-01 to 05, no payment)
+        - Another test network
+        - I am not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Which tier ran
+      options:
+        - Read-only (pull request)
+        - Payment tier on a test network (main, schedule or manual run)
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Action version
+      description: The tag or the commit after `@` in your workflow's `uses:` line, for example `wasit-labs/wasit/action@45e6802...` (v0.8.0).
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: How did you get the workflow?
+      options:
+        - I wrote it from the Action's example
+        - It came with the x402 starter kit
+        - Someone else added it for me
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did the check and the comment show?
+      description: Pass, fail, unsupported or no verdict, and which checks. Paste the comment text if you like.
+    validations:
+      required: true
+  - type: textarea
+    id: clarity
+    attributes:
+      label: Was it clear? What confused you or was missing?
+      description: The comment, the check name, the setup, the docs. Anything that slowed you down.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent
+      description: Optional. Without a tick we do not quote or link you. You can change your mind in a comment at any time.
+      options:
+        - label: You may quote my answers in public (for example in a report to the Stellar Community Fund).
+        - label: You may link to my repository and this issue.
+        - label: You may name me or my project.
