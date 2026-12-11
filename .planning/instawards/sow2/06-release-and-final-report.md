@@ -1,6 +1,6 @@
 # Job 06 — Release and final report
 
-Status: 🟡 **IN PROGRESS** (`0.8.0` released on 2026-12-06; the video and the final report are left) · Deliverable: **Overall** · Week: **4** (the pre-release is at the end of week 2, job 02) · Depends on: all
+Status: 🟡 **IN PROGRESS** (`0.8.0` released on 2026-12-06; the video is recorded (2026-12-11); the final report is left) · Deliverable: **Overall** · Week: **4** (the pre-release is at the end of week 2, job 02) · Depends on: all
 
 ## Goal
 
@@ -14,7 +14,7 @@ on `main` that passed it, until the release.
 
 - [x] The pre-release tag exists (end of week 2) and the release is published: `0.8.0-beta.1` (2026-11-20) and the final [`0.8.0`](https://github.com/wasit-labs/wasit/releases/tag/v0.8.0) (2026-12-06).
 - [x] CI is green and the test counts are stated: [the run on the merge of pull request 79](https://github.com/wasit-labs/wasit/actions/runs/47618484208), core 1270, command line 503, server 63, Action 210, none failing.
-- [ ] A short video of the Action on a pull request.
+- [x] A short video of the Action on a pull request ([video](https://youtu.be/_T9Zpc_ZPMM), 2026-12-11).
 - [ ] The final report links the evidence for each deliverable (`07-evidence-submission.md`).
 
 ## Result
@@ -23,4 +23,4 @@ on `main` that passed it, until the release.
 
 **Final release (2026-12-06).** [Pull request 79](https://github.com/wasit-labs/wasit/pull/79) was merged after green CI; the maintainer published `@wasit-dev/core`, `cli` and `server` 0.8.0 to npm (`latest` moved from 0.7.0 to 0.8.0; `beta` stays at `0.8.0-beta.3`); the tag `v0.8.0` and a stable [GitHub release](https://github.com/wasit-labs/wasit/releases/tag/v0.8.0) carry the two CycloneDX SBOM files (`wasit-0.8.0-npm.cdx.json`, `wasit-0.8.0-action.cdx.json`). The mainnet opt-in is released without a Beta label.
 
-Not done yet: the short video of the Action on a pull request, and the final report.
+Not done yet: the final report.
