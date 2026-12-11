@@ -1,0 +1,207 @@
+{
+  "format": "wasit-run-ledger",
+  "version": 1,
+  "openedAt": "2026-12-11T13:25:21.608Z",
+  "versions": {
+    "wasit.cli": "0.8.0",
+    "wasit.core": "0.8.0",
+    "sdk.x402Version": "2",
+    "sdk.@x402/core": "2.32.0",
+    "sdk.@x402/stellar": "2.32.0",
+    "sdk.@stellar/mpp": "0.7.1",
+    "sdk.mppx": "0.8.14",
+    "sdk.@stellar/stellar-sdk": "16.4.1"
+  },
+  "environment": "mainnet",
+  "network": "stellar:pubnet",
+  "payer": "GAOLORFNTCHKMQUI4U3Z7ZWXHJLXESAJLI6ZDK3AQ5X2D7PPTM3H3M32",
+  "pin": {
+    "payTo": "GDAQ5TDRWB2GJ5OKN4QZKGJDUKZ5MTUTQNO2H6SD3RIMMZXIGQI2RBCA",
+    "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75"
+  },
+  "caps": {
+    "perPaymentUsd": "$1.00",
+    "runUsd": "$5.00"
+  },
+  "rpc": "https://mainnet.sorobanrpc.com",
+  "plan": {
+    "network": "stellar:pubnet",
+    "pin": {
+      "payTo": "GDAQ5TDRWB2GJ5OKN4QZKGJDUKZ5MTUTQNO2H6SD3RIMMZXIGQI2RBCA",
+      "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75"
+    },
+    "perPaymentCapUsd": "1000000000000000000",
+    "capUsd": "5000000000000000000",
+    "capLowered": false,
+    "endpoints": [
+      {
+        "name": "paid",
+        "status": "planned",
+        "option": {
+          "scheme": "exact",
+          "network": "stellar:pubnet",
+          "payTo": "GDAQ5TDRWB2GJ5OKN4QZKGJDUKZ5MTUTQNO2H6SD3RIMMZXIGQI2RBCA",
+          "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "amount": "100000",
+          "maxTimeoutSeconds": 60
+        },
+        "signatures": [
+          {
+            "check": "X402-06",
+            "amount": "100000"
+          },
+          {
+            "check": "X402-07",
+            "amount": "100000"
+          },
+          {
+            "check": "X402-09",
+            "amount": "50000"
+          },
+          {
+            "check": "X402-10",
+            "amount": "100000"
+          },
+          {
+            "check": "X402-11",
+            "amount": "100000"
+          }
+        ],
+        "worstCase": "450000",
+        "worstCaseUsd": "45000000000000000",
+        "url": "http://127.0.0.1:4413/paid"
+      }
+    ],
+    "worstCaseUsd": "45000000000000000",
+    "mainnet": {
+      "payer": "GAOLORFNTCHKMQUI4U3Z7ZWXHJLXESAJLI6ZDK3AQ5X2D7PPTM3H3M32",
+      "decimals": 7,
+      "usdc": "14800000",
+      "native": "30000900",
+      "rpcLatest": 65940849,
+      "horizonLatest": 65940848,
+      "rpc": "https://mainnet.sorobanrpc.com",
+      "horizon": "https://horizon.stellar.org",
+      "remainingUsd": "5000000000000000000"
+    },
+    "funding": {
+      "prices": "100000",
+      "highestPrice": "100000",
+      "minimum": "200000",
+      "worstCase": "450000",
+      "decimals": 7,
+      "balance": "14800000"
+    }
+  },
+  "balancesBefore": {
+    "usdc": "14800000",
+    "native": "30000900",
+    "source": "public Horizon (https://horizon.stellar.org)",
+    "at": "2026-12-11T13:25:21.614Z"
+  },
+  "entries": [
+    {
+      "id": 1,
+      "endpoint": "paid",
+      "check": "X402-06",
+      "network": "stellar:pubnet",
+      "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "payTo": "GDAQ5TDRWB2GJ5OKN4QZKGJDUKZ5MTUTQNO2H6SD3RIMMZXIGQI2RBCA",
+      "amount": "100000",
+      "intentAt": "2026-12-11T13:25:21.907Z",
+      "state": "signed",
+      "signedAt": "2026-12-11T13:25:24.698Z",
+      "expiresAtLedger": 65940861,
+      "sent": {
+        "at": "2026-12-11T13:25:32.464Z",
+        "status": 200
+      },
+      "settlement": {
+        "reference": "13da02c8ba622b544c43109808cb1c5b4a8b82d1ddc5e2acecaab127e32f372e",
+        "verified": true
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 2,
+      "endpoint": "paid",
+      "check": "X402-07",
+      "network": "stellar:pubnet",
+      "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "payTo": "GDAQ5TDRWB2GJ5OKN4QZKGJDUKZ5MTUTQNO2H6SD3RIMMZXIGQI2RBCA",
+      "amount": "100000",
+      "intentAt": "2026-12-11T13:25:32.918Z",
+      "state": "signed",
+      "signedAt": "2026-12-11T13:25:36.769Z",
+      "expiresAtLedger": 65940863,
+      "sent": {
+        "at": "2026-12-11T13:25:37.441Z",
+        "status": 402
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 3,
+      "endpoint": "paid",
+      "check": "X402-09",
+      "network": "stellar:pubnet",
+      "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "payTo": "GDAQ5TDRWB2GJ5OKN4QZKGJDUKZ5MTUTQNO2H6SD3RIMMZXIGQI2RBCA",
+      "amount": "50000",
+      "intentAt": "2026-12-11T13:25:38.016Z",
+      "state": "signed",
+      "signedAt": "2026-12-11T13:25:40.903Z",
+      "expiresAtLedger": 65940864,
+      "sent": {
+        "at": "2026-12-11T13:25:41.350Z",
+        "status": 402
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 4,
+      "endpoint": "paid",
+      "check": "X402-10",
+      "network": "stellar:pubnet",
+      "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "payTo": "GDAQ5TDRWB2GJ5OKN4QZKGJDUKZ5MTUTQNO2H6SD3RIMMZXIGQI2RBCA",
+      "amount": "100000",
+      "intentAt": "2026-12-11T13:25:41.371Z",
+      "state": "signed",
+      "signedAt": "2026-12-11T13:25:44.428Z",
+      "expiresAtLedger": 65940859,
+      "sent": {
+        "at": "2026-12-11T13:26:18.873Z",
+        "status": 402
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 5,
+      "endpoint": "paid",
+      "check": "X402-11",
+      "network": "stellar:pubnet",
+      "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "payTo": "GDAQ5TDRWB2GJ5OKN4QZKGJDUKZ5MTUTQNO2H6SD3RIMMZXIGQI2RBCA",
+      "amount": "100000",
+      "intentAt": "2026-12-11T13:26:18.904Z",
+      "state": "signed",
+      "signedAt": "2026-12-11T13:26:23.404Z",
+      "expiresAtLedger": 65940872,
+      "sent": {
+        "at": "2026-12-11T13:26:24.374Z",
+        "status": 400
+      },
+      "verdict": "pass"
+    }
+  ],
+  "balancesAfter": {
+    "usdc": "14700000",
+    "native": "30000900",
+    "source": "public Horizon (https://horizon.stellar.org)",
+    "at": "2026-12-11T13:27:27.588Z"
+  },
+  "result": "consistent",
+  "reasons": [],
+  "closedAt": "2026-12-11T13:27:27.588Z"
+}
