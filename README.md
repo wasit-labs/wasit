@@ -16,9 +16,13 @@ the chain's own record of the transfer rather than the service's response: the
 token contract's transfer event on Stellar, the token's `Transfer` log on Base
 and Ethereum, the token balances on Solana. x402 is tested on Stellar testnet,
 Base Sepolia, Ethereum Sepolia and Solana devnet; MPP on Stellar testnet.
+Stellar mainnet is an opt-in for the x402 payment checks only (USDC, at most
+$1 per payment and $5 per run, your own key): the default is always a test
+network, and MPP never pays on mainnet.
 
 [![CI](https://github.com/wasit-labs/wasit/actions/workflows/ci.yml/badge.svg)](https://github.com/wasit-labs/wasit/actions/workflows/ci.yml)
-[![Testnets](https://img.shields.io/badge/Testnets-Stellar%20%C2%B7%20Base%20%C2%B7%20Ethereum%20%C2%B7%20Solana-7c3aed)](docs/guides/cli.md)
+[![Networks](https://img.shields.io/badge/Test%20networks-Stellar%20testnet%20%C2%B7%20Base%20Sepolia%20%C2%B7%20Ethereum%20Sepolia%20%C2%B7%20Solana%20devnet-7c3aed)](docs/guides/cli.md)
+[![Mainnet](https://img.shields.io/badge/Mainnet-Stellar%20x402%20opt--in-b45309)](https://www.usewasit.dev/docs/security/mainnet-opt-in)
 [![x402](https://img.shields.io/badge/Protocol-x402%20v2-0891b2)](https://x402.org)
 [![MPP](https://img.shields.io/badge/Protocol-MPP-111827)](https://paymentauth.org)
 [![MCP](https://img.shields.io/badge/Interface-CLI%20%2B%20MCP-16a34a)](https://modelcontextprotocol.io)
@@ -69,7 +73,7 @@ flowchart TB
         SVC["Your running service"]
     end
 
-    CHAIN["Chain RPC<br/>Stellar, Base, Ethereum, Solana testnets"]
+    CHAIN["Chain RPC<br/>Stellar, Base, Ethereum, Solana testnets<br/>Stellar mainnet (x402, opt-in)"]
 
     CLI --> CORE
     MCP --> CORE
@@ -381,10 +385,12 @@ users actually experience. The revision notes in
 ## Roadmap
 
 - x402 payments on BNB Smart Chain testnet (its read checks already apply)
+- MPP payments on Stellar mainnet, with the same opt-in and caps as x402 (not built; a later scope)
+- Mainnet paid checks in CI: the Action runs the payment tier on Stellar mainnet from a manual run with a protected environment (not built; today the Action runs the paid tier on test networks only, and on a pull request it is read-only)
 - Expand the catalogue as the x402 and MPP specs stabilise
 - Evidence documents under `docs/evidence/` for each verified run
 
-Not planned: MPP payments on mainnet, contract auditing, a hosted service. Mainnet stays an opt-in for x402 on Stellar.
+Not planned: contract auditing, a hosted service. Today mainnet is an opt-in for x402 on Stellar only; the two mainnet items above are roadmap, not shipped.
 
 ---
 
