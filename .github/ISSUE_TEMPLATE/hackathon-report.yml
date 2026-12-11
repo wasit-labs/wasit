@@ -1,0 +1,189 @@
+name: Mini Agent Hackathon report
+description: Report what Wasit showed in your command line run and in your CI run. Every participant files one before submitting.
+title: "Mini Agent Hackathon: <your project>, Wasit CLI (mainnet) and CI (testnet)"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is part of your submission to the Mini Agent Hackathon. It reports **two runs of Wasit on your own service**: the **command line run on Stellar mainnet** and the **CI run (the GitHub Action) on Stellar testnet**.
+
+        Open it before you submit, and put its link in the submission form.
+
+        **Do not paste a key, a `.env` file or the output of `wallet create`.** The key of the mainnet run stays in your shell. Public addresses and transaction hashes are fine.
+  - type: input
+    id: project
+    attributes:
+      label: Your project
+      description: A link to your public repository.
+      placeholder: https://github.com/you/your-project
+    validations:
+      required: true
+  - type: input
+    id: team
+    attributes:
+      label: Team name and members
+      description: The name of your team and the GitHub usernames of its members (1 to 4).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Wasit version
+      description: The version you ran from the command line, for example `0.8.0` (the number after `@` in the command).
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        ## 1. The command line run on Stellar mainnet
+
+        `wasit run --mainnet` against your own x402 service, from your own terminal. It pays real USDC (x402 only, at most $1 a payment and $5 a run). See [the mainnet opt-in](https://www.usewasit.dev/docs/guides/mainnet-opt-in).
+  - type: dropdown
+    id: cli_result
+    attributes:
+      label: What did the command line run end with?
+      options:
+        - All 11 checks passed (X402-01 to X402-11)
+        - Some checks failed
+        - Some checks were skipped or had no verdict
+        - The run stopped before it finished
+        - I could not run it
+    validations:
+      required: true
+  - type: textarea
+    id: cli_output
+    attributes:
+      label: The output of the run
+      description: Paste the whole result of `wasit run --mainnet`, from the `MAINNET RUN` line to the `Result` line. Check that no key is in it before you paste.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: tx
+    attributes:
+      label: Transaction hash of a payment from the run
+      description: The 64-character hash from the X402-06 line. It is not a key.
+    validations:
+      required: true
+  - type: input
+    id: tx_link
+    attributes:
+      label: That transaction on Stellar Expert
+      placeholder: https://stellar.expert/explorer/public/tx/...
+    validations:
+      required: true
+  - type: input
+    id: addresses
+    attributes:
+      label: Payer and payee addresses (public)
+      description: The public address (G...) that paid and the one that was paid (your `payTo`). Never a secret key.
+    validations:
+      required: true
+  - type: input
+    id: cli_time
+    attributes:
+      label: When you ran it (UTC)
+      placeholder: 2026-12-22 10:30 UTC
+    validations:
+      required: true
+  - type: textarea
+    id: cli_notes
+    attributes:
+      label: What was confusing, slow or missing in the command line run?
+      description: The setup, the mainnet opt-in, the key, the output, the docs. If you fixed something because of what Wasit reported, say what.
+  - type: markdown
+    attributes:
+      value: |
+        ## 2. The CI run on Stellar testnet
+
+        The Wasit GitHub Action running in your repository on a test network. See [the Action](https://github.com/wasit-labs/wasit/tree/main/action).
+  - type: input
+    id: ci_run
+    attributes:
+      label: The workflow run or pull request
+      description: A link to the run in your repository's Actions tab, or to the pull request with the Wasit check and its comment. If the repository is private, paste the comment text below instead.
+      placeholder: https://github.com/you/your-project/actions/runs/...
+    validations:
+      required: true
+  - type: dropdown
+    id: ci_network
+    attributes:
+      label: The network the CI run used
+      options:
+        - Stellar testnet
+        - Another test network
+        - I am not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: ci_tier
+    attributes:
+      label: Which tier ran in CI
+      options:
+        - Read-only (on a pull request)
+        - Payment tier on a test network (a manual run or a run on the default branch)
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: ci_version
+    attributes:
+      label: Action version
+      description: The tag or the commit after `@` in your workflow's `uses:` line.
+    validations:
+      required: true
+  - type: dropdown
+    id: ci_source
+    attributes:
+      label: How did you get the workflow?
+      options:
+        - I wrote it from the Action's example
+        - It came with a starter kit
+        - Someone on my team added it
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: ci_outcome
+    attributes:
+      label: What did the check and its comment show?
+      description: Pass, fail, unsupported or no verdict, and which checks. Paste the comment text if you like.
+    validations:
+      required: true
+  - type: textarea
+    id: ci_notes
+    attributes:
+      label: What was confusing, slow or missing in the CI run?
+      description: The workflow, the comment, the setup, the docs.
+  - type: markdown
+    attributes:
+      value: |
+        ## About Wasit
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked well?
+  - type: textarea
+    id: next
+    attributes:
+      label: What would you like Wasit to do next?
+  - type: checkboxes
+    id: ready
+    attributes:
+      label: Before you submit
+      options:
+        - label: My demo video shows the command line run on mainnet and the CI run on testnet.
+          required: true
+        - label: I ran Wasit only on a service I operate, with my own key and my own funds.
+          required: true
+        - label: I did not paste a key, a `.env` file or a secret in this issue.
+          required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent
+      description: Optional. Without a tick we do not quote or link you. You can change your mind in a comment at any time.
+      options:
+        - label: You may quote my answers in public (for example in a report to the Stellar Community Fund).
+        - label: You may link to my repository and this issue.
+        - label: You may name me or my project.
