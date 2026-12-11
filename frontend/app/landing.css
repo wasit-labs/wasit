@@ -173,6 +173,10 @@ html[data-lp-theme="light"] .lp-navhome.is-scrolled > .lp-nav { background: #fff
 .lp-eth { display: inline-flex; align-items: center; gap: 14px; font-weight: 600; font-size: 38px; letter-spacing: -0.03em; line-height: 1; }
 .lp-eth img { width: 46px; height: 46px; filter: invert(1); }
 html[data-lp-theme="light"] .lp .lp-eth img { filter: none; }
+.lp-card-logo img.oz { height: 46px; }
+.lp-eco-h.mt { margin-top: 48px; }
+.lp-cards.one .lp-card { flex: 0 1 calc(50% - 10px); }
+@media (max-width: 700px) { .lp-cards.one .lp-card { flex-basis: 100%; } }
 .lp-slider-ctl { display: flex; align-items: center; gap: 10px; }
 .lp-round { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--fg); cursor: pointer; }
 .lp-dots { display: flex; justify-content: center; gap: 8px; margin-top: 22px; }

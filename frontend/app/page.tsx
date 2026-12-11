@@ -42,6 +42,20 @@ const PROTOCOLS = [
   { href: "https://mpp.dev", host: "mpp.dev", desc: "Machine-to-machine payment standard.", logo: <svg width="170" height="38" viewBox="0 0 81.2195 18" role="img" aria-label="MPP" style={{ display: "block" }}><use href="#logo-mpp" /></svg> },
 ];
 
+/** The x402 facilitator our own paid runs settle through on Stellar
+ *  (testnet and mainnet, 2026-12-11). Logos: OpenZeppelin's wordmark from
+ *  its brand kit (openzeppelin.com/brand-kit); it belongs to its owner. */
+const FACILITATORS = [
+  {
+    name: "OpenZeppelin",
+    href: "https://www.openzeppelin.com",
+    host: "openzeppelin.com",
+    desc: "The x402 facilitator we use on Stellar testnet and mainnet. It settles payments and sponsors the network fee.",
+    logoDark: "/landing/openzeppelin-dark.svg",
+    logoLight: "/landing/openzeppelin-light.svg",
+  },
+];
+
 const DEV_CARDS = [
   { title: "CLI", body: "Run and manage Wasit directly from your development environment.", href: "/docs/cli/overview", art: ART_CLI },
   { title: "MCP", body: "Connect Wasit to AI agents and compatible development tools.", href: "/docs/mcp/overview", art: ART_MCP },
@@ -151,6 +165,21 @@ export default function Home() {
             ))}
           </div>
           <Networks />
+          <div className="lp-eco-h mt" data-rv="fade"><span>Facilitator</span></div>
+          <div className="lp-cards one" data-rv-group>
+            {FACILITATORS.map((f) => (
+              <a key={f.host} data-rv="blur" className="lp-card" href={f.href} target="_blank" rel="noreferrer noopener">
+                <span className="lp-card-logo">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="only-dark oz" src={f.logoDark} alt={f.name} />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="only-light oz" src={f.logoLight} alt={f.name} />
+                </span>
+                <span className="lp-card-desc">{f.desc}</span>
+                <span className="lp-card-url">{f.host}<External /></span>
+              </a>
+            ))}
+          </div>
         </section>
 
         <section id="developers" className="lp-section lp-dev lp-pad">
