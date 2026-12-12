@@ -256,3 +256,20 @@ html:not([data-lp-theme="light"]) .hk-ill .il-cable { stroke: var(--il-ink); str
 .hk-ill .il-dot { fill: #fff; stroke: none; }
 .hk-ill .il-tick { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 860px) { .hk-ill { max-width: 100%; opacity: 0.35; } }
+
+.dx .hk-panel .hk-req + .hk-req { margin-top: 22px; }
+.dx .hk-panel .hk-req > h3 { margin: 0 0 8px; font-size: 17px; font-weight: 600; }
+.dx .hk-panel .hk-req > ul { margin: 0; }
+
+/* The Tally form link in Submission requirements: blue with the arrow, like every external link on the page. */
+.dx .hk-panel .hk-submit { margin: 14px 0 0; }
+.dx .hk-panel .hk-req + .hk-submit { margin-top: 22px; }
+.hk-submit .hk-ext { color: var(--link, #2a8dff); font-weight: 500; }
+.hk-submit .hk-ext.is-pending { cursor: default; }
+
+/* A notice that must not be missed: a coloured bar, a tinted box, a bold lead-in. */
+.dx .hk-panel p.hk-notice { margin: 18px 0 0; padding: 14px 16px; border: 1px solid var(--accent-deep, #7c3aed); border-left-width: 5px; border-radius: 10px; background: color-mix(in oklab, var(--accent, #9d6bff) 12%, transparent); font-weight: 500; }
+.hk-notice strong { margin-right: 4px; color: var(--accent-deep, #7c3aed); text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.85em; }
+
+.dx .hk-panel .hk-submit p.hk-submit-cap { margin: 0 0 4px; font-size: 15px; font-weight: 400; color: var(--muted); }
+.hk-submit-cap strong { color: inherit; font-weight: 700; color: var(--fg, currentColor); }

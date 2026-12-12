@@ -8,7 +8,8 @@ import { StatusBadge } from "@/components/hackathon/StatusBadge"
 import {
   HACKATHONS,
   findHackathon,
-  formatDateRange,
+  formatMoment,
+  formatTimeline,
   githubProfileUrl,
   statusAtBuild,
   safeHttpsUrl,
@@ -68,7 +69,7 @@ export default async function HackathonPage({ params }: { params: Promise<{ slug
                 </div>
                 <div>
                   <dt>Timeline</dt>
-                  <dd>{formatDateRange(h.starts, h.ends)}</dd>
+                  <dd>{formatTimeline(h.starts, h.ends)}</dd>
                 </div>
                 <div>
                   <dt>Prize pool</dt>
@@ -98,17 +99,33 @@ export default async function HackathonPage({ params }: { params: Promise<{ slug
           <Suspense fallback={null}>
             <EventTabs
               summary={h.summary}
-              steps={h.steps}
+              requirements={h.requirements}
               rules={h.rules}
+              rulesNotice={h.rulesNotice}
+              before={h.before}
+              eligibility={h.eligibility}
+              judging={h.judging}
+              terms={h.terms}
               tracks={h.tracks}
               winners={h.winners}
               faq={h.faq}
               ideas={h.ideas}
               resources={h.resources}
-              timeline={formatDateRange(h.starts, h.ends)}
+              inspiration={h.inspiration}
+              keyDates={[
+                { label: "Submissions open", value: formatMoment(h.starts) },
+                { label: "Submission deadline", value: formatMoment(h.ends) },
+                { label: "Winners announced", value: formatMoment(h.winnersAnnounced) },
+              ]}
+              judgingNote={h.judgingNote}
+              reportUrl={h.reportUrl}
+              formUrl={h.formUrl}
               prizePool={h.prizePool}
+              opportunities={h.opportunities}
+              opportunitiesNotice={h.opportunitiesNotice}
+              prizeIntro={h.prizeIntro}
+              prizeNotes={h.prizeNotes}
               builds={builds}
-              issuesUrl="https://github.com/wasit-labs/wasit/issues"
             />
           </Suspense>
       </div>
