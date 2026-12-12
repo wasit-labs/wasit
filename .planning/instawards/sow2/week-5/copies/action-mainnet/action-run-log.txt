@@ -1,0 +1,220 @@
+2026-12-11T19:12:31.7879517Z 
+2026-12-11T19:12:31.7886411Z added 313 packages in 7s
+2026-12-11T19:12:31.8918431Z 
+2026-12-11T19:12:31.8918993Z > @wasit-dev/core@0.8.0 build
+2026-12-11T19:12:31.8919341Z > tsc -p tsconfig.json
+2026-12-11T19:12:31.8919489Z 
+2026-12-11T19:12:32.6580802Z 
+2026-12-11T19:12:32.6581579Z > @wasit-dev/cli@0.8.0 build
+2026-12-11T19:12:32.6582108Z > tsc -p tsconfig.json
+2026-12-11T19:12:32.6582404Z 
+2026-12-11T19:12:33.3013270Z 
+2026-12-11T19:12:33.3014163Z > @wasit-dev/server@0.8.0 build
+2026-12-11T19:12:33.3014853Z > tsc -p tsconfig.json
+2026-12-11T19:12:33.3015141Z 
+2026-12-11T19:12:36.5364912Z Wasit: check run "Wasit conformance" started.
+2026-12-11T19:12:37.1083218Z Wasit: no baseline (no successful push, schedule or workflow_dispatch run of this workflow on main yet). The comment will say there is nothing to compare with.
+2026-12-11T19:12:38.9811773Z MAINNET RUN on stellar:pubnet: real funds. Payer GAOLORFNTCHKMQUI4U3Z7ZWXHJLXESAJLI6ZDK3AQ5X2D7PPTM3H3M32; pays only GDAQ5TDRWB2GJ5OKN4QZKGJDUKZ5MTUTQNO2H6SD3RIMMZXIGQI2RBCA in USDC; at most $1.00 per payment; at most $1.00 this run. The plan is read next; nothing is signed before it passes.
+2026-12-11T19:12:40.3691802Z MAINNET RUN on stellar:pubnet: real funds. Payer GAOLORFNTCHKMQUI4U3Z7ZWXHJLXESAJLI6ZDK3AQ5X2D7PPTM3H3M32; pays only GDAQ5TDRWB2GJ5OKN4QZKGJDUKZ5MTUTQNO2H6SD3RIMMZXIGQI2RBCA in USDC; at most $1.00 per payment; this run could spend up to $0.045 of the $1.00 cap.
+2026-12-11T19:12:40.3693279Z Caps: $1.00 a payment, $1.00 this run (maxRunUsd).
+2026-12-11T19:12:40.3694345Z Pinned: payTo GDAQ5TDRWB2GJ5OKN4QZKGJDUKZ5MTUTQNO2H6SD3RIMMZXIGQI2RBCA, asset CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75.
+2026-12-11T19:12:40.3695311Z Mainnet: payer GAOLORFNTCHKMQUI4U3Z7ZWXHJLXESAJLI6ZDK3AQ5X2D7PPTM3H3M32 holds $1.46 in USDC (14600000 base units, the RPC and public Horizon agree) and 30000900 stroops of XLM.
+2026-12-11T19:12:40.3696318Z Mainnet: hosts contacted beside the service: the RPC https://mainnet.sorobanrpc.com and public Horizon https://horizon.stellar.org; latest ledger 65945016 (RPC) and 65945016 (Horizon).
+2026-12-11T19:12:40.3697341Z Mainnet: funds: the payer holds $1.46 in USDC; this run needs at least $0.02 to finish its checks (the prices, $0.01, plus the highest price again, $0.01): $1.44 above it; worst case $0.045.
+2026-12-11T19:12:40.3698436Z   paid at https://hackathon-starter-test-dzakwannajmis-projects.vercel.app/paid: pays "GDAQ5TDRWB2GJ5OKN4QZKGJDUKZ5MTUTQNO2H6SD3RIMMZXIGQI2RBCA" in "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75", up to $0.045
+2026-12-11T19:12:40.3699372Z     X402-06 100000, X402-07 100000, X402-09 50000, X402-10 100000, X402-11 100000 (base units)
+2026-12-11T19:12:40.3700096Z Worst case: $0.045 of $1.00.
+2026-12-11T19:12:40.3723612Z Ledger: ./ledger/wasit-ledger-2026-12-11T19-12-40.370Z.json: every signature is written there before the key signs.
+2026-12-11T19:13:36.7536080Z X402-11: the payment was sent with the request the service must refuse (HTTP 400); reading the chain once a ledger until its authorization expires at ledger 65945039, for at most 360 s.
+2026-12-11T19:14:40.3788171Z Waiting until ledger 65945039 has closed: every authorization this run signed has expired by then. Then the payer's balances after are read on public Horizon.
+2026-12-11T19:14:41.1195690Z Ledger: consistent: the payer's USDC went down by exactly the settlements this run verified (100000 base units), and its XLM did not move. ./ledger/wasit-ledger-2026-12-11T19-12-40.370Z.json
+2026-12-11T19:14:41.1212372Z Result: 1 graded (exit 0).
+2026-12-11T19:14:41.1213118Z {
+2026-12-11T19:14:41.1213474Z   "schema": 1,
+2026-12-11T19:14:41.1213768Z   "wasit": {
+2026-12-11T19:14:41.1214598Z     "cli": "0.8.0",
+2026-12-11T19:14:41.1214892Z     "core": "0.8.0",
+2026-12-11T19:14:41.1215158Z     "build": "45e6802"
+2026-12-11T19:14:41.1215405Z   },
+2026-12-11T19:14:41.1215687Z   "sdk": {
+2026-12-11T19:14:41.1216027Z     "x402Version": 2,
+2026-12-11T19:14:41.1216337Z     "@x402/core": "2.32.0",
+2026-12-11T19:14:41.1216630Z     "@x402/stellar": "2.32.0",
+2026-12-11T19:14:41.1216932Z     "@stellar/mpp": "0.7.1",
+2026-12-11T19:14:41.1217267Z     "mppx": "0.8.14",
+2026-12-11T19:14:41.1217560Z     "@stellar/stellar-sdk": "16.4.1"
+2026-12-11T19:14:41.1217899Z   },
+2026-12-11T19:14:41.1218156Z   "environment": "mainnet-deployed",
+2026-12-11T19:14:41.1218531Z   "network": "stellar:pubnet",
+2026-12-11T19:14:41.1218885Z   "networkClass": "mainnet-optin",
+2026-12-11T19:14:41.1219275Z   "startedAt": "2026-12-11T19:12:38.980Z",
+2026-12-11T19:14:41.1219659Z   "endpoints": [
+2026-12-11T19:14:41.1220004Z     {
+2026-12-11T19:14:41.1220292Z       "name": "paid",
+2026-12-11T19:14:41.1220601Z       "protocol": "x402",
+2026-12-11T19:14:41.1220965Z       "method": "POST",
+2026-12-11T19:14:41.1221281Z       "path": "/paid",
+2026-12-11T19:14:41.1221624Z       "outcome": "conformant",
+2026-12-11T19:14:41.1222108Z       "groups": {
+2026-12-11T19:14:41.1222437Z         "challenge": {
+2026-12-11T19:14:41.1222737Z           "passed": 5,
+2026-12-11T19:14:41.1223287Z           "failed": 0,
+2026-12-11T19:14:41.1223616Z           "errored": 0,
+2026-12-11T19:14:41.1223957Z           "skipped": 0
+2026-12-11T19:14:41.1224250Z         },
+2026-12-11T19:14:41.1224555Z         "payment": {
+2026-12-11T19:14:41.1224913Z           "passed": 6,
+2026-12-11T19:14:41.1225179Z           "failed": 0,
+2026-12-11T19:14:41.1225505Z           "errored": 0,
+2026-12-11T19:14:41.1225783Z           "skipped": 0
+2026-12-11T19:14:41.1226057Z         }
+2026-12-11T19:14:41.1226345Z       },
+2026-12-11T19:14:41.1226594Z       "results": [
+2026-12-11T19:14:41.1226923Z         {
+2026-12-11T19:14:41.1227200Z           "id": "X402-01",
+2026-12-11T19:14:41.1227611Z           "name": "402 Response Status",
+2026-12-11T19:14:41.1227927Z           "status": "PASS",
+2026-12-11T19:14:41.1228273Z           "detail": "Server responded with 402 as required.",
+2026-12-11T19:14:41.1228616Z           "destructive": false
+2026-12-11T19:14:41.1228872Z         },
+2026-12-11T19:14:41.1229066Z         {
+2026-12-11T19:14:41.1229326Z           "id": "X402-02",
+2026-12-11T19:14:41.1229592Z           "name": "Payment Header Present",
+2026-12-11T19:14:41.1229878Z           "status": "PASS",
+2026-12-11T19:14:41.1230172Z           "detail": "Payment header found.",
+2026-12-11T19:14:41.1230488Z           "destructive": false
+2026-12-11T19:14:41.1230738Z         },
+2026-12-11T19:14:41.1230942Z         {
+2026-12-11T19:14:41.1231165Z           "id": "X402-03",
+2026-12-11T19:14:41.1231474Z           "name": "Header Payload Decodable",
+2026-12-11T19:14:41.1231832Z           "status": "PASS",
+2026-12-11T19:14:41.1232516Z           "detail": "Header decoded to valid JSON.",
+2026-12-11T19:14:41.1233145Z           "destructive": false
+2026-12-11T19:14:41.1233564Z         },
+2026-12-11T19:14:41.1233829Z         {
+2026-12-11T19:14:41.1234101Z           "id": "X402-04",
+2026-12-11T19:14:41.1234471Z           "name": "Required Fields Present",
+2026-12-11T19:14:41.1234860Z           "status": "PASS",
+2026-12-11T19:14:41.1235369Z           "detail": "All required v2 fields present.",
+2026-12-11T19:14:41.1235816Z           "destructive": false
+2026-12-11T19:14:41.1236163Z         },
+2026-12-11T19:14:41.1236596Z         {
+2026-12-11T19:14:41.1236900Z           "id": "X402-05",
+2026-12-11T19:14:41.1237321Z           "name": "Network Identifier Valid",
+2026-12-11T19:14:41.1237680Z           "status": "PASS",
+2026-12-11T19:14:41.1238142Z           "detail": "Network identifier \"stellar:pubnet\" is valid.",
+2026-12-11T19:14:41.1238674Z           "destructive": false
+2026-12-11T19:14:41.1239020Z         },
+2026-12-11T19:14:41.1239322Z         {
+2026-12-11T19:14:41.1239589Z           "id": "X402-06",
+2026-12-11T19:14:41.1240031Z           "name": "Signature Resubmit Accepted",
+2026-12-11T19:14:41.1240438Z           "status": "PASS",
+2026-12-11T19:14:41.1242154Z           "detail": "Valid payment accepted (HTTP 200) and settled on-chain for exactly the advertised 100000 base units of CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 to GDAQ5TDRWB2GJ5OKN4QZKGJDUKZ5MTUTQNO2H6SD3RIMMZXIGQI2RBCA, verified from the transfer event (tx e86c1c31addcef19659efae62c4d47df63de6ff3730a917b55ee0c189e042860).",
+2026-12-11T19:14:41.1245129Z           "destructive": false,
+2026-12-11T19:14:41.1245671Z           "reference": "e86c1c31addcef19659efae62c4d47df63de6ff3730a917b55ee0c189e042860"
+2026-12-11T19:14:41.1246183Z         },
+2026-12-11T19:14:41.1246475Z         {
+2026-12-11T19:14:41.1246802Z           "id": "X402-07",
+2026-12-11T19:14:41.1247188Z           "name": "Invalid Signature Rejected",
+2026-12-11T19:14:41.1247622Z           "status": "PASS",
+2026-12-11T19:14:41.1248377Z           "detail": "Payment with a corrupted authorization signature correctly rejected (HTTP 402: invalid_exact_stellar_payload_simulation_failed).",
+2026-12-11T19:14:41.1249065Z           "destructive": false
+2026-12-11T19:14:41.1249373Z         },
+2026-12-11T19:14:41.1249639Z         {
+2026-12-11T19:14:41.1249924Z           "id": "X402-08",
+2026-12-11T19:14:41.1250301Z           "name": "Payment Replay Rejected",
+2026-12-11T19:14:41.1250709Z           "status": "PASS",
+2026-12-11T19:14:41.1251358Z           "detail": "The same payment, sent again, was refused (HTTP 402: invalid_exact_stellar_payload_simulation_failed).",
+2026-12-11T19:14:41.1252048Z           "destructive": false
+2026-12-11T19:14:41.1252357Z         },
+2026-12-11T19:14:41.1252665Z         {
+2026-12-11T19:14:41.1253189Z           "id": "X402-09",
+2026-12-11T19:14:41.1253629Z           "name": "Underpayment Rejected",
+2026-12-11T19:14:41.1254011Z           "status": "PASS",
+2026-12-11T19:14:41.1254709Z           "detail": "A validly signed payment for 50000 of the advertised 100000 base units was refused (HTTP 402: invalid_exact_stellar_payload_wrong_amount).",
+2026-12-11T19:14:41.1255283Z           "destructive": false
+2026-12-11T19:14:41.1255582Z         },
+2026-12-11T19:14:41.1255803Z         {
+2026-12-11T19:14:41.1256019Z           "id": "X402-10",
+2026-12-11T19:14:41.1256283Z           "name": "Expired Authorization Rejected",
+2026-12-11T19:14:41.1256642Z           "status": "PASS",
+2026-12-11T19:14:41.1257127Z           "detail": "A payment whose authorization had expired was refused (HTTP 402: invalid_exact_stellar_payload_auth_already_expired).",
+2026-12-11T19:14:41.1257631Z           "destructive": false
+2026-12-11T19:14:41.1257871Z         },
+2026-12-11T19:14:41.1258102Z         {
+2026-12-11T19:14:41.1258336Z           "id": "X402-11",
+2026-12-11T19:14:41.1258604Z           "name": "Rejected Request Not Settled",
+2026-12-11T19:14:41.1258900Z           "status": "PASS",
+2026-12-11T19:14:41.1260218Z           "detail": "The request the config declares invalid was refused (HTTP 400: topic is required (a string of 1 to 200 characters)), and the payment was not taken: its authorization expired at ledger 65945039 unused (read at ledger 65945040, in the same read that found X402-06's used authorization); no transfer of it to payTo was recorded, and the payer's balance did not fall by it.",
+2026-12-11T19:14:41.1261214Z           "destructive": false
+2026-12-11T19:14:41.1261483Z         }
+2026-12-11T19:14:41.1261718Z       ]
+2026-12-11T19:14:41.1262066Z     }
+2026-12-11T19:14:41.1262291Z   ],
+2026-12-11T19:14:41.1262629Z   "totals": {
+2026-12-11T19:14:41.1263049Z     "endpoints": 1,
+2026-12-11T19:14:41.1263286Z     "graded": 1,
+2026-12-11T19:14:41.1263545Z     "conformant": 1,
+2026-12-11T19:14:41.1263777Z     "nonConformant": 0,
+2026-12-11T19:14:41.1264030Z     "noVerdict": 0,
+2026-12-11T19:14:41.1264287Z     "unsupported": 0
+2026-12-11T19:14:41.1264497Z   },
+2026-12-11T19:14:41.1264722Z   "notes": [
+2026-12-11T19:14:41.1265243Z     "Tier: MAINNET payment on stellar:pubnet: real funds. The run charged $0.045 of the $1.00 cap, at most $1.00 a payment; every signature is counted as if it settled.",
+2026-12-11T19:14:41.1266019Z     "Run ledger wasit-ledger-2026-12-11T19-12-40.370Z.json: consistent with the payer's balances on public Horizon."
+2026-12-11T19:14:41.1266434Z   ]
+2026-12-11T19:14:41.1266625Z }
+2026-12-11T19:14:41.1476945Z   HISTORY_PATH: 
+2026-12-11T19:14:41.1477165Z   BASELINE_RUN: 
+2026-12-11T19:14:42.1859658Z Wrote /home/runner/work/_temp/wasit/comment.md
+2026-12-11T19:14:42.1864848Z Appended the summary to /home/runner/work/_temp/_runner_file_commands/step_summary_98f9095d-0f2c-414a-b3b3-0726ac73cf39
+2026-12-11T19:14:42.1866686Z Wrote /home/runner/work/_temp/wasit/baseline-next.json
+2026-12-11T19:14:42.1871156Z Wrote /home/runner/work/_temp/wasit/check-run.json
+2026-12-11T19:14:42.2275347Z   CHECK_RUN_ID: 150232786471
+2026-12-11T19:14:42.2275701Z   REPORT_OUTCOME: success
+2026-12-11T19:14:42.2276142Z   WASIT_CHECK_RUN_FILE: /home/runner/work/_temp/wasit/check-run.json
+2026-12-11T19:14:42.7110789Z Wasit: check run "Wasit conformance" completed (success).
+2026-12-11T19:14:42.7244834Z   name: wasit-baseline
+2026-12-11T19:14:42.7245187Z   path: /home/runner/work/_temp/wasit/baseline-next.json
+2026-12-11T19:14:42.7245599Z   if-no-files-found: warn
+2026-12-11T19:14:42.7245900Z   compression-level: 6
+2026-12-11T19:14:42.7246193Z   overwrite: false
+2026-12-11T19:14:42.7246503Z   include-hidden-files: false
+2026-12-11T19:14:42.8557066Z (node:2724) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T19:14:42.8557793Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T19:14:42.8595531Z With the provided path, there will be 1 file uploaded
+2026-12-11T19:14:42.8614843Z Artifact name is valid!
+2026-12-11T19:14:42.8615423Z Root directory input is valid!
+2026-12-11T19:14:43.0648707Z ::add-mask::***
+2026-12-11T19:14:43.0650727Z ::add-mask::***
+2026-12-11T19:14:43.0702811Z Beginning upload of artifact content to blob storage
+2026-12-11T19:14:43.1715820Z (node:2724) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T19:14:43.2183308Z Uploaded bytes 1692
+2026-12-11T19:14:43.2367118Z Finished uploading artifact content to blob storage!
+2026-12-11T19:14:43.2368019Z SHA256 digest of uploaded artifact zip is 892645147b6daac8a40eece8537e8e1a2a5619ad29a2bf108bb8c9d68f916fa6
+2026-12-11T19:14:43.2368927Z Finalizing artifact upload
+2026-12-11T19:14:43.5743621Z Artifact wasit-baseline.zip successfully finalized. Artifact ID 16560466273
+2026-12-11T19:14:43.5744456Z Artifact wasit-baseline has been successfully uploaded! Final size is 1692 bytes. Artifact ID is 16560466273
+2026-12-11T19:14:43.5745401Z Artifact download URL: https://github.com/dzakwannajmi/hackathon-starter-test/actions/runs/48854352447/artifacts/16560466273
+2026-12-11T19:14:43.6120155Z   name: wasit-mainnet-ledger
+2026-12-11T19:14:43.6120404Z   path: ./ledger/wasit-ledger-*.json
+2026-12-11T19:14:43.6120669Z   if-no-files-found: warn
+2026-12-11T19:14:43.6120865Z   compression-level: 6
+2026-12-11T19:14:43.6121042Z   overwrite: false
+2026-12-11T19:14:43.6121211Z   include-hidden-files: false
+2026-12-11T19:14:43.7475446Z (node:2738) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T19:14:43.7476349Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T19:14:43.7517594Z With the provided path, there will be 1 file uploaded
+2026-12-11T19:14:43.7519339Z Artifact name is valid!
+2026-12-11T19:14:43.7519778Z Root directory input is valid!
+2026-12-11T19:14:43.9183055Z ::add-mask::***
+2026-12-11T19:14:43.9184427Z ::add-mask::***
+2026-12-11T19:14:43.9239541Z Beginning upload of artifact content to blob storage
+2026-12-11T19:14:43.9375255Z (node:2738) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T19:14:43.9823513Z Uploaded bytes 1532
+2026-12-11T19:14:44.0036345Z Finished uploading artifact content to blob storage!
+2026-12-11T19:14:44.0036930Z SHA256 digest of uploaded artifact zip is d9e80935e2997a5f0fb9330dcf3fa94adf349ac0731adc35340b34f345baddbe
+2026-12-11T19:14:44.0037532Z Finalizing artifact upload
+2026-12-11T19:14:44.3325263Z Artifact wasit-mainnet-ledger.zip successfully finalized. Artifact ID 16560860633
+2026-12-11T19:14:44.3326081Z Artifact wasit-mainnet-ledger has been successfully uploaded! Final size is 1532 bytes. Artifact ID is 16560860633
+2026-12-11T19:14:44.3326994Z Artifact download URL: https://github.com/dzakwannajmi/hackathon-starter-test/actions/runs/48854352447/artifacts/16560860633
