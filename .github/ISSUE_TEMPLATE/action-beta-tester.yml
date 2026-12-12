@@ -7,7 +7,7 @@ body:
       value: |
         Thank you for trying the Wasit GitHub Action. This report is what we count as one beta tester: **the Action installed in your own repository, one pull request run that you report, and the network that run used.**
 
-        **Do not paste a key, a `.env` file or the output of `wallet create`.** On a pull request the Action is read-only: it pays nothing and signs nothing.
+        **Do not paste a key, a `.env` file or the output of `wallet create`.** On a pull request the Action is read-only: it pays nothing and signs nothing. The paid checks (X402-06 to X402-11) run on a push to your default branch, on a schedule, or when you start the workflow by hand; a mainnet run can only be started by hand.
   - type: input
     id: repository
     attributes:
@@ -31,6 +31,7 @@ body:
       options:
         - Stellar testnet
         - Stellar mainnet, read-only checks only (X402-01 to 05, no payment)
+        - Stellar mainnet, a paid run started by hand
         - Another test network
         - I am not sure
     validations:
@@ -42,9 +43,22 @@ body:
       options:
         - Read-only (pull request)
         - Payment tier on a test network (main, schedule or manual run)
-        - Both
+        - Payment tier on mainnet (started by hand)
+        - More than one of these
     validations:
       required: true
+  - type: input
+    id: paid_run
+    attributes:
+      label: A paid run, if you ran one (optional)
+      description: A link to the workflow run of the payment tier (a push to your default branch, or a run started by hand), testnet or mainnet, and how many checks passed (for example 11 of 11). If it is private, say so.
+      placeholder: https://github.com/you/your-service/actions/runs/123456789
+  - type: input
+    id: tx_hash
+    attributes:
+      label: Full transaction hash from that run (optional)
+      description: "The run summary shortens the hash. Take the full hash from the job log (the X402-06 entry, field `reference`), or on mainnet from the `wasit-mainnet-ledger` artifact (`entries[0].settlement.reference`). A transaction hash is public; it is not a key."
+      placeholder: 64 hexadecimal characters
   - type: input
     id: version
     attributes:
