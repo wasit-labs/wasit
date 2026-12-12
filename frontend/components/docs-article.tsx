@@ -1,9 +1,10 @@
-import type { ComponentPropsWithoutRef, ReactNode } from "react"
+import { Children, cloneElement, isValidElement, type ComponentPropsWithoutRef, type ReactElement, type ReactNode } from "react"
 import ReactMarkdown, { defaultUrlTransform } from "react-markdown"
 import remarkGfm from "remark-gfm"
 import rehypeSlug from "rehype-slug"
 import { ClientLogo, clientMarkForHeading } from "@/components/ClientLogo"
 import { CodeBlock } from "@/components/code-block"
+import { DocsCallout } from "@/components/docs-callout"
 import { DocsToc } from "@/components/docs-toc"
 import { DocsPager } from "@/components/docs-pager"
 import { DocsPageActions } from "@/components/docs-page-actions"
@@ -74,6 +75,31 @@ function withClientMark(Tag: "h2" | "h3") {
   }
 }
 
+/**
+ * A blockquote that starts with `[!WARNING]` is a warning box; any other
+ * blockquote renders as before. The marker is removed from the text.
+ */
+const WARNING_MARKER = /^\s*\[!WARNING\]\s*/
+
+function withoutWarningMarker(children: ReactNode): ReactNode | undefined {
+  const items = Children.toArray(children)
+  const index = items.findIndex(isValidElement)
+  const first = items[index] as ReactElement<{ children?: ReactNode }> | undefined
+  if (!first) return undefined
+  const inner = Children.toArray(first.props.children)
+  if (typeof inner[0] !== "string" || !WARNING_MARKER.test(inner[0])) return undefined
+  const rest = inner[0].replace(WARNING_MARKER, "")
+  const innerNext = rest === "" ? inner.slice(1) : [rest, ...inner.slice(1)]
+  const cleaned = innerNext.length === 0 ? null : cloneElement(first, undefined, ...innerNext)
+  return [...items.slice(0, index), ...(cleaned ? [cleaned] : []), ...items.slice(index + 1)]
+}
+
+function MarkdownBlockquote({ children, ...props }: ComponentPropsWithoutRef<"blockquote">) {
+  const warning = withoutWarningMarker(children)
+  if (warning !== undefined) return <DocsCallout>{warning}</DocsCallout>
+  return <blockquote {...props}>{children}</blockquote>
+}
+
 const MarkdownH2 = withClientMark("h2")
 const MarkdownH3 = withClientMark("h3")
 
@@ -107,6 +133,7 @@ export function DocsMarkdown({ markdown, sourceFile }: { markdown: string; sourc
       urlTransform={sourceFile ? (url) => defaultUrlTransform(docLinkHref(url, sourceFile)) : defaultUrlTransform}
       components={{
         pre: CodeBlock,
+        blockquote: MarkdownBlockquote,
         h2: MarkdownH2,
         h3: MarkdownH3,
         table: MarkdownTable,
