@@ -176,7 +176,7 @@ export function DocsSidebar(props: React.ComponentProps<typeof Sidebar>) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild tooltip="X">
-              <a href="https://x.com/wasithq" target="_blank" rel="noreferrer noopener">
+              <a href="https://x.com/wasitlabs" target="_blank" rel="noreferrer noopener">
                 <XIcon />
                 <span>X</span>
               </a>

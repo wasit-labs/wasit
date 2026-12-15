@@ -1,6 +1,6 @@
 /** Wasit Labs' public channels. One place, so the site never carries two versions of a link. */
 export const TELEGRAM_URL = "https://t.me/wasitlabs"
-export const X_URL = "https://x.com/wasithq"
+export const X_URL = "https://x.com/wasitlabs"
 export const GITHUB_URL = "https://github.com/wasit-labs/wasit"
 
 /** Telegram paper-plane mark, 24x24, filled with currentColor (Simple Icons path, CC0). */
