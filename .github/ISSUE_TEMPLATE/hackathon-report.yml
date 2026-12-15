@@ -8,7 +8,7 @@ body:
         This issue is part of your submission to Workshop and Build a Mini Agent. You take part alone: one builder, one project, one report. Write it in English.
 
         **Deadlines**
-        - **Everyone:** open this issue and fill in sections 1 to 3 by **Dec 24, 2026, 23.59 WITA (15.59 UTC)**, then put its link in the submission form.
+        - **Everyone:** open this issue and fill in sections 1 to 3 by **Dec 24, 2026, 23.59 WITA (15.59 UTC)**. Then paste the link of this issue in the submission task: it is the one link you submit, so every link of your project goes in here.
         - **Best builders only:** add the paid mainnet run (section 4) to this issue by **Dec 28, 2026, 23.59 WITA (15.59 UTC)**.
 
         **Do not paste a key, a `.env` file or the output of `wallet create`.** Keys stay in your shell. Public addresses and transaction hashes are fine.
@@ -18,6 +18,14 @@ body:
       label: Your project
       description: A link to your public repository.
       placeholder: https://github.com/you/your-project
+    validations:
+      required: true
+  - type: input
+    id: ux_session
+    attributes:
+      label: Your UX session
+      description: A link to the recording or the notes of your own session using Wasit, from the first run to the result. Show the commands and the output; no key on screen.
+      placeholder: https://youtu.be/...
     validations:
       required: true
   - type: input
@@ -94,37 +102,31 @@ body:
   - type: markdown
     attributes:
       value: |
-        ## 3. The CI run
+        ## 3. Wasit in CI
 
-        The Wasit GitHub Action running in your repository. See [the Action](https://github.com/wasit-labs/wasit/tree/main/action).
+        The Wasit workflow of the starter in your repository (the Wasit Action). Give the link of each of these three runs. See [the starter's README](https://github.com/wasit-labs/wasit-starter#step-5-the-checks-in-ci), Steps 5 and 6.
   - type: input
-    id: ci_run
+    id: ci_pr
     attributes:
-      label: The workflow run or pull request
-      description: A link to the run in your repository's Actions tab, or to the pull request with the Wasit check and its comment.
+      label: A pull request with the Wasit (testnet) check
+      description: A pull request in your repository with the check of the job "Wasit (testnet)" and its comment.
+      placeholder: https://github.com/you/your-project/pull/1
+    validations:
+      required: true
+  - type: input
+    id: ci_testnet_full
+    attributes:
+      label: The payment checks on testnet in CI
+      description: An Actions run of the job "Wasit (testnet)" with the payment checks (X402-01 to X402-11), on a push to main or started by hand (testnet-full), with your secret WASIT_TESTNET_PAYER.
       placeholder: https://github.com/you/your-project/actions/runs/...
     validations:
       required: true
-  - type: dropdown
-    id: ci_network
+  - type: input
+    id: ci_mainnet_ro
     attributes:
-      label: The networks your CI runs used
-      multiple: true
-      options:
-        - Stellar testnet
-        - Stellar mainnet (read-only)
-        - Another test network
-        - I am not sure
-    validations:
-      required: true
-  - type: dropdown
-    id: ci_tier
-    attributes:
-      label: Which tier ran in CI
-      options:
-        - Read-only (on a pull request)
-        - Payment tier on a test network (a manual run or a run on the default branch)
-        - Both
+      label: The read-only checks on mainnet in CI
+      description: An Actions run of the job "Wasit (mainnet, read-only)" (X402-01 to X402-05), on a push to main or started by hand (mainnet-read-only), with your secret OZ_MAINNET_API_KEY.
+      placeholder: https://github.com/you/your-project/actions/runs/...
     validations:
       required: true
   - type: input
@@ -168,6 +170,7 @@ body:
            - the output of `wasit run --mainnet`, from the `MAINNET RUN` line to the `Result` line (no key in it);
            - the transaction hash at the end of the X402-06 line, and its link on Stellar Expert;
            - the payer and payee addresses (public `G...` addresses only), and when you ran it (UTC);
+           - if you ran it from GitHub Actions (Run workflow, `mainnet-paid`): the link of that run;
            - your final feedback on Wasit.
 
         It pays real USDC (x402 only, at most $1 a payment and $5 a run). See [the mainnet opt-in](https://www.usewasit.dev/docs/guides/mainnet-opt-in).
