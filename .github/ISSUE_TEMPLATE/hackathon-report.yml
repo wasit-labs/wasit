@@ -21,6 +21,18 @@ body:
     validations:
       required: true
   - type: input
+    id: summary
+    attributes:
+      label: What your mini agent does
+      description: One or two sentences, in English. What it sells or buys over x402, and for whom.
+    validations:
+      required: true
+  - type: input
+    id: demo
+    attributes:
+      label: Demo video or pitch (optional)
+      description: A link to a short demo of the project running, or a pitch of the problem, what you built and what comes next.
+  - type: input
     id: ux_session
     attributes:
       label: Your UX session
@@ -170,6 +182,7 @@ body:
            - the output of `wasit run --mainnet`, from the `MAINNET RUN` line to the `Result` line (no key in it);
            - the transaction hash at the end of the X402-06 line, and its link on Stellar Expert;
            - the payer and payee addresses (public `G...` addresses only), and when you ran it (UTC);
+           - a link to the recording or notes of your paid run (no key on screen);
            - if you ran it from GitHub Actions (Run workflow, `mainnet-paid`): the link of that run;
            - your final feedback on Wasit.
 
