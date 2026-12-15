@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const GITHUB_URL = "https://github.com/wasit-labs/wasit";
 const ACTION_URL = "https://github.com/wasit-labs/wasit/tree/main/action";
-const X_URL = "https://x.com/wasithq";
+const X_URL = "https://x.com/wasitlabs";
 const TELEGRAM_URL = "https://t.me/wasitlabs";
 const MAIL = "contact@usewasit.dev";
 
