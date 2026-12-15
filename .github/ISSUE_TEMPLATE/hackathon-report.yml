@@ -161,12 +161,14 @@ body:
       value: |
         ## 4. The paid run on Stellar mainnet (best builders only)
 
-        **Leave this for now.** Only the best builders run it, after the announcement, and after they sign the mainnet tester agreement. If you are one of them, add a comment to this issue by **Dec 28, 2026, 23.59 WITA (15.59 UTC)** with:
+        **Leave this for now.** Only the best builders run it, after the announcement. If you are one of them:
 
-        - the output of `wasit run --mainnet`, from the `MAINNET RUN` line to the `Result` line (no key in it);
-        - the transaction hash at the end of the X402-06 line, and its link on Stellar Expert;
-        - the payer and payee addresses (public `G...` addresses only), and when you ran it (UTC);
-        - your final feedback on Wasit.
+        1. **Before the run**, post this comment on this issue, as your written agreement to be a mainnet tester: "I agree to be a mainnet tester: I run Wasit's paid check on my own service, with my own key, using the funds the Wasit Labs team sends." The read-only checks need no agreement.
+        2. **After the run**, by **Dec 28, 2026, 23.59 WITA (15.59 UTC)**, add a comment with:
+           - the output of `wasit run --mainnet`, from the `MAINNET RUN` line to the `Result` line (no key in it);
+           - the transaction hash at the end of the X402-06 line, and its link on Stellar Expert;
+           - the payer and payee addresses (public `G...` addresses only), and when you ran it (UTC);
+           - your final feedback on Wasit.
 
         It pays real USDC (x402 only, at most $1 a payment and $5 a run). See [the mainnet opt-in](https://www.usewasit.dev/docs/guides/mainnet-opt-in).
   - type: markdown
