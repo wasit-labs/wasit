@@ -140,8 +140,12 @@ export function WorkshopTabs() {
           {current.sections.map((s) => (
             <section key={s.id} className="hk-sec">
               <h2 id={s.id}>{s.title}</h2>
+              {s.image && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className="hk-sec-img" src={s.image.src} alt={s.image.alt} loading="lazy" />
+              )}
               <Blocks blocks={s.blocks} />
-              {s.id === "submission" || s.id === "tasks-on-risein" ? (
+              {s.id === "submission" ? (
                 <p className="hackathon-cta">
                   {RISEIN_URL ? (
                     <a className="hackathon-button" href={RISEIN_URL} target="_blank" rel="noreferrer noopener">Submit on RiseIn ↗</a>

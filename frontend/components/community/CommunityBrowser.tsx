@@ -19,7 +19,7 @@ import { safeHttpsUrl } from "@/lib/hackathon"
 
 type Item = CommunityEvent & { initialStatus: CommunityStatus }
 type Sort = "newest" | "oldest"
-const STATUSES: CommunityStatus[] = ["upcoming", "past"]
+const STATUSES: CommunityStatus[] = ["live", "upcoming", "past"]
 
 /** Date as a number for sorting; an event with no date yet counts as the newest. */
 const dateKey = (e: CommunityEvent) => {
@@ -40,7 +40,7 @@ export function CommunityBrowser({ items, children }: { items: Item[]; children?
     [items, now],
   )
   const statusCount = useMemo(() => {
-    const c: Record<CommunityStatus, number> = { upcoming: 0, past: 0 }
+    const c: Record<CommunityStatus, number> = { live: 0, upcoming: 0, past: 0 }
     for (const r of rows) c[r.status] += 1
     return c
   }, [rows])
@@ -122,14 +122,14 @@ export function CommunityBrowser({ items, children }: { items: Item[]; children?
             {visible.map(({ e, status }, i) => {
               const href = safeHttpsUrl(e.url ?? undefined)
               const badge = (
-                <span className={`hk-badge ${status === "upcoming" ? "is-upcoming" : "is-ended"}`}>
+                <span className={`hk-badge is-${status === "past" ? "ended" : status}`}>
                   <i aria-hidden="true" />
                   {e.kind} · {COMMUNITY_STATUS_LABEL[status]}
                 </span>
               )
               const body = (
                 <>
-                  <span className="hk-cover">
+                  <span className={`hk-cover${e.image ? " is-image" : ""}`}>
                     {e.image ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img className="hk-cover-img" src={e.image} alt="" loading="lazy" />

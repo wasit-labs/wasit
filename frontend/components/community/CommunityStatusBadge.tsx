@@ -8,7 +8,7 @@ export function CommunityStatusBadge({ event, initial }: { event: Pick<Community
   const now = useNow()
   const status = now === null ? initial : communityStatus(event as CommunityEvent, now)
   return (
-    <span className={`hk-badge ${status === "upcoming" ? "is-upcoming" : "is-ended"}`}>
+    <span className={`hk-badge is-${status === "past" ? "ended" : status}`}>
       <i aria-hidden="true" />
       {COMMUNITY_STATUS_LABEL[status]}
     </span>

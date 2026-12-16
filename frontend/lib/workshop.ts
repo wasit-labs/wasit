@@ -14,10 +14,11 @@ import { GITHUB_URL, TELEGRAM_URL, X_URL } from "./social"
 export const WORKSHOP_SLUG = "workshop-build-a-mini-agent"
 
 /** The RiseIn program page. null until the owner has the link; the buttons then stay disabled. */
-export const RISEIN_URL: string | null = null
+export const RISEIN_URL: string | null = "https://www.risein.com/programs/wasit-mini-agent?ref=najmiimut"
 
 export const REPORT_FORM_URL = "https://github.com/wasit-labs/wasit/issues/new?template=hackathon-report.yml"
 export const STARTER_URL = "https://github.com/wasit-labs/wasit-starter"
+export const STARTER_GUIDE_URL = "https://github.com/wasit-labs/wasit-starter#readme"
 export const STELLAR_INDONESIA_X_URL = "https://x.com/Indo_Stellar"
 
 export type Link = { label: string; href: string; note?: string }
@@ -35,7 +36,7 @@ export type Block =
   /** A small heading inside a section. */
   | { t: "h"; text: string }
 
-export type Section = { id: string; title: string; blocks: Block[] }
+export type Section = { id: string; title: string; blocks: Block[]; /** A picture shown at the top of the section. */ image?: { src: string; alt: string } }
 export type Tab = { id: string; label: string; sections: Section[] }
 
 export const WORKSHOP_FACTS = {
@@ -47,10 +48,23 @@ export const WORKSHOP_FACTS = {
   place: "Online",
   /** Used to work out upcoming or past: the last day of the program. */
   lastDay: "2026-12-29",
+  /** The workshop starts the program: Dec 21, 19.00 WITA (11.00 UTC). */
+  liveFrom: "2026-12-21T19:00:00+08:00",
   dateLabel: "Dec 21–29, 2026",
-  workshop: "Mon, Dec 21, 2026 · 19.00 WITA / 11.00 UTC",
-  prize: "Rp 2,500,000 in total: Rp 250,000 for each of up to 10 best builders",
-  platform: "RiseIn, Google Meet and GitHub",
+  /** As on the RiseIn page of the program (checked 2026-12-16). */
+  startDate: "Dec 21, 2026 (Monday)",
+  endDate: "Dec 30, 2026 (Wednesday)",
+  registrationCloses: "Dec 22, 2026",
+  format: "Virtual",
+  /** What a submission must contain, as in the Submission section. */
+  submission: [
+    { label: "GitHub repository link", need: "Required" },
+    { label: "UX session link", need: "Required" },
+    { label: "Wasit report issue link", need: "Required" },
+    { label: "Demo video", need: "Optional" },
+  ],
+  prize: "Rp 2,500,000 (for the 10 best builders)",
+  platform: "Wasit Labs · Rise In · Google Meet",
   tech: ["x402", "Stellar", "Wasit"],
 } as const
 
@@ -65,63 +79,46 @@ export const WORKSHOP_TABS: Tab[] = [
         blocks: [
           {
             t: "p",
-            text: "Welcome to **Workshop and Build a Mini Agent**, a short online sprint for builders who want to get hands-on with AI agents that can pay and get paid, and prove that the payment really worked.",
+            text: "Join us for **Workshop and Build a Mini Agent**, an online program by Wasit Labs. It is for builders who want to make AI agents that pay and get paid on Stellar, and prove the payment landed on-chain.",
           },
           {
             t: "p",
-            text: "Software is starting to buy things on its own: an agent calls a paid API, pays for it, and moves on, with no person in the loop. But how do you know the payment actually arrived? A \"200 OK\" is not proof. The proof is on the chain. In this program you build a small agent or a paid service on Stellar, and you check it with Wasit, which runs the real payment flow and reads the result from the chain's own record.",
+            text: "You do not need to have built an agent before. You learn the basics, build your own mini agent, and test it with Wasit.",
           },
-          { t: "h", text: "What are you getting into?" },
+          { t: "p", text: "Bring your laptop to follow the hands-on session." },
+          { t: "h", text: "Event details" },
           {
             t: "ul",
             items: [
-              "**Learn the basics.** How agents, x402 and Stellar fit together, in an online workshop on Dec 21.",
-              "**Build your own.** Turn the starter into a mini agent or a paid service with your own idea.",
-              "**Test it for real.** Run Wasit from your terminal and in CI, and see what passes, what fails and why.",
-              "**Get paid.** Add an x402 route on Stellar, so your service earns per request.",
-              "**Ship something real.** Submit a working project with a clear README, and tell us honestly how it went.",
+              "**Venue:** Online, via Google Meet and GitHub.",
+              "**Time:** 21 December, 19.00 WITA / 11.00 UTC (workshop), followed by a 3-day build from 22 to 24 December.",
             ],
           },
-          { t: "h", text: "Who is it for?" },
+          { t: "h", text: "Who can join?" },
+          {
+            t: "ul",
+            items: [
+              "You know Stellar basics (wallets, assets, testnet) but haven't built an agent yet.",
+              "You want hands-on Web3 experience, not tutorials.",
+              "You are curious how x402 lets APIs get paid per request.",
+              "You learn by building.",
+            ],
+          },
+          { t: "p", text: "You take part alone: one builder, one project." },
+          { t: "h", text: "What you gain" },
+          {
+            t: "ul",
+            items: [
+              "Learn how agents, x402 and Stellar work together in a live workshop.",
+              "Build your own mini agent or paid service from a ready starter.",
+              "Test your project with Wasit, from your terminal and in CI.",
+              "Run a paid check on Stellar mainnet, with funds from Wasit Labs (best builders only).",
+            ],
+          },
+          { t: "h", text: "Best builder reward" },
           {
             t: "p",
-            text: "Anyone curious about agents and payments. You take part alone: one builder, one project. You do not need to have everything figured out before you start. Come curious, bring an idea you care about, and we will help you get to a working build.",
-          },
-          { t: "p", text: "Your idea. Your agent. Your proof." },
-        ],
-      },
-      {
-        id: "how-to-take-part",
-        title: "How to take part",
-        blocks: [
-          {
-            t: "steps",
-            items: [
-              {
-                title: "Register on RiseIn",
-                text: "Sign up for the program on RiseIn. The pages, the tasks and the submission all live there. This site only explains the program.",
-              },
-              {
-                title: "Join the Wasit Labs Telegram group",
-                text: "Reminders, progress check-ins and the announcement of the best builders are posted there. Join before the workshop starts.",
-              },
-              {
-                title: "Join the workshop on Dec 21",
-                text: "19.00 WITA / 11.00 UTC, online on Google Meet, about two hours. The workshop is recorded.",
-              },
-              {
-                title: "Build your mini agent on Dec 22–24",
-                text: "Start from the starter repository, follow the step-by-step guide, and run Wasit on testnet, on read-only mainnet and in CI.",
-              },
-              {
-                title: "Open your report issue, then submit on RiseIn",
-                text: "Open one report issue in the Wasit repository, then paste its link in the task \"Submit Your Final Project\" on RiseIn by Dec 24, 23.59 WITA / 15.59 UTC.",
-              },
-              {
-                title: "Best builders: the paid mainnet run",
-                text: "If you are announced as one of the best builders on Dec 25, you run one paid check on Stellar mainnet on Dec 27–28 and submit it in the task \"Paid Mainnet Run\".",
-              },
-            ],
+            text: "Up to 10 best builders will receive Rp 250,000 each, claimable after completing the paid mainnet run and getting final feedback approved. Best builders are also given priority for follow-up conversations with Wasit Labs.",
           },
         ],
       },
@@ -129,14 +126,13 @@ export const WORKSHOP_TABS: Tab[] = [
         id: "program-structure",
         title: "Program structure",
         blocks: [
-          { t: "p", text: "Online, on Google Meet and GitHub. Every time is given in WITA (UTC+8) and in UTC." },
           {
             t: "days",
             items: [
               {
                 when: "Dec 21 · 19.00 WITA / 11.00 UTC",
                 title: "Workshop",
-                text: "About two hours. Introduction to Stellar, AI agents and x402, an introduction to Wasit, hands-on practice, and the mini agent assignment. The workshop is recorded.",
+                text: "About two hours. Introduction to Stellar, AI agents and x402, an introduction to Wasit, hands-on practice, and the mini agent assignment.",
                 lines: ["Learn: Stellar, x402, how Wasit checks a payment.", "Build: run Wasit on the starter.", "Ship: your first Wasit run."],
               },
               {
@@ -166,7 +162,42 @@ export const WORKSHOP_TABS: Tab[] = [
                 text: "The Wasit Labs team runs the paid mainnet check on its own service first. Then each best builder runs it on their own service, live in the meeting with screen share, or on their own before Dec 28, 23.59 WITA / 15.59 UTC.",
               },
               { when: "Dec 28 · 23.59 WITA / 15.59 UTC", title: "Paid run deadline", text: "Last moment to add the paid run to your report issue." },
-              { when: "Dec 29", title: "Final report", text: "The event is summarized in a report." },
+              { when: "Dec 29", title: "Final report", text: "The Wasit Labs team summarizes the event in a report." },
+            ],
+          },
+        ],
+      },
+      {
+        id: "how-to-take-part",
+        title: "How to take part",
+        blocks: [
+          {
+            t: "steps",
+            items: [
+              {
+                title: "Register on RiseIn",
+                text: "Sign up for the program on RiseIn. The pages, the tasks and the submission all live there. This site only explains the program.",
+              },
+              {
+                title: "Join the Wasit Labs Telegram group",
+                text: "Reminders, progress check-ins and the announcement of the best builders are posted there. Join before the workshop starts.",
+              },
+              {
+                title: "Join the workshop on Dec 21",
+                text: "19.00 WITA / 11.00 UTC, online on Google Meet, about two hours.",
+              },
+              {
+                title: "Build your mini agent on Dec 22–24",
+                text: "Start from the starter repository, follow the step-by-step guide, and run Wasit on testnet, on read-only mainnet and in CI.",
+              },
+              {
+                title: "Open your report issue, then submit on RiseIn",
+                text: "Open one report issue in the Wasit repository, then paste its link in the task \"Submit Your Final Project\" on RiseIn by Dec 24, 23.59 WITA / 15.59 UTC.",
+              },
+              {
+                title: "Best builders: the paid mainnet run",
+                text: "If you are announced as one of the best builders on Dec 25, you run one paid check on Stellar mainnet on Dec 27–28 and submit it in the task \"Paid Mainnet Run\".",
+              },
             ],
           },
         ],
@@ -175,19 +206,18 @@ export const WORKSHOP_TABS: Tab[] = [
         id: "join-and-follow",
         title: "Join and follow us",
         blocks: [
-          { t: "p", text: "Welcome aboard! Four quick steps, and you will not miss a thing." },
           {
             t: "links",
             items: [
               { label: "Join the Wasit Labs Telegram group", href: TELEGRAM_URL, note: "Reminders and progress check-ins during the build days, help when you are stuck, and the announcement of the best builders on Dec 25." },
-              { label: "Follow Wasit Labs on X", href: X_URL, note: "Updates, details and progress on what Wasit Labs is developing and building." },
-              { label: "Follow Stellar Indonesia on X", href: STELLAR_INDONESIA_X_URL, note: "The Stellar community in Indonesia shares news, events and learning resources for builders like you." },
+              { label: "Follow Wasit Labs on X", href: X_URL, note: "Updates and progress from Wasit Labs." },
+              { label: "Follow Stellar Indonesia on X", href: STELLAR_INDONESIA_X_URL, note: "News, events and learning resources from the Stellar community in Indonesia." },
               { label: "Follow Wasit on GitHub", href: GITHUB_URL, note: "Star the repository to follow new releases of Wasit. Your report issue will also live here." },
             ],
           },
           {
             t: "p",
-            text: "Following is not part of how the best builders are chosen, so there is nothing to prove or submit. Just join and follow.",
+            text: "Following is not part of how the best builders are chosen. There is nothing to submit.",
           },
         ],
       },
@@ -201,44 +231,65 @@ export const WORKSHOP_TABS: Tab[] = [
         id: "builder-resources",
         title: "Builder resources",
         blocks: [
-          {
-            t: "p",
-            text: "You have the idea. Now let's get you building. Everything you need is here: the starter, the guides, and the tools.",
-          },
           { t: "h", text: "Getting started" },
           {
             t: "links",
             items: [
-              { label: "Wasit Starter Repository", href: STARTER_URL, note: "The template you start from. Use it to create your own copy, with the Wasit config and a GitHub workflow already in place. Your mini agent is built here." },
-              { label: "Wasit on GitHub", href: GITHUB_URL, note: "The source code and README of Wasit, the tool that tests your service. Open it to see the commands and the list of checks." },
-              { label: "Wasit Guides", href: "https://www.usewasit.dev/docs", note: "Guides for installing Wasit, writing the config, running the checks and reading the results. Open it when a check fails and you want to know what it means." },
+              { label: "Wasit starter repository", href: STARTER_URL, note: "The template you start from. Your copy has the Wasit config and a GitHub workflow already in place." },
+              { label: "Wasit on GitHub", href: GITHUB_URL, note: "The source code and README of Wasit, with the commands and the list of checks." },
+              { label: "Wasit guides", href: "https://www.usewasit.dev/docs", note: "Guides for installing Wasit, writing the config, running the checks and reading the results." },
             ],
           },
           { t: "h", text: "Stellar tools" },
           {
             t: "links",
             items: [
-              { label: "Stellar x402 Docs", href: "https://developers.stellar.org/docs/build/agentic-payments/x402", note: "Stellar's official guide to x402: how a paid API asks for payment and how a client pays on Stellar." },
-              { label: "Stellar Lab", href: "https://lab.stellar.org", note: "A web tool to create a testnet account, fund it with Friendbot and add a USDC trustline. You need this before your agent can pay on testnet." },
-              { label: "Test USDC Faucet (Circle)", href: "https://faucet.circle.com", note: "Free test USDC for Stellar testnet. It has no real value. Use it to fund the payer account of your agent." },
+              { label: "Stellar x402 docs", href: "https://developers.stellar.org/docs/build/agentic-payments/x402", note: "Stellar's guide to x402: how a paid API asks for payment and how a client pays." },
+              { label: "Stellar Lab", href: "https://lab.stellar.org", note: "Creates a testnet account, funds it with Friendbot and adds a USDC trustline. Your agent needs this to pay on testnet." },
+              { label: "Test USDC faucet (Circle)", href: "https://faucet.circle.com", note: "Free test USDC for Stellar testnet, with no real value. Use it to fund your agent's payer account." },
             ],
           },
           { t: "h", text: "Help" },
           {
             t: "links",
             items: [
-              { label: "Wasit Labs Telegram", href: TELEGRAM_URL, note: "Ask here when you are stuck. Reminders and updates from the Wasit Labs team are posted here too." },
+              { label: "Wasit Labs Telegram", href: TELEGRAM_URL, note: "Ask here when you are stuck. The Wasit Labs team posts reminders and updates here too." },
             ],
           },
         ],
       },
       {
         id: "step-by-step",
-        title: "Build your mini agent, step by step",
+        title: "Build your mini agent",
         blocks: [
           {
             t: "p",
             text: "**What you are building.** A small service that gets paid over x402 on Stellar: one paid route that does something useful. The starter has one route, `POST /paid`, at $0.01 a call. You replace it with your own idea.",
+          },
+          {
+            t: "p",
+            text: "The full step-by-step guide, with every command, lives in the starter repository on GitHub, next to the code. Follow it from top to bottom.",
+          },
+          {
+            t: "links",
+            items: [
+              { label: "Open the step-by-step guide on GitHub", href: STARTER_GUIDE_URL, note: "The starter's README: your first run, the checks on testnet and mainnet, CI, and what to do when something fails." },
+            ],
+          },
+          { t: "h", text: "What you will do" },
+          {
+            t: "ol",
+            items: [
+              "Make your repository from the starter template.",
+              "Put your receiving address in the config.",
+              "Run the free checks. Your first green result.",
+              "Run the payment checks on testnet.",
+              "Make it yours on the build days: replace the paid route with your own idea.",
+              "Run Wasit in CI.",
+              "Run the read-only checks on Stellar mainnet. This is required, and it costs nothing.",
+              "Write your README in English.",
+              "Open your report issue, then submit its link on RiseIn.",
+            ],
           },
           { t: "h", text: "Before you start" },
           {
@@ -246,50 +297,7 @@ export const WORKSHOP_TABS: Tab[] = [
             items: [
               "Node 22 or later, and git.",
               "A GitHub account, with GitHub Actions turned on in your repository.",
-              "Two Stellar testnet accounts, each with test XLM and a trustline to USDC: one that pays (Wasit signs with it) and one that receives (`payTo`). Stellar Lab can create and fund them. Get test USDC for the payer at faucet.circle.com.",
-              "A testnet API key for the facilitator: `curl https://channels.openzeppelin.com/testnet/gen`. Do not run it while you record your screen. Keep it in your shell, never in a file in your repository.",
-              "A mainnet API key for the facilitator, for Step 7: sign in with GitHub at https://channels.openzeppelin.com/gen. A testnet key does not work on mainnet, and the reverse. Never put it in a file in your repository.",
-            ],
-          },
-          {
-            t: "steps",
-            items: [
-              {
-                title: "Make your repository",
-                text: "Open the starter, click \"Use this template\", and create a public repository of your own. Clone it, then run `npm ci` and `npm test`.",
-              },
-              {
-                title: "Put your receiving address in the config",
-                text: "In `wasit.config.json`, replace the placeholder in `environments.testnet.pinned.payTo` with your testnet receiving address (not the payer's). Until you do, the seller refuses to start and says why.",
-              },
-              {
-                title: "Run the free checks",
-                text: "Set the key in your shell and run `npx -y @wasit-dev/cli@0.8.0 run --read-only --start`. Expect PASS for X402-01 to X402-05. Start your UX session recording or notes here (no key on screen).",
-              },
-              {
-                title: "Run the payment checks on testnet",
-                text: "Give Wasit the payer's testnet key in your shell (a key made only for testing) and run `npx -y @wasit-dev/cli@0.8.0 run --start`, saving the output to `testnet-run.txt`. Expect X402-01 to X402-11 to pass. It takes about two minutes.",
-              },
-              {
-                title: "Make it yours (the build days)",
-                text: "Replace the paid route in `src/routes.mjs` with your own idea, and keep the price low. Update the endpoint in `wasit.config.json`, including the reject case, so that X402-11 can run. Run steps 3 and 4 again until they pass. You may also add MPP on testnet as an extra. x402 stays required.",
-              },
-              {
-                title: "Run Wasit in CI",
-                text: "Commit and push. The workflow in `.github/workflows/wasit.yml` has three jobs. On every pull request, \"Wasit (testnet)\" runs the free checks and comments the result: open one pull request to see it. Then add two repository secrets (Settings, Secrets and variables, Actions): `WASIT_TESTNET_PAYER`, your testnet payer key (made only for testing), so that a push to main also runs the payment checks on testnet; and `OZ_MAINNET_API_KEY`, your mainnet facilitator key, for Step 7. Neither key reaches a pull request run.",
-              },
-              {
-                title: "Run the read-only checks on Stellar mainnet (required)",
-                text: "Your own service must pass X402-01 to X402-05 on Stellar mainnet, from your terminal and from your CI workflow. These checks pay nothing and need no Stellar secret key, only your mainnet facilitator key. Put your mainnet receiving address in `environments.mainnet.pinned.payTo` of `wasit.config.json`. Terminal 1: set the mainnet facilitator key in your shell as `OZ_API_KEY` and run `X402_NETWORK=stellar:pubnet npm start`. Terminal 2, in the same folder: `npx -y @wasit-dev/cli@0.8.0 run --read-only --env mainnet`. In CI, the job \"Wasit (mainnet, read-only)\" runs on every push to main once `OZ_MAINNET_API_KEY` is set. A submission without them is not complete. Only the best builders then run a paid check on mainnet, on Dec 27–28.",
-              },
-              {
-                title: "Write your README in English",
-                text: "What you built, how to run it, how Wasit is set up in it, and what you built during the build days.",
-              },
-              {
-                title: "Open your report issue, then submit",
-                text: "Open the Wasit report issue (written in English): what passed, what failed or was skipped, and anything that surprised you, with your command output. Then paste the link of the issue on RiseIn, in the task \"Submit Your Final Project\", before Dec 24, 23.59 WITA / 15.59 UTC. The issue holds every link: your repository, your UX session and your CI runs.",
-              },
+              "Two Stellar testnet accounts (one that pays, one that receives) and a facilitator API key for testnet and one for mainnet. The guide shows how to make each of them.",
             ],
           },
           { t: "h", text: "For best builders only: the paid mainnet check" },
@@ -315,11 +323,11 @@ export const WORKSHOP_TABS: Tab[] = [
         blocks: [
           {
             t: "p",
-            text: "You built it, you tested it, now ship it! One link, your report issue, and you are in. Take a few minutes to make it clear, because this is what we read.",
+            text: "You submit one link: your Wasit report issue. Make it clear, because it is what we read.",
           },
           {
             t: "notice",
-            text: "Deadline: Dec 24, 2026, 23.59 WITA / 15.59 UTC. You submit one link on RiseIn, in the task \"Submit Your Final Project\": your Wasit report issue. Everything below goes inside that issue.",
+            text: "Deadline: Dec 24, 2026, 23.59 WITA / 15.59 UTC. Submit the link in the RiseIn task \"Submit Your Final Project\". Everything below goes inside that issue.",
           },
           { t: "h", text: "1. Repository link" },
           {
@@ -334,13 +342,13 @@ export const WORKSHOP_TABS: Tab[] = [
           { t: "h", text: "2. UX session link" },
           {
             t: "p",
-            text: "A link to a recording or written notes of your own session using Wasit, from the first run to the result. Show the commands and the output. Do not show a key on screen.",
+            text: "A link to a recording or written notes of your own session using Wasit, from the first run to the result. Show the commands and the output. The link must open without a login, and no key may be on screen.",
           },
           { t: "h", text: "3. Wasit report issue link" },
           {
             t: "ul",
             items: [
-              "Open an issue in the Wasit repository with the report template, before you submit. The link to the template is below.",
+              "Open an issue in the Wasit repository with the report template, before you submit.",
               "Write it in English.",
               "Say what passed, what failed or was skipped, and anything that surprised you.",
               "Back it with evidence: command output and, where there is one, the transaction link.",
@@ -351,40 +359,19 @@ export const WORKSHOP_TABS: Tab[] = [
           { t: "p", text: "Optional: a short demo video of the project running, and a pitch that explains the problem, what you built and what comes next." },
           {
             t: "links",
-            items: [{ label: "Open the report template", href: REPORT_FORM_URL, note: "Opens a new issue in the Wasit repository with the report form already in place." }],
-          },
-        ],
-      },
-      {
-        id: "before-you-submit",
-        title: "Before you press submit",
-        blocks: [
-          {
-            t: "ul",
-            items: [
-              "The repository is public and the README is in English.",
-              "The report issue is open, in English, and complete.",
-              "Your UX session link opens without a login and shows no key.",
-              "Your own service passes the read-only checks on Stellar mainnet (X402-01 to X402-05).",
-              "Your report issue holds every link (repository, UX session, the three CI runs), and its link is in the task on RiseIn.",
-            ],
+            items: [{ label: "Open the report template", href: REPORT_FORM_URL }],
           },
           {
             t: "p",
-            text: "A submission that is not complete is sent back: we comment on your report issue, and you correct it in the same issue until the deadline. The best builders add their paid mainnet run (Dec 27–28) to the same report issue as comments, and paste the issue link in the task \"Paid Mainnet Run\".",
+            text: "If a submission is incomplete, we comment on your report issue and you correct it there until the deadline. The best builders add their paid mainnet run (Dec 27–28) to the same report issue as comments.",
           },
-        ],
-      },
-      {
-        id: "tasks-on-risein",
-        title: "Your tasks on RiseIn",
-        blocks: [
+          { t: "h", text: "Your tasks on RiseIn" },
           {
             t: "steps",
             items: [
               {
                 title: "Submit Your Final Project",
-                text: "One field: the link of your Wasit report issue. Everyone. Deadline Dec 24, 23.59 WITA / 15.59 UTC. The Wasit Labs team approves each submission by hand after checking the issue.",
+                text: "One field: the link of your Wasit report issue. Everyone. The Wasit Labs team approves each submission by hand after checking the issue.",
               },
               {
                 title: "Final Feedback Form",
@@ -407,6 +394,7 @@ export const WORKSHOP_TABS: Tab[] = [
       {
         id: "rewards",
         title: "Rewards",
+        image: { src: "/community/workshop-rewards-wide.jpg", alt: "Prize pool up to Rp 2,500,000" },
         blocks: [
           {
             t: "p",
@@ -427,7 +415,7 @@ export const WORKSHOP_TABS: Tab[] = [
           },
           {
             t: "p",
-            text: "**More than the reward.** The 10 best builders also get a valuable opportunity from the Wasit Labs team: they are given priority when we consider who to invite to follow-up conversations about next steps. Priority means we look at you first. It is not a promise, and an invitation is not guaranteed.",
+            text: "The 10 best builders are also given priority when we consider who to invite to follow-up conversations about next steps. Priority means we look at you first. It is not a promise, and an invitation is not guaranteed.",
           },
         ],
       },
@@ -437,7 +425,7 @@ export const WORKSHOP_TABS: Tab[] = [
         blocks: [
           {
             t: "p",
-            text: "Wasit is the entry requirement: a project must meet the Wasit standard before the rest of it is judged. The Wasit Labs team chooses up to 10 best builders in two steps. What runs counts for more than what is claimed, and anything that cannot be confirmed counts as not done.",
+            text: "Wasit is the entry requirement. A project must meet the Wasit standard before the rest of it is judged. The Wasit Labs team chooses up to 10 best builders in two steps. What runs counts for more than what is claimed, and anything that cannot be confirmed counts as not done.",
           },
           { t: "h", text: "Step 1. The Wasit standard (pass or not yet)" },
           {
@@ -466,7 +454,7 @@ export const WORKSHOP_TABS: Tab[] = [
               "**The build.** Does your mini agent actually work? We run it from your README. The paid route answers after a payment, the checks pass in your CI, and what you describe is what we see.",
               "**x402 on Stellar.** How well is the payment side done? A sensible price, a pinned receiving address, a real reject case, and a flow that Wasit can confirm from the chain. MPP on top of x402 is a plus here, not a separate score.",
               "**Experimentation.** Did you try things? We read your report issue, your UX session and your commit history: what you tried, what broke, what you changed after Wasit told you something.",
-              "**Idea and usefulness.** What makes your agent worth building? Useful, niche or unusual all count. We want an idea that is yours.",
+              "**Idea and usefulness.** Is the idea yours, and worth building? Useful, niche or unusual all count.",
               "**Documentation and report.** Is it clear? An English README that lets someone else run your project, a report issue that is complete and backed by evidence, and a UX session that is honest about what was hard. Critical feedback about Wasit is welcome and is never marked down.",
             ],
           },
@@ -512,9 +500,9 @@ export const WORKSHOP_TABS: Tab[] = [
               { q: "Can I work in a team?", a: "No. Taking part is solo: each builder works on their own project and receives one prize." },
               {
                 q: "What if fewer than 10 builders pass?",
-                a: "Then fewer best builders are chosen. We would rather review carefully than quickly. If you are stuck during the build days, ask in the Telegram group early: the Wasit Labs team helps before the deadline.",
+                a: "Then fewer best builders are chosen. If you are stuck during the build days, ask in the Telegram group early: the Wasit Labs team helps before the deadline.",
               },
-              { q: "Where will the best builders be announced?", a: "On Dec 25, on the official Wasit Labs Telegram group and the official Wasit Labs account on X. Follow both so you do not miss it." },
+              { q: "Where will the best builders be announced?", a: "On Dec 25, on the official Wasit Labs Telegram group and the official Wasit Labs account on X." },
               { q: "Where do I ask questions?", a: "In the Wasit Labs Telegram group: t.me/wasitlabs." },
             ],
           },

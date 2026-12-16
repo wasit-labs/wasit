@@ -30,26 +30,36 @@ export default async function WorkshopPage({ params }: { params: Promise<{ slug:
         <p className="hk-crumb">
           <Link href="/community">Community</Link>
         </p>
-        <div className="hk-top">
-          <div className="hk-event-cover">
+        <div className="hk-top is-fixed">
+          <div className="hk-event-cover is-image">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="hk-event-img" src="/community/workshop-mini-agent.jpg" alt="Workshop and Build a Mini Agent, Dec 21 to 29, 2026" />
           </div>
           <div className="hk-info">
+            <div className="hk-info-fill">
             <h1>{WORKSHOP_FACTS.name}</h1>
             <p className="hk-event-tagline">{WORKSHOP_FACTS.tagline}</p>
+            <div className="hk-scroll">
             <dl className="hk-facts">
               <div>
                 <dt>Status</dt>
                 <dd><CommunityStatusBadge event={event} initial={communityStatusAtBuild(event)} /></dd>
               </div>
               <div>
-                <dt>Program</dt>
-                <dd>{WORKSHOP_FACTS.dateLabel} · {WORKSHOP_FACTS.place}</dd>
+                <dt>Start date</dt>
+                <dd>{WORKSHOP_FACTS.startDate}</dd>
               </div>
               <div>
-                <dt>Workshop</dt>
-                <dd>{WORKSHOP_FACTS.workshop}</dd>
+                <dt>End date</dt>
+                <dd>{WORKSHOP_FACTS.endDate}</dd>
+              </div>
+              <div>
+                <dt>Registration closes</dt>
+                <dd>{WORKSHOP_FACTS.registrationCloses}</dd>
+              </div>
+              <div>
+                <dt>Format</dt>
+                <dd>{WORKSHOP_FACTS.format}</dd>
               </div>
               <div>
                 <dt>Prize</dt>
@@ -60,18 +70,30 @@ export default async function WorkshopPage({ params }: { params: Promise<{ slug:
                 <dd>{WORKSHOP_FACTS.platform}</dd>
               </div>
               <div>
+                <dt>Submission requirements</dt>
+                <dd>
+                  <ul className="hk-reqs">
+                    {WORKSHOP_FACTS.submission.map((r) => (
+                      <li key={r.label}>{r.label} <span className={r.need === "Required" ? "is-req" : ""}>{r.need}</span></li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+              <div>
                 <dt>Tech</dt>
                 <dd className="hk-chips">{WORKSHOP_FACTS.tech.map((t) => <span key={t}>{t}</span>)}</dd>
               </div>
             </dl>
+            </div>
             <div className="hackathon-cta">
               {risein ? (
                 <a className="hackathon-button" href={risein} target="_blank" rel="noreferrer noopener">
-                  Register on RiseIn ↗
+                  Registration Open ↗
                 </a>
               ) : (
                 <span className="hackathon-button is-disabled" aria-disabled="true">Registration opens soon</span>
               )}
+            </div>
             </div>
           </div>
         </div>
