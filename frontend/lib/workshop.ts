@@ -63,8 +63,8 @@ export const WORKSHOP_FACTS = {
     { label: "Wasit report issue link", need: "Required" },
     { label: "Demo video", need: "Optional" },
   ],
-  prize: "Rp 2,500,000 (for the 10 best builders)",
-  platform: "Wasit Labs · Rise In · Google Meet",
+  prize: "Rp 2,500,000 (for up to 10 best builders)",
+  platform: "Wasit Labs · RiseIn · Google Meet",
   tech: ["x402", "Stellar", "Wasit"],
 } as const
 
@@ -85,7 +85,7 @@ export const WORKSHOP_TABS: Tab[] = [
             t: "p",
             text: "You do not need to have built an agent before. You learn the basics, build your own mini agent, and test it with Wasit.",
           },
-          { t: "p", text: "Bring your laptop to follow the hands-on session." },
+          { t: "p", text: "Join from the device you usually build on, so you can follow along during the hands-on session." },
           { t: "h", text: "Event details" },
           {
             t: "ul",
@@ -95,13 +95,14 @@ export const WORKSHOP_TABS: Tab[] = [
             ],
           },
           { t: "h", text: "Who can join?" },
+          { t: "p", text: "If you:" },
           {
             t: "ul",
             items: [
-              "You know Stellar basics (wallets, assets, testnet) but haven't built an agent yet.",
-              "You want hands-on Web3 experience, not tutorials.",
-              "You are curious how x402 lets APIs get paid per request.",
-              "You learn by building.",
+              "know Stellar basics (wallets, assets, testnet) but haven't built an agent yet",
+              "want hands-on Web3 experience instead of tutorials",
+              "are curious how x402 lets APIs get paid per request",
+              "enjoy learning by building real things.",
             ],
           },
           { t: "p", text: "You take part alone: one builder, one project." },
@@ -118,7 +119,7 @@ export const WORKSHOP_TABS: Tab[] = [
           { t: "h", text: "Best builder reward" },
           {
             t: "p",
-            text: "Up to 10 best builders will receive Rp 250,000 each, claimable after completing the paid mainnet run and getting final feedback approved. Best builders are also given priority for follow-up conversations with Wasit Labs.",
+            text: "Up to 10 best builders will receive Rp 250,000 each, claimable after completing the paid mainnet run and getting final feedback approved. Best builders are also given priority for follow-up conversations with Wasit Labs. Priority means we look at you first. It is not a promise, and an invitation is not guaranteed.",
           },
         ],
       },
@@ -192,11 +193,11 @@ export const WORKSHOP_TABS: Tab[] = [
               },
               {
                 title: "Open your report issue, then submit on RiseIn",
-                text: "Open one report issue in the Wasit repository, then paste its link in the task \"Submit Your Final Project\" on RiseIn by Dec 24, 23.59 WITA / 15.59 UTC.",
+                text: "Open one report issue in the Wasit repository, then submit three links in the task \"Submit Your Final Project\" on RiseIn by Dec 24, 23.59 WITA / 15.59 UTC: your repository, your UX session and your report issue.",
               },
               {
                 title: "Best builders: the paid mainnet run",
-                text: "If you are announced as one of the best builders on Dec 25, you run one paid check on Stellar mainnet on Dec 27–28 and submit it in the task \"Paid Mainnet Run\".",
+                text: "If you are announced as one of the best builders on Dec 25, you run one paid check on Stellar mainnet on Dec 27–28, add the results to your report issue, and paste the issue link in the task \"Paid Mainnet Run\".",
               },
             ],
           },
@@ -277,18 +278,19 @@ export const WORKSHOP_TABS: Tab[] = [
             ],
           },
           { t: "h", text: "What you will do" },
+          { t: "p", text: "The step numbers are the same as in the guide." },
           {
-            t: "ol",
+            t: "ul",
             items: [
-              "Make your repository from the starter template.",
-              "Put your receiving address in the config.",
-              "Run the free checks. Your first green result.",
-              "Run the payment checks on testnet.",
-              "Make it yours on the build days: replace the paid route with your own idea.",
-              "Run Wasit in CI.",
-              "Run the read-only checks on Stellar mainnet. This is required, and it costs nothing.",
-              "Write your README in English.",
-              "Open your report issue, then submit its link on RiseIn.",
+              "**Step 1.** Make your copy of the starter template.",
+              "**Step 2.** Put your receiving address in the config.",
+              "**Step 3.** Run the free checks. Your first green result.",
+              "**Step 4.** Run the payment checks on testnet.",
+              "**Step 5.** Run Wasit in CI.",
+              "**Step 6.** Run the free checks on Stellar mainnet. This is required for the workshop, and it costs nothing.",
+              "**Step 7.** The paid checks on mainnet: only for the best builders, on Dec 27–28.",
+              "**Make it yours** (the build days): replace the paid route in `src/routes.mjs` with your own idea and keep the price low. Update the endpoint and the reject case in `wasit.config.json`, so that X402-11 can run. Then run Steps 3 and 4 again until they pass.",
+              "**Then:** write your README in English, open your report issue, and submit the three links on RiseIn.",
             ],
           },
           { t: "h", text: "Before you start" },
@@ -323,11 +325,11 @@ export const WORKSHOP_TABS: Tab[] = [
         blocks: [
           {
             t: "p",
-            text: "You submit one link: your Wasit report issue. Make it clear, because it is what we read.",
+            text: "You submit three links, and all three are required: your repository, your UX session and your Wasit report issue. Make them clear, because they are what we read.",
           },
           {
             t: "notice",
-            text: "Deadline: Dec 24, 2026, 23.59 WITA / 15.59 UTC. Submit the link in the RiseIn task \"Submit Your Final Project\". Everything below goes inside that issue.",
+            text: "Deadline: Dec 24, 2026, 23.59 WITA / 15.59 UTC. Submit the three links in the RiseIn task \"Submit Your Final Project\". The report issue also holds the details: your CI runs and the output of your terminal runs.",
           },
           { t: "h", text: "1. Repository link" },
           {
@@ -361,9 +363,20 @@ export const WORKSHOP_TABS: Tab[] = [
             t: "links",
             items: [{ label: "Open the report template", href: REPORT_FORM_URL }],
           },
+          { t: "h", text: "Before you press submit, check" },
+          {
+            t: "ul",
+            items: [
+              "The repository is public and the README is in English.",
+              "The report issue is open, in English, and complete.",
+              "Your UX session link opens without a login and shows no key.",
+              "Your own service passes the read-only checks on Stellar mainnet (X402-01 to X402-05).",
+              "Your report issue holds the three CI runs and the terminal output, and all three links (repository, UX session, report issue) are in the task on RiseIn.",
+            ],
+          },
           {
             t: "p",
-            text: "If a submission is incomplete, we comment on your report issue and you correct it there until the deadline. The best builders add their paid mainnet run (Dec 27–28) to the same report issue as comments.",
+            text: "If a submission is incomplete, we comment on your report issue and you correct it there until the deadline. The best builders add their paid mainnet run (Dec 27–28) to the same report issue as comments, and paste the issue link in the task \"Paid Mainnet Run\".",
           },
           { t: "h", text: "Your tasks on RiseIn" },
           {
@@ -371,7 +384,7 @@ export const WORKSHOP_TABS: Tab[] = [
             items: [
               {
                 title: "Submit Your Final Project",
-                text: "One field: the link of your Wasit report issue. Everyone. The Wasit Labs team approves each submission by hand after checking the issue.",
+                text: "Three links, all required: your repository, your UX session and your Wasit report issue. Everyone. The Wasit Labs team approves each submission by hand after checking the issue.",
               },
               {
                 title: "Final Feedback Form",
@@ -405,7 +418,7 @@ export const WORKSHOP_TABS: Tab[] = [
             t: "ol",
             items: [
               "Your project is chosen as one of the best builders (see Judging criteria). The best builders are announced on the official Wasit Labs Telegram group and X account.",
-              "You post the mainnet tester agreement as a comment on your report issue, then run the paid mainnet check on your own service (Dec 27–28), and submit the transaction link in the task \"Paid Mainnet Run\".",
+              "You post the mainnet tester agreement as a comment on your report issue, then run the paid mainnet check on your own service (Dec 27–28), post the results with the transaction link as a comment on the same issue, and paste the issue link in the task \"Paid Mainnet Run\".",
               "The Wasit Labs team approves your final feedback in the report issue. We check that it is complete and backed by evidence. We do not check whether it is positive, and critical feedback is welcome. You have up to two correction rounds.",
             ],
           },
@@ -495,7 +508,7 @@ export const WORKSHOP_TABS: Tab[] = [
               { q: "How are the best builders chosen?", a: "The Wasit Labs team chooses them by the criteria on the Judging criteria section: what runs counts for more than what is claimed." },
               {
                 q: "What do I submit?",
-                a: "One link: your Wasit report issue. It holds every link of your project: your repository, a recording or notes of your own session using Wasit, the output of your terminal runs, and your CI runs on testnet and on mainnet. The README and the report issue must be written in English.",
+                a: "Three links, all required: your public repository, a recording or notes of your own session using Wasit, and your Wasit report issue. The report issue also holds the output of your terminal runs and your CI runs on testnet and on mainnet. The README and the report issue must be written in English.",
               },
               { q: "Can I work in a team?", a: "No. Taking part is solo: each builder works on their own project and receives one prize." },
               {
