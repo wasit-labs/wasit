@@ -256,3 +256,28 @@ html:not([data-lp-theme="light"]) .hk-ill .il-cable { stroke: var(--il-ink); str
 .hk-ill .il-dot { fill: #fff; stroke: none; }
 .hk-ill .il-tick { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 860px) { .hk-ill { max-width: 100%; opacity: 0.35; } }
+
+/* ---- Workshop page (/community/[slug]) ---- */
+.hk-cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(0.22, 1, 0.36, 1); }
+.hk-card:hover .hk-cover-img, .hk-card:focus-visible .hk-cover-img { transform: scale(1.04); }
+.hk-event-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hk-subhead { margin: 28px 0 8px; font-size: 18px; font-weight: 600; }
+.hk-notice { padding: 14px 16px; border: 1px solid var(--border); border-left: 3px solid #2a8dff; border-radius: 10px; background: color-mix(in srgb, #2a8dff 6%, var(--bg)); }
+.hk-steps, .hk-days { list-style: none; margin: 20px 0 0; padding: 0; counter-reset: hk-step; }
+.hk-steps > li, .hk-days > li { position: relative; display: grid; gap: 4px; margin: 0; padding: 0 0 22px 48px; counter-increment: hk-step; }
+.hk-steps > li::before, .hk-days > li::before { content: counter(hk-step); position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; font-size: 14px; font-weight: 600; color: #2a8dff; background: rgba(42,141,255,0.14); }
+.hk-steps > li:not(:last-child)::after, .hk-days > li:not(:last-child)::after { content: ""; position: absolute; left: 15.5px; top: 38px; bottom: 6px; width: 1px; background: var(--border); }
+.hk-days small { font-size: 13px; font-weight: 600; color: #2a8dff; }
+.hk-days li ul { margin: 6px 0 0; }
+.hk-linklist { list-style: none; padding: 0; }
+.hk-linklist li { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.hk-linklist li:last-child { border-bottom: 0; }
+.hk-badge-row { display: block; margin-top: 12px; }
+
+/* Narrow screens: long words and commands wrap instead of widening the page. */
+.hk-top > *, .hk-info, .hk-body > * { min-width: 0; }
+.hk-facts > div { grid-template-columns: 120px minmax(0, 1fr); }
+.hk-facts dd, .hk-panel p, .hk-panel li, .hk-panel dd, .hk-steps span { overflow-wrap: anywhere; }
+.hk-panel code { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .hk-facts > div { grid-template-columns: 1fr; gap: 4px; } }
+.hk-event, .hk-event-in, .hk-tabs, .hk-tablist { min-width: 0; max-width: 100%; }
