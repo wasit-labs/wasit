@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { useMemo, useState } from "react"
 import { CommunityCover } from "@/components/hackathon/art"
 import { Check, Group } from "@/components/hackathon/filters"
@@ -18,7 +19,7 @@ import { safeHttpsUrl } from "@/lib/hackathon"
 
 type Item = CommunityEvent & { initialStatus: CommunityStatus }
 type Sort = "newest" | "oldest"
-const STATUSES: CommunityStatus[] = ["upcoming", "past"]
+const STATUSES: CommunityStatus[] = ["live", "upcoming", "past"]
 
 /** Date as a number for sorting; an event with no date yet counts as the newest. */
 const dateKey = (e: CommunityEvent) => {
@@ -39,7 +40,7 @@ export function CommunityBrowser({ items, children }: { items: Item[]; children?
     [items, now],
   )
   const statusCount = useMemo(() => {
-    const c: Record<CommunityStatus, number> = { upcoming: 0, past: 0 }
+    const c: Record<CommunityStatus, number> = { live: 0, upcoming: 0, past: 0 }
     for (const r of rows) c[r.status] += 1
     return c
   }, [rows])
@@ -120,17 +121,26 @@ export function CommunityBrowser({ items, children }: { items: Item[]; children?
           <ul className="hk-grid">
             {visible.map(({ e, status }, i) => {
               const href = safeHttpsUrl(e.url ?? undefined)
+              const badge = (
+                <span className={`hk-badge is-${status === "past" ? "ended" : status}`}>
+                  <i aria-hidden="true" />
+                  {e.kind} · {COMMUNITY_STATUS_LABEL[status]}
+                </span>
+              )
               const body = (
                 <>
-                  <span className="hk-cover">
-                    <CommunityCover variant={i} />
-                    <span className={`hk-badge ${status === "upcoming" ? "is-upcoming" : "is-ended"}`}>
-                      <i aria-hidden="true" />
-                      {e.kind} · {COMMUNITY_STATUS_LABEL[status]}
-                    </span>
+                  <span className={`hk-cover${e.image ? " is-image" : ""}`}>
+                    {e.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img className="hk-cover-img" src={e.image} alt="" loading="lazy" />
+                    ) : (
+                      <CommunityCover variant={i} />
+                    )}
+                    {!e.image && badge}
                   </span>
+                  {e.image && <span className="hk-badge-row">{badge}</span>}
                   <span className="hk-card-meta">
-                    {formatEventDate(e.date)}
+                    {e.dateLabel ?? formatEventDate(e.date)}
                     {e.place ? ` • ${e.place}` : ""} • {e.host}
                   </span>
                   <strong>{e.name}</strong>
@@ -139,7 +149,9 @@ export function CommunityBrowser({ items, children }: { items: Item[]; children?
               )
               return (
                 <li key={e.slug}>
-                  {href ? (
+                  {e.page ? (
+                    <Link href={e.page} className="hk-card">{body}</Link>
+                  ) : href ? (
                     <a href={href} target="_blank" rel="noreferrer noopener" className="hk-card">{body}</a>
                   ) : (
                     <div className="hk-card">{body}</div>

@@ -88,7 +88,7 @@ function communityEntries(): SearchEntry[] {
     },
   ]
   for (const e of COMMUNITY_EVENTS) {
-    out.push({ title: e.name, group: "Community", url: e.url ?? "/community", content: squash(`${e.kind} ${e.tagline} ${formatEventDate(e.date)} ${e.place ?? ""} ${e.host}`) })
+    out.push({ title: e.name, group: "Community", url: e.page ?? e.url ?? "/community", content: squash(`${e.kind} ${e.tagline} ${e.dateLabel ?? formatEventDate(e.date)} ${e.place ?? ""} ${e.host}`) })
   }
   return out
 }

@@ -8,11 +8,13 @@
  * from its date.
  */
 
+import { RISEIN_URL, WORKSHOP_FACTS, WORKSHOP_SLUG } from "./workshop"
+
 export type CommunityKind = "Workshop" | "Meetup" | "Gathering"
 export const COMMUNITY_KINDS: CommunityKind[] = ["Workshop", "Meetup", "Gathering"]
 
-export type CommunityStatus = "upcoming" | "past"
-export const COMMUNITY_STATUS_LABEL: Record<CommunityStatus, string> = { upcoming: "Upcoming", past: "Past" }
+export type CommunityStatus = "live" | "upcoming" | "past"
+export const COMMUNITY_STATUS_LABEL: Record<CommunityStatus, string> = { live: "Live now", upcoming: "Upcoming", past: "Past" }
 
 export type CommunityEvent = {
   slug: string
@@ -28,16 +30,44 @@ export type CommunityEvent = {
   place: string | null
   /** Page of the event (sign-up or recap). Shown only if it is a valid https link. */
   url: string | null
+  /** Path of this site's own page for the event (for example /community/<slug>). Wins over `url` on the card. */
+  page?: string
+  /** More 16:9 pictures for the header carousel of /community, after `image`. Each links to a path on this site. */
+  slides?: { src: string; href: string; alt: string }[]
+  /** Cover image in /public. Without it the card shows the generated art. */
+  image?: string
+  /** The moment the event goes live (ISO with offset). Without it an event is never "live", only upcoming or past. */
+  liveFrom?: string
+  /** Shown instead of the formatted date, for an event that runs over several days. */
+  dateLabel?: string
 }
 
-/** Empty until the owner decides which events to list. */
-export const COMMUNITY_EVENTS: CommunityEvent[] = []
+/** Only events the owner has decided to list. `date` is the last day, so a multi-day event stays upcoming until it ends. */
+export const COMMUNITY_EVENTS: CommunityEvent[] = [
+  {
+    slug: WORKSHOP_SLUG,
+    name: WORKSHOP_FACTS.name,
+    kind: "Workshop",
+    host: WORKSHOP_FACTS.host,
+    tagline: WORKSHOP_FACTS.tagline,
+    date: WORKSHOP_FACTS.lastDay,
+    liveFrom: WORKSHOP_FACTS.liveFrom,
+    dateLabel: WORKSHOP_FACTS.dateLabel,
+    place: WORKSHOP_FACTS.place,
+    url: RISEIN_URL,
+    page: `/community/${WORKSHOP_SLUG}`,
+    image: "/community/workshop-mini-agent.jpg",
+  },
+]
 
-/** Upcoming through the whole day of the event; an event without a date counts as upcoming. */
+/** Live from `liveFrom` until the end of the last day; upcoming before; past after. No date counts as upcoming. */
 export function communityStatus(e: CommunityEvent, now: number): CommunityStatus {
   if (!e.date) return "upcoming"
   const end = Date.parse(e.date)
-  return Number.isNaN(end) || now < end + 86_400_000 ? "upcoming" : "past"
+  if (Number.isNaN(end)) return "upcoming"
+  if (now >= end + 86_400_000) return "past"
+  const from = e.liveFrom ? Date.parse(e.liveFrom) : NaN
+  return !Number.isNaN(from) && now >= from ? "live" : "upcoming"
 }
 
 /** Same value on the server render, for pages built ahead of time. */

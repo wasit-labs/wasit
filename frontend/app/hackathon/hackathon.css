@@ -99,7 +99,13 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 .hackathon-button {
   display: inline-block; padding: 12px 22px; border-radius: 12px; font-weight: 600;
   background: var(--accent); color: #fff; text-decoration: none;
+  transition: background-color .2s ease;
 }
+.hackathon-button:not(.is-disabled):hover, .hackathon-button:not(.is-disabled):focus-visible {
+  background: color-mix(in srgb, var(--accent) 80%, #000); color: #fff; text-decoration: none;
+}
+.hackathon-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .hackathon-button { transition: none; } }
 .hackathon-button.is-disabled { background: transparent; border: 1px dashed var(--border); color: inherit; opacity: .6; }
 .hackathon-empty { opacity: .7; }
 .hackathon-grid { list-style: none; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
@@ -256,3 +262,87 @@ html:not([data-lp-theme="light"]) .hk-ill .il-cable { stroke: var(--il-ink); str
 .hk-ill .il-dot { fill: #fff; stroke: none; }
 .hk-ill .il-tick { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 860px) { .hk-ill { max-width: 100%; opacity: 0.35; } }
+
+/* ---- Workshop page (/community/[slug]) ---- */
+.hk-cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(0.22, 1, 0.36, 1); }
+.hk-card:hover .hk-cover-img, .hk-card:focus-visible .hk-cover-img { transform: scale(1.04); }
+.hk-event-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hk-subhead { margin: 28px 0 8px; font-size: 18px; font-weight: 600; }
+.hk-notice { padding: 14px 16px; border: 1px solid var(--border); border-left: 3px solid #2a8dff; border-radius: 10px; background: color-mix(in srgb, #2a8dff 6%, var(--bg)); }
+.hk-steps, .hk-days { list-style: none; margin: 20px 0 0; padding: 0; counter-reset: hk-step; }
+.hk-steps > li, .hk-days > li { position: relative; display: grid; gap: 4px; margin: 0; padding: 0 0 22px 48px; counter-increment: hk-step; }
+.hk-steps > li::before, .hk-days > li::before { content: counter(hk-step); position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; font-size: 14px; font-weight: 600; color: #2a8dff; background: rgba(42,141,255,0.14); }
+.hk-steps > li:not(:last-child)::after, .hk-days > li:not(:last-child)::after { content: ""; position: absolute; left: 15.5px; top: 38px; bottom: 6px; width: 1px; background: var(--border); }
+.hk-days small { font-size: 13px; font-weight: 600; color: #2a8dff; }
+.hk-days li ul { margin: 6px 0 0; }
+.hk-linklist { list-style: none; padding: 0; }
+.hk-linklist li { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.hk-linklist li:last-child { border-bottom: 0; }
+.hk-badge-row { display: block; margin-top: 12px; }
+
+/* Narrow screens: long words and commands wrap instead of widening the page. */
+.hk-top > *, .hk-info, .hk-body > * { min-width: 0; }
+.hk-facts > div { grid-template-columns: 120px minmax(0, 1fr); }
+.hk-facts dd, .hk-panel p, .hk-panel li, .hk-panel dd, .hk-steps span { overflow-wrap: anywhere; }
+.hk-panel code { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .hk-facts > div { grid-template-columns: 1fr; gap: 4px; } }
+.hk-event, .hk-event-in, .hk-tabs, .hk-tablist { min-width: 0; max-width: 100%; }
+
+/* A banner image shows whole, at its own 16:9 shape: no crop, no zoom on hover. */
+.hk-cover.is-image, .hk-event-cover.is-image { aspect-ratio: 16 / 9; }
+.hk-cover.is-image .hk-cover-img, .hk-event-cover.is-image .hk-event-img { object-fit: contain; }
+.hk-card:hover .hk-cover.is-image .hk-cover-img, .hk-card:focus-visible .hk-cover.is-image .hk-cover-img { transform: none; }
+.hk-sec-img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; margin: 0 0 24px; border-radius: 12px; }
+
+/* A button inside the text panel keeps its own colours: the panel's link style must not paint it blue on blue. */
+.dx .hk-panel a.hackathon-button, .dx .hk-panel a.hackathon-button:hover { color: #fff; text-decoration: none; }
+.dx .hk-panel .hackathon-button.is-disabled { color: inherit; }
+.hk-reqs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-weight: 500; }
+.hk-reqs span { margin-left: 8px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--muted); border: 1px solid var(--border); }
+.hk-reqs span.is-req { color: #2a8dff; background: rgba(42,141,255,0.12); border-color: rgba(42,141,255,0.35); }
+
+/* Workshop page: the info column is as tall as the banner; only the list of facts scrolls. */
+.hk-top.is-fixed { align-items: stretch; }
+.hk-top.is-fixed .hk-info { position: relative; }
+.hk-top.is-fixed .hk-info-fill { position: absolute; inset: 0; display: flex; flex-direction: column; min-height: 0; }
+.hk-top.is-fixed h1 { font-size: clamp(26px, 2.6vw, 36px); }
+.hk-top.is-fixed .hk-event-tagline { margin-top: 8px; font-size: 16px; }
+.hk-top.is-fixed .hk-facts { flex: 1; min-height: 0; margin-top: 14px; padding-right: 10px; overflow-y: auto; scrollbar-width: thin; }
+.hk-top.is-fixed .hk-facts > div { padding: 10px 0; }
+.hk-top.is-fixed .hackathon-cta { flex: none; margin: 14px 0 0; }
+@media (max-width: 860px) {
+  .hk-top.is-fixed .hk-info-fill { position: static; }
+  .hk-top.is-fixed .hk-facts { overflow: visible; padding-right: 0; }
+}
+.hk-top.is-fixed .hk-facts { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); padding-bottom: 14px; }
+@media (max-width: 860px) { .hk-top.is-fixed .hk-facts { -webkit-mask-image: none; mask-image: none; } }
+
+/* Event timeline beside the banner; the scroller is now .hk-scroll (timeline plus facts). */
+.hk-top.is-fixed .hk-scroll { flex: 1; min-height: 0; margin-top: 14px; padding-right: 10px; overflow-y: auto; scrollbar-width: thin; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); padding-bottom: 14px; }
+.hk-top.is-fixed .hk-facts { flex: none; overflow: visible; -webkit-mask-image: none; mask-image: none; margin-top: 18px; padding: 0; }
+@media (max-width: 860px) {
+  .hk-top.is-fixed .hk-scroll { overflow: visible; padding-right: 0; -webkit-mask-image: none; mask-image: none; }
+}
+
+/* The top of /community when an event is live or next: the banner replaces the illustration and links to the event. */
+.hk-hero-event .hk-hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; }
+.hk-hero-banner { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #02050b; box-shadow: 0 0 0 1px var(--border); transition: box-shadow .35s ease; }
+.hk-hero-banner:hover, .hk-hero-banner:focus-within { box-shadow: 0 0 0 1px #2a8dff, 0 18px 40px rgba(42,141,255,0.18); }
+.hk-slide { position: absolute; inset: 0; display: block; opacity: 0; pointer-events: none; transition: opacity .6s ease; }
+.hk-slide.is-on { opacity: 1; pointer-events: auto; }
+.hk-slide img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.hk-slide:focus-visible { outline: 2px solid #2a8dff; outline-offset: -3px; border-radius: 12px; }
+.hk-dots { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
+.hk-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: var(--border); cursor: pointer; transition: background .2s ease, transform .2s ease; }
+.hk-dots button:hover { background: var(--muted); }
+.hk-dots button.is-on { background: #2a8dff; transform: scale(1.25); }
+.hk-dots button:focus-visible { outline: 2px solid #2a8dff; outline-offset: 3px; }
+.hk-hero-feature { min-width: 0; }
+.hk-hero-feature .hk-feature-pill { margin: 0 0 12px; }
+.hk-feature-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #4da0ff; border: 1px solid rgba(42,141,255,0.45); background: rgba(42,141,255,0.12); }
+.hk-feature-pill i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.hk-hero-feature.is-live .hk-feature-pill { color: #4ade80; border-color: rgba(34,197,94,0.5); }
+.hk-hero-feature.is-live .hk-feature-pill i { animation: hk-pulse 1.6s ease-in-out infinite; }
+@keyframes hk-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(1.5); } }
+@media (max-width: 860px) { .hk-hero-event .hk-hero-in { grid-template-columns: 1fr; gap: 28px; } }
+@media (prefers-reduced-motion: reduce) { .hk-hero-banner, .hk-slide, .hk-dots button { transition: none; } .hk-hero-feature.is-live .hk-feature-pill i { animation: none; } }
