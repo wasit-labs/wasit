@@ -157,6 +157,86 @@ program holding the key can do. The bound there is the account's balance. So:
   never write the key into an MCP config file. An agent that can read the key is
   outside every limit of Wasit.
 
+### Where each tier runs in GitHub Actions
+
+The Action runs different checks depending on what started the workflow. The rule is
+the same for every network, test networks included:
+
+| Started by | What runs | Who can start it |
+|---|---|---|
+| A pull request | Only the free, read-only checks (`X402-01` to `X402-05`) and the report comment. No payment, no key, on testnet too | Anyone who can open a pull request |
+| A push to the default branch, a schedule, or a run started by hand | The full payment tier **on a test network**: all eleven x402 checks (`X402-06` to `X402-11` included) and the MPP checks | People who can push to the default branch or start a workflow |
+| A run started by hand (`workflow_dispatch`) on the default branch | The payment tier **on mainnet**, with `mainnet: true` | People who can start workflows in the repository, and the reviewer of the environment that holds the key |
+
+So on a pull request the report shows five checks passing, and for the payment checks
+it says "payment not run: read-only tier", also on Stellar testnet. To see all eleven
+checks pass in CI on testnet, push to the default branch or start the workflow by
+hand, with a test payer key stored as a GitHub secret. A payer key given to a pull
+request run is refused before your service starts, and the Action falls back to the
+read-only checks and says so in the comment (`action.yml` of v0.8.0).
+
+> [!WARNING]
+> **Use a test-only key, even on a test network.**
+>
+> - Use a key made only for testing, from an account that holds test funds and nothing
+>   else. Never use an address that holds a mainnet balance.
+> - A Stellar secret key is not tied to a network: the same key signs on testnet and on
+>   mainnet. If you store the key of an account that holds mainnet funds as a secret for
+>   a testnet run, whoever can read that secret controls those funds too, whatever the
+>   workflow says about the network.
+> - Make a new key for the test: `wasit wallet create --role x402 --fund` makes one and
+>   funds it on testnet. Check that the account holds nothing on mainnet before you use it.
+> - The full x402 payment checks should only ever spend test funds from an account
+>   used for experiments.
+
+Why does the rule not depend on the network? The Action cannot tell from a key
+whether the account behind it also holds money on mainnet, and the workflow of a pull
+request is written by the author of the pull request. A rule that only held for
+mainnet would leave a test key that is also a real key exposed to every pull request.
+
+Why not pay from a pull request, if the pull request is only merged when you agree?
+The workflow of a pull request runs when it is opened or pushed, before anyone has
+read it. The author of the pull request writes the workflow file, the scripts and
+`wasit.config.json`. A job that holds a key can read it and send it out, and a
+changed config can point the run at another service and another receiving address.
+On a test network that costs nothing; on mainnet it is real money, and every push
+to the pull request would start another run. A run started by hand on the default
+branch only runs code that is already merged and can be read, and only a person
+who can start workflows in the repository can start it. Both come down to a person reading the change; the
+second reads it before the key is in the job, not after.
+
+Two things to know about the reports:
+
+- In a public repository, the run, its log summary and its comment are public. A
+  mainnet run's report shows the payer's address and balances, the receiving
+  address and the transaction hash. Use a payer account made for the run. The
+  `wasit-mainnet-ledger` artifact holds no key, and it holds the payer's address and
+  balances.
+- The run summary shortens the transaction hash and links Stellar Expert only for
+  `stellar:testnet`. For a mainnet run, take the full hash from the job log (the
+  `reference` of `X402-06`) or from the ledger artifact (`entries[0].settlement.reference`).
+
+Examples you can open, to see what each report looks like:
+
+| What it shows | Where |
+|---|---|
+| A pull request comment that reads a deployed service on `stellar:pubnet`: the free checks only, "payment not run: read-only tier" | [Pull request 1](https://github.com/dzakwannajmi/hackathon-starter-test/pull/1) |
+| The Action refusing `mainnet: true` on a pull request, before anything is sent or signed (the job is meant to fail) | [Pull request 2](https://github.com/dzakwannajmi/hackathon-starter-test/pull/2) |
+| A mainnet run started by hand: all eleven checks pass, ledger consistent. It is the second attempt of that run; the first was refused before anything was signed | [The run](https://github.com/dzakwannajmi/hackathon-starter-test/actions/runs/48854352447) |
+| The payment of that run on Stellar Expert (0.01 USDC) | [`e86c1c31…2860`](https://stellar.expert/explorer/public/tx/e86c1c31addcef19659efae62c4d47df63de6ff3730a917b55ee0c189e042860) |
+| A copy of that run's log and ledger that stays in this repository | [`action-mainnet`](https://github.com/wasit-labs/wasit/tree/main/.planning/instawards/sow2/week-5/copies/action-mainnet) |
+| A payment-tier run on testnet, on a push to the default branch, and a pull request of the same project with the read-only comment | [The run](https://github.com/dzakwannajmi/x402-example-paywall/actions/runs/46315876338), [pull request 17](https://github.com/dzakwannajmi/x402-example-paywall/pull/17) |
+
+The repositories in the first two and last rows are the maintainer's own test
+repositories and can change; the copy in this repository is the permanent record.
+
+These job rules belong to Wasit, not to GitHub: GitHub does not stop a workflow
+from paying. They only apply inside GitHub Actions. A bot, a GitHub App or a script
+on your own server that runs `wasit run --mainnet` is not covered by them; the key
+rule (`WASIT_MAINNET_PAYER_SECRET` only), the $1.00 a payment and $5.00 a run caps and
+the $10.00 balance limit still apply. If you build one, do not let a pull request
+change the config it reads, the receiving address it pays or the code it runs.
+
 Run it only against a service you operate, with your own key. The rules of the
 opt-in are in the [Mainnet opt-in](../../SECURITY.md#mainnet-opt-in) section
 of SECURITY.md. The record of what it was validated on, and what was not run, is
