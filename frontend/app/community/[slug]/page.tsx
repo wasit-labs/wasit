@@ -24,6 +24,14 @@ export default async function WorkshopPage({ params }: { params: Promise<{ slug:
   if (!event) notFound()
   const risein = safeHttpsUrl(RISEIN_URL ?? undefined)
 
+  const cta = risein ? (
+    <a className="hackathon-button" href={risein} target="_blank" rel="noreferrer noopener">
+      Registration Open ↗
+    </a>
+  ) : (
+    <span className="hackathon-button is-disabled" aria-disabled="true">Registration opens soon</span>
+  )
+
   return (
     <div className="hk-event">
       <div className="hk-event-in">
@@ -61,7 +69,7 @@ export default async function WorkshopPage({ params }: { params: Promise<{ slug:
                 <dt>Format</dt>
                 <dd>{WORKSHOP_FACTS.format}</dd>
               </div>
-              <div>
+              <div className="hk-prize">
                 <dt>Prize</dt>
                 <dd>{WORKSHOP_FACTS.prize}</dd>
               </div>
@@ -85,18 +93,15 @@ export default async function WorkshopPage({ params }: { params: Promise<{ slug:
               </div>
             </dl>
             </div>
-            <div className="hackathon-cta">
-              {risein ? (
-                <a className="hackathon-button" href={risein} target="_blank" rel="noreferrer noopener">
-                  Registration Open ↗
-                </a>
-              ) : (
-                <span className="hackathon-button is-disabled" aria-disabled="true">Registration opens soon</span>
-              )}
+            <div className="hackathon-cta hk-cta-desktop">
+              {cta}
             </div>
             </div>
           </div>
         </div>
+
+        {/* Phones: the button sits under the top bar while you read. */}
+        <div className="hk-cta-bar">{cta}</div>
 
         <Suspense fallback={null}>
           <WorkshopTabs />
