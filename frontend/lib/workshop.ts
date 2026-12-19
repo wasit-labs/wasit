@@ -85,6 +85,10 @@ export const WORKSHOP_TABS: Tab[] = [
             t: "p",
             text: "You do not need to have built an agent before. You learn the basics, build your own mini agent, and test it with Wasit.",
           },
+          {
+            t: "p",
+            text: "**What you build.** The paid service, the seller side: a small API with one paid route that an agent pays per request through x402. Wasit plays the paying agent. It calls your route and checks on the chain that the payment landed. You do not need to build a front end.",
+          },
           { t: "p", text: "Join from the device you usually build on, so you can follow along during the hands-on session." },
           { t: "h", text: "Event details" },
           {
@@ -266,6 +270,10 @@ export const WORKSHOP_TABS: Tab[] = [
           {
             t: "p",
             text: "**What you are building.** A small service that gets paid over x402 on Stellar: one paid route that does something useful. The starter has one route, `POST /paid`, at $0.01 a call. You replace it with your own idea.",
+          },
+          {
+            t: "p",
+            text: "**Who pays your service.** Wasit plays the paying agent: it calls your paid route, pays, and checks the settlement on the chain. So you build the service, not the agent. A front end is optional: if you add one, it is fine, but Wasit checks your paid route and the payment, not your screens. Keep every key on the server, never in a front end.",
           },
           {
             t: "p",
@@ -509,6 +517,10 @@ export const WORKSHOP_TABS: Tab[] = [
               {
                 q: "What do I submit?",
                 a: "Three links, all required: your public repository, a recording or notes of your own session using Wasit, and your Wasit report issue. The report issue also holds the output of your terminal runs and your CI runs on testnet and on mainnet. The README and the report issue must be written in English.",
+              },
+              {
+                q: "Do I need to build an AI agent or a user interface?",
+                a: "No. You build the paid service, the seller side. Wasit plays the paying agent that calls it and checks the payment on the chain. A front end is optional: if you add one, it is fine, but Wasit checks your paid route and the payment, not your screens. Keep every key on the server, never in a front end.",
               },
               { q: "Can I work in a team?", a: "No. Taking part is solo: each builder works on their own project and receives one prize." },
               {
