@@ -301,6 +301,21 @@ export const WORKSHOP_TABS: Tab[] = [
               "**Then:** write your README in English, open your report issue, and submit the three links on RiseIn.",
             ],
           },
+          { t: "h", text: "Ideas for your paid route" },
+          {
+            t: "p",
+            text: "These are only examples, small on purpose. Pick one, or bring your own. Each is one paid route that an agent calls and pays for.",
+          },
+          {
+            t: "ul",
+            items: [
+              "**Current weather.** The agent pays $0.01 to learn the temperature in a city.",
+              "**Coin price.** The agent pays to get the latest price of one coin.",
+              "**One-sentence translation.** The agent pays to translate one sentence.",
+              "**Word check.** The agent pays to check a word or a short text.",
+              "**Tip:** you can return fixed sample data. You do not need an outside service, and no extra API key is needed.",
+            ],
+          },
           { t: "h", text: "Before you start" },
           {
             t: "ul",
