@@ -319,7 +319,7 @@ export const WORKSHOP_TABS: Tab[] = [
           {
             t: "links",
             items: [
-              { label: "More ideas on StellarLight", href: "https://stellarlight.xyz/", note: "A directory of projects built on Stellar, including hackathon entries. Use it for inspiration. Your build is still one paid route that Wasit can check." },
+              { label: "See past agent projects on StellarLight", href: "https://stellarlight.xyz/hackathons/stellar-agents-x402-stripe-mpp", note: "The projects from the Stellar Hacks: Agents hackathon. Use them for inspiration. Your build is still one paid route that Wasit can check." },
             ],
           },
           { t: "h", text: "Before you start" },
