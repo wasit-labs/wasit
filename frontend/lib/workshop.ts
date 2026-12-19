@@ -85,6 +85,10 @@ export const WORKSHOP_TABS: Tab[] = [
             t: "p",
             text: "You do not need to have built an agent before. You learn the basics, build your own mini agent, and test it with Wasit.",
           },
+          {
+            t: "p",
+            text: "**What you build.** The paid service, the seller side: a small API with one paid route that an agent pays per request through x402. Wasit plays the paying agent. It calls your route and checks on the chain that the payment landed. You do not need to build a front end.",
+          },
           { t: "p", text: "Join from the device you usually build on, so you can follow along during the hands-on session." },
           { t: "h", text: "Event details" },
           {
@@ -269,6 +273,10 @@ export const WORKSHOP_TABS: Tab[] = [
           },
           {
             t: "p",
+            text: "**Who pays your service.** Wasit plays the paying agent: it calls your paid route, pays, and checks the settlement on the chain. So you build the service, not the agent. A front end is optional: if you add one, it is fine, but Wasit checks your paid route and the payment, not your screens. Keep every key on the server, never in a front end.",
+          },
+          {
+            t: "p",
             text: "The full step-by-step guide, with every command, lives in the starter repository on GitHub, next to the code. Follow it from top to bottom.",
           },
           {
@@ -291,6 +299,27 @@ export const WORKSHOP_TABS: Tab[] = [
               "**Step 7.** The paid checks on mainnet: only for the best builders, on Dec 27–28.",
               "**Make it yours** (the build days): replace the paid route in `src/routes.mjs` with your own idea and keep the price low. Update the endpoint and the reject case in `wasit.config.json`, so that X402-11 can run. Then run Steps 3 and 4 again until they pass.",
               "**Then:** write your README in English, open your report issue, and submit the three links on RiseIn.",
+            ],
+          },
+          { t: "h", text: "Ideas for your paid route" },
+          {
+            t: "p",
+            text: "These are only examples, small on purpose. Pick one, or bring your own. Each is one paid route that an agent calls and pays for.",
+          },
+          {
+            t: "ul",
+            items: [
+              "**Current weather.** The agent pays $0.01 to learn the temperature in a city.",
+              "**Coin price.** The agent pays to get the latest price of one coin.",
+              "**One-sentence translation.** The agent pays to translate one sentence.",
+              "**Word check.** The agent pays to check a word or a short text.",
+              "**Tip:** you can return fixed sample data. You do not need an outside service, and no extra API key is needed.",
+            ],
+          },
+          {
+            t: "links",
+            items: [
+              { label: "See past agent projects on StellarLight", href: "https://stellarlight.xyz/hackathons/stellar-agents-x402-stripe-mpp", note: "The projects from the Stellar Hacks: Agents hackathon. Use them for inspiration. Your build is still one paid route that Wasit can check." },
             ],
           },
           { t: "h", text: "Before you start" },
@@ -509,6 +538,10 @@ export const WORKSHOP_TABS: Tab[] = [
               {
                 q: "What do I submit?",
                 a: "Three links, all required: your public repository, a recording or notes of your own session using Wasit, and your Wasit report issue. The report issue also holds the output of your terminal runs and your CI runs on testnet and on mainnet. The README and the report issue must be written in English.",
+              },
+              {
+                q: "Do I need to build an AI agent or a user interface?",
+                a: "No. You build the paid service, the seller side. Wasit plays the paying agent that calls it and checks the payment on the chain. A front end is optional: if you add one, it is fine, but Wasit checks your paid route and the payment, not your screens. Keep every key on the server, never in a front end.",
               },
               { q: "Can I work in a team?", a: "No. Taking part is solo: each builder works on their own project and receives one prize." },
               {
