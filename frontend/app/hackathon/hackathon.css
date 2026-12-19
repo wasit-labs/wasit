@@ -348,7 +348,7 @@ html:not([data-lp-theme="light"]) .hk-ill .il-cable { stroke: var(--il-ink); str
 @media (prefers-reduced-motion: reduce) { .hk-hero-banner, .hk-slide, .hk-dots button { transition: none; } .hk-hero-feature.is-live .hk-feature-pill i { animation: none; } }
 
 /* Phones (the DoraHacks event page is the model): the facts sit in one card with the prize first and large,
-   the register button stays under the top bar, the tabs scroll sideways with an arrow, and the outline shows above the text. */
+   the register button sits under the card (it does not follow the top bar), the tabs scroll sideways with an arrow, and the outline shows above the text. */
 .hk-cta-bar, .hk-tab-next { display: none; }
 @media (max-width: 860px) {
   .hk-top.is-fixed .hk-scroll { margin-top: 18px; padding: 16px; border: 1px solid var(--border); border-radius: 14px; }
@@ -358,11 +358,11 @@ html:not([data-lp-theme="light"]) .hk-ill .il-cable { stroke: var(--il-ink); str
   .hk-prize dt { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
   .hk-prize dd { font-size: 24px; font-weight: 600; line-height: 1.25; }
   .hk-cta-desktop { display: none; }
-  .hk-cta-bar { display: flex; position: sticky; top: var(--nav-h); z-index: 20; margin: 16px calc(-1 * clamp(20px, 4vw, 40px)) 0; padding: 12px clamp(20px, 4vw, 40px); background: var(--bg); border-bottom: 1px solid var(--border); }
+  .hk-cta-bar { display: flex; margin: 16px 0 0; }
   .hk-cta-bar .hackathon-button { flex: 1; text-align: center; }
   .hk-tabs { margin-top: 24px; }
   .hk-tabrow { position: relative; }
   .hk-tab-next { display: inline-flex; align-items: center; justify-content: center; position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--fg) 22%, var(--bg)); color: var(--fg); font-size: 20px; line-height: 1; cursor: pointer; }
   .hk-outline { display: block; position: static; margin-bottom: 28px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; }
-  .dx .hk-panel .hk-sec > h2 { scroll-margin-top: calc(var(--nav-h) + 80px); }
+  .dx .hk-panel .hk-sec > h2 { scroll-margin-top: calc(var(--nav-h) + 24px); }
 }
