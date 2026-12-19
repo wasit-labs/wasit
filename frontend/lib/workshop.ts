@@ -316,6 +316,12 @@ export const WORKSHOP_TABS: Tab[] = [
               "**Tip:** you can return fixed sample data. You do not need an outside service, and no extra API key is needed.",
             ],
           },
+          {
+            t: "links",
+            items: [
+              { label: "More ideas on StellarLight", href: "https://stellarlight.xyz/", note: "A directory of projects built on Stellar, including hackathon entries. Use it for inspiration. Your build is still one paid route that Wasit can check." },
+            ],
+          },
           { t: "h", text: "Before you start" },
           {
             t: "ul",
