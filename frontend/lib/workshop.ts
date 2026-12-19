@@ -387,7 +387,7 @@ export const WORKSHOP_TABS: Tab[] = [
               "Include the output of the read-only checks on Stellar mainnet (X402-01 to X402-05) from your terminal.",
             ],
           },
-          { t: "p", text: "Optional: a short demo video of the project running, and a pitch that explains the problem, what you built and what comes next." },
+          { t: "p", text: "Optional: a short demo video that shows your project running and Wasit running against it, and a pitch that explains the problem, what you built and what comes next." },
           {
             t: "links",
             items: [{ label: "Open the report template", href: REPORT_FORM_URL }],
