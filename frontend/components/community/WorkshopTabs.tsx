@@ -1,6 +1,6 @@
 "use client"
 
-import { Fragment, useRef, useState, type ReactNode } from "react"
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react"
 import { useSearchParams } from "next/navigation"
 import { ExtLink } from "@/components/hackathon/ExtLink"
 import { OutlineMenu, type OutlineEntry } from "@/components/hackathon/OutlineMenu"
@@ -92,8 +92,24 @@ export function WorkshopTabs() {
   const first = params.get("tab")
   const [tab, setTab] = useState<string>(isTab(first) ? first : WORKSHOP_TABS[0].id)
   const refs = useRef<Record<string, HTMLButtonElement | null>>({})
+  const listRef = useRef<HTMLDivElement | null>(null)
+  const [more, setMore] = useState(false)
   const current = WORKSHOP_TABS.find((t) => t.id === tab) ?? WORKSHOP_TABS[0]
   const outline: OutlineEntry[] = current.sections.map((s) => ({ id: s.id, label: s.title }))
+
+  // On a phone the tabs can run past the edge; show an arrow while there is more to the right.
+  useEffect(() => {
+    const el = listRef.current
+    if (!el) return
+    const check = () => setMore(el.scrollLeft + el.clientWidth < el.scrollWidth - 2)
+    check()
+    el.addEventListener("scroll", check, { passive: true })
+    window.addEventListener("resize", check)
+    return () => {
+      el.removeEventListener("scroll", check)
+      window.removeEventListener("resize", check)
+    }
+  }, [])
 
   function select(id: string) {
     setTab(id)
@@ -113,7 +129,8 @@ export function WorkshopTabs() {
 
   return (
     <div className="hk-tabs">
-      <div role="tablist" aria-label="Workshop" className="hk-tablist">
+      <div className="hk-tabrow">
+      <div role="tablist" aria-label="Workshop" className="hk-tablist" ref={listRef}>
         {WORKSHOP_TABS.map((t, i) => (
           <button
             key={t.id}
@@ -130,6 +147,17 @@ export function WorkshopTabs() {
             {t.label}
           </button>
         ))}
+      </div>
+      {more && (
+        <button
+          type="button"
+          className="hk-tab-next"
+          aria-label="Show more tabs"
+          onClick={() => listRef.current?.scrollBy({ left: 160, behavior: "smooth" })}
+        >
+          ›
+        </button>
+      )}
       </div>
 
       <div className="hk-body has-outline">
