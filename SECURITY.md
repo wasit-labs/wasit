@@ -83,6 +83,22 @@ ends by comparing the payer's balances with that ledger.
   from a shell that already holds the variable, and never write the key into an
   MCP config file. An agent with a shell can still read it.
 
+> [!WARNING]
+> **A pull request never pays, on a test network or on mainnet.** The Action runs only
+> the read-only checks there (`X402-01` to `X402-05`) and refuses a payer key. The full
+> payment tier runs on a push to the default branch, on a schedule or by hand; a
+> mainnet run is started by hand on the default branch. The reasons, who can start
+> which tier, and what a public repository shows of a run are in the guide, under
+> [Where each tier runs in GitHub Actions](docs/guides/guides.md#where-each-tier-runs-in-github-actions),
+> with examples you can open. These job rules are Wasit's own and apply only inside
+> GitHub Actions.
+
+> [!WARNING]
+> **Use a key made only for testing, also on a test network.** Use it for the payment
+> tier on a test network, from an account that holds nothing on mainnet: a Stellar
+> secret key is not tied to a network, so a key whose account holds mainnet funds
+> controls them too.
+
 ## Authorization
 
 **Only run Wasit against a service you own, or one whose operator has given you
