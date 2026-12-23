@@ -723,15 +723,18 @@ html[data-lp-theme="light"] body:has(.dx) { background: #fff; }
 .dx .typeset-docs :not(pre) > code { border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--fg); }
 .dx .search-overlay { z-index: 80; }
 
-/* Second pass against the canvas: sizes, left-aligned reading column. */
+/* Second pass against the canvas: sizes. The reading column and its "on this
+   page" rail sit together, centred, so a wide screen puts no hole between them. */
 .dx-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .dx [data-slot="sidebar-wrapper"] { --sidebar-width: 18rem !important; }
 .dx .typeset-docs { --typeset-size: 17px; --typeset-leading: 1.7; }
 .dx .typeset-docs h2 { font-size: clamp(24px, 2.4vw, 30px); margin-top: 48px; }
 .dx .typeset-docs h3 { font-size: 21px; }
-.dx .docs-row { justify-content: flex-start; gap: 48px; padding: 40px clamp(20px, 4vw, 64px) 80px; }
+.dx .docs-row { justify-content: center; gap: 48px; padding: 40px clamp(20px, 4vw, 64px) 80px; }
 .dx .docs-row > article { max-width: 760px; }
-.dx .docs-row > :last-child:not(article) { margin-left: auto; }
+/* A page with no headings has no rail. Keep its place (w-56 plus the gap), so
+   the column does not jump sideways from one page to the next. */
+@media (min-width: 1280px) { .dx .docs-row > article:only-child { margin-right: 272px; } }
 .dx [data-slot="sidebar-menu-button"] { font-weight: 600 !important; color: var(--fg); }
 .dx [data-slot="sidebar-menu-button"] svg { color: var(--dim); }
 .dx [data-slot="sidebar-menu-button"][data-active="true"], .dx [data-slot="sidebar-menu-button"][data-active="true"] svg { color: var(--accent); }
