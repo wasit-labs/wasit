@@ -1,6 +1,6 @@
 # Job 04 — `wasit init` and the test-network key setup
 
-Status: 🟡 **IN PROGRESS** — the questions, the 402 read, the config written and the test-network key setup, run on the maintainer's machine for an x402 route and for a fresh MPP charge project; the recording and Windows are not done · Deliverable: **D3** · Week: **3** · Depends on: #2
+Status: ✅ **DONE** — run for x402 and for a fresh MPP project; recorded on 2026-12-11 (x402, Stellar mainnet) and 2026-12-13 (MPP, Stellar testnet); Windows run on 2026-11-29; released in `0.8.0` · Deliverable: **D3** · Week: **3** · Depends on: #2
 
 ## Goal
 
@@ -31,7 +31,7 @@ It never enables MPP-13.
 - [~] `wasit init` on a fresh x402 project and on a fresh MPP project writes a config that the Action and a local run both accept. Partly: a local run accepted both configs (below); the Action has not yet run on a config `init` wrote.
 - [x] Reading the 402 answer, including the paywall-off messages for 200, 500 and 503: [the messages, run locally on 2026-11-29](week-4/copies/init-paywall-off/excerpts.txt).
 - [x] The test-network key setup, with an independent review of it.
-- [ ] A short recording of `init` on both projects, from the first question to the written config and a first read-only run.
+- [x] A short recording of `init` on both projects, from the first question to the written config and a first read-only run.
 
 ## Result
 

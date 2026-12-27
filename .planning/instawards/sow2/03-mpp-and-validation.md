@@ -1,6 +1,6 @@
 # Job 03 — MPP, recent failures, own facilitator, validation of the opt-in
 
-Status: 🟡 **IN PROGRESS** — the validation of the opt-in was run on 2026-11-23 and MPP in `wasit run` on 2026-11-24, on the maintainer's machine (week 2, ahead of its week); MPP charge runs in the example project's Action on `main` since 2026-11-29 (the channel there is still to do); a run against a single-use paywall shows "resource consumed" (2026-11-27, same way); the recent-failures line is built and waits for a run with a failure in its history · Deliverable: **D2** · Week: **3** · Depends on: #2
+Status: ✅ **DONE** — the opt-in was validated on 2026-11-23; MPP charge and channel run in the example project's Action on `main` (2026-11-29); "resource consumed" and the recent-failures line are shown in the example project (2026-11-30); released in `0.8.0` · Deliverable: **D2** · Week: **3** · Depends on: #2
 
 ## Goal
 

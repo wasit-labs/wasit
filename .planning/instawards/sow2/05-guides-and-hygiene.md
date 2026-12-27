@@ -1,6 +1,6 @@
 # Job 05 — Demo mode, guides, SECURITY.md, SBOM
 
-Status: ⬜ **NOT STARTED** · Deliverable: **D3** · Week: **4** · Depends on: #4
+Status: ✅ **DONE** — released in `0.8.0` (2026-12-06); the recording of `wasit demo` was filed on 2026-12-11 · Deliverable: **D3** · Week: **4** · Depends on: #4
 
 ## Goal
 
@@ -18,11 +18,11 @@ examples.
 
 ## Acceptance criteria
 
-- [ ] Demo mode output (a short recording or screenshot).
-- [ ] The guides are live on usewasit.dev.
-- [ ] SECURITY.md states the install-time guarantees.
-- [ ] The SBOM is attached to the release.
-- [ ] The MCP setup examples pin versions.
+- [x] Demo mode output (a short recording or screenshot).
+- [x] The guides are live on usewasit.dev.
+- [x] SECURITY.md states the install-time guarantees.
+- [x] The SBOM is attached to the release.
+- [x] The MCP setup examples pin versions.
 
 ## Result
 
