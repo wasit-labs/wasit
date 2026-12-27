@@ -1,5 +1,14 @@
 /** What the landing navbar links to, in one place for the desktop bar and the phone menu. */
 
+export const ABOUT_ITEMS = [
+  {
+    label: "Blog",
+    text: "Builder stories and notes on agent payments, straight from the Stellar workbench.",
+    href: "/blog",
+    external: false,
+  },
+] as const
+
 export const ECOSYSTEM_ITEMS = [
   {
     label: "Hackathons",
@@ -35,7 +44,7 @@ export interface MenuItem {
  */
 export function menuItems(base: "" | "/"): MenuItem[] {
   return [
-    { label: "About", href: `${base}#about` },
+    { label: "About", children: ABOUT_ITEMS },
     { label: "Products", href: `${base}#products` },
     { label: "Ecosystem", children: ECOSYSTEM_ITEMS },
     { label: "Developers", href: `${base}#developers` },

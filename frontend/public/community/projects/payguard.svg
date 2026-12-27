@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-216 -160 1400 1400" width="512" height="512">
+  <rect id="background" x="-216" y="-160" width="1400" height="1400" fill="#0B1F1A"/>
+  <path id="lengkung" fill="#2BD998" d="M300 156H760Q808 156 808 204V407.3C808 602.0 638.3 732.7 328 843.9H300V671.5H328C541.3 589.3 648 512.8 648 409.4V316H300Z"/>
+  <path id="batang" fill="#FFFFFF" d="M208 156H328V876Q328 924 280 924H208Q160 924 160 876V204Q160 156 208 156Z"/>
+</svg>

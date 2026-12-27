@@ -10,7 +10,7 @@ import { SiteFooter } from "@/components/landing/SiteFooter";
 import { Who } from "@/components/landing/Who";
 import { ART_ACTIONS, ART_CLI, ART_MCP, LOGO_SPRITE } from "@/components/landing/art";
 import { DocsSearch } from "@/components/DocsSearch";
-import { EcosystemMenu } from "@/components/landing/EcosystemMenu";
+import { AboutMenu, EcosystemMenu } from "@/components/landing/EcosystemMenu";
 import { MobileMenu } from "@/components/landing/MobileMenu";
 import { HomeNav } from "@/components/landing/HomeNav";
 import "./landing.css";
@@ -79,7 +79,7 @@ export default function Home() {
           <header className="lp-nav lp-pad">
             <a href="#top" aria-label="Wasit Labs, home" className="lp-nav-logo"><Lockup w={114} h={38} /></a>
             <nav aria-label="Main" className="lp-nav-links">
-              <a href="#about">About</a>
+              <AboutMenu />
               <a href="#products">Products</a>
               <EcosystemMenu />
               <a href="#developers">Developers</a>

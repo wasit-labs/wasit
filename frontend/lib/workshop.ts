@@ -33,11 +33,14 @@ export type Block =
   | { t: "links"; items: Link[] }
   | { t: "faq"; items: { q: string; a: string }[] }
   | { t: "notice"; text: string }
+  /** Cards of the submitted projects: the best builders only, or all of them. Data: workshop-projects.ts. */
+  | { t: "projects"; bestOnly: boolean }
   /** A small heading inside a section. */
   | { t: "h"; text: string }
 
 export type Section = { id: string; title: string; blocks: Block[]; /** A picture shown at the top of the section. */ image?: { src: string; alt: string } }
-export type Tab = { id: string; label: string; sections: Section[] }
+/** A wide tab has no outline and no section boxes: its blocks use the whole width. */
+export type Tab = { id: string; label: string; wide?: boolean; sections: Section[] }
 
 export const WORKSHOP_FACTS = {
   name: "Workshop and Build a Mini Agent",
@@ -504,6 +507,18 @@ export const WORKSHOP_TABS: Tab[] = [
         ],
       },
     ],
+  },
+  {
+    id: "best-builders",
+    label: "Best Builders",
+    wide: true,
+    sections: [{ id: "winners", title: "Best builders", blocks: [{ t: "projects", bestOnly: true }] }],
+  },
+  {
+    id: "projects",
+    label: "Projects",
+    wide: true,
+    sections: [{ id: "all-projects", title: "All submitted projects", blocks: [{ t: "projects", bestOnly: false }] }],
   },
   {
     id: "faq",
