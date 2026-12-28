@@ -20,6 +20,8 @@ export type WorkshopProject = {
   tags: string[]
   /** Live demo, from the repository's homepage field. */
   website?: string
+  /** The builder's live service on Stellar mainnet, as posted in the report issue. */
+  mainnetUrl?: string
   /** Product demo published by the builder. */
   demo?: string
   /** File under /public; a plain profile icon is shown while there is none. */
@@ -43,6 +45,7 @@ export const WORKSHOP_PROJECTS: WorkshopProject[] = [
     "repo": "https://github.com/martinvibes/sealed",
     "description": "Sealed sells one answer over x402: can the code at this Stellar contract address still be changed, and by whom? An AI agent pays $0.01 in USDC and asks before it deposits into, approves or calls a contract. It is live at https://sealed-stellar.vercel.app (test money only): look a contract up for free, or let the page open a throwaway wallet and pay the API.",
     "mainnetTx": "45a8b6868b7ec1d2866514d04f23e1b53bf350fbdd3e14d274199eb7769425ef",
+    "mainnetUrl": "https://sealed-mainnet.vercel.app",
     "logo": "/community/projects/sealed.svg",
     "tags": [
       "Security"
@@ -151,6 +154,7 @@ export const WORKSHOP_PROJECTS: WorkshopProject[] = [
     "repo": "https://github.com/Edo-Muhammad/payguard",
     "description": "PayGuard sells a safety check for agents that buy over x402: for $0.01 it reads another seller's 402 offer and answers pay, caution or do_not_pay, with the reasons. It is for AI agents that would otherwise sign an offer from a server they do not know.",
     "mainnetTx": "052ebbbf0555bf13863f33fbe7ee7f0e736a80567147fedcc7755561f3059f7a",
+    "mainnetUrl": "https://payguard-334y.vercel.app",
     "logo": "/community/projects/payguard.svg",
     "tags": [
       "Security"

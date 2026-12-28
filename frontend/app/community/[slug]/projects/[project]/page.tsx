@@ -61,6 +61,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
     { label: "Project repository", href: p.repo, icon: GITHUB },
     ...(p.demo ? [{ label: "Demo", href: p.demo, icon: PLAY }] : []),
     ...(p.website ? [{ label: "Live website", href: p.website, icon: GLOBE }] : []),
+    ...(p.mainnetUrl ? [{ label: "Live on mainnet", href: p.mainnetUrl, icon: GLOBE }] : []),
   ]
 
   return (

@@ -67,7 +67,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { t: "quote", text: "It does not stop at a server that says OK. It makes sure the payment really arrived, not just that the API server replied.", by: "Muhammad Dzakwan Najmi, founder of Wasit Labs, at the workshop (translated from Indonesian)", href: "https://youtu.be/p7b4Y0kfvcw" },
 
       { t: "h", text: "Builders moved to Stellar mainnet" },
-      { t: "p", text: "As of December 27, 2026, eight projects had passed the read-only checks on their own live mainnet URL, and ten had run the full paid check on Stellar mainnet. We sent the funds for the paid runs. Most builders ran them against a server on their own machine, and we did not repeat the runs." },
+      { t: "p", text: "As of December 27, 2026, ten projects had passed the read-only checks on their own live mainnet URL, and ten had run the full paid check on Stellar mainnet. We sent the funds for the paid runs. Most builders ran them against a server on their own machine, and we did not repeat the runs." },
       { t: "quote", text: "That is the difference between \"the facilitator says it worked\" and \"the chain says it worked\", and it is why I trust this check.", by: "The builder of Stellar Asset Risk Check, in their report", href: "https://github.com/wasit-labs/wasit/issues/112#issuecomment-8098770487" },
       { t: "p", text: "The same builder also listed [what got in the way](https://github.com/wasit-labs/wasit/issues/112). Our command line keeps no wallet of its own, we document no backup for the test USDC faucet, and a paid run prints nothing while it waits at the end." },
 
