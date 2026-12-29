@@ -24,7 +24,11 @@ export default async function WorkshopPage({ params }: { params: Promise<{ slug:
   if (!event) notFound()
   const risein = safeHttpsUrl(RISEIN_URL ?? undefined)
 
-  const cta = risein ? (
+  const over = communityStatusAtBuild(event) === "past"
+
+  const cta = over ? (
+    <span className="hackathon-button is-disabled" aria-disabled="true">Registration closed</span>
+  ) : risein ? (
     <a className="hackathon-button" href={risein} target="_blank" rel="noreferrer noopener">
       Registration Open ↗
     </a>
@@ -104,7 +108,7 @@ export default async function WorkshopPage({ params }: { params: Promise<{ slug:
         <div className="hk-cta-bar">{cta}</div>
 
         <Suspense fallback={null}>
-          <WorkshopTabs />
+          <WorkshopTabs closed={over} />
         </Suspense>
       </div>
     </div>
