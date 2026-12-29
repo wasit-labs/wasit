@@ -4,6 +4,7 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react"
 import { useSearchParams } from "next/navigation"
 import { ExtLink } from "@/components/hackathon/ExtLink"
 import { OutlineMenu, type OutlineEntry } from "@/components/hackathon/OutlineMenu"
+import { ProjectCards } from "@/components/community/ProjectCards"
 import { RISEIN_URL, WORKSHOP_TABS, type Block } from "@/lib/workshop"
 
 const isTab = (v: string | null): v is string => WORKSHOP_TABS.some((t) => t.id === v)
@@ -74,6 +75,8 @@ function Blocks({ blocks }: { blocks: Block[] }): ReactNode {
             ))}
           </ul>
         )
+      case "projects":
+        return <ProjectCards key={i} bestOnly={b.bestOnly} />
       case "faq":
         return (
           <dl key={i} className="hk-faq">
@@ -160,6 +163,16 @@ export function WorkshopTabs() {
       )}
       </div>
 
+      {current.wide ? (
+        <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="hk-wide">
+          {current.sections.map((s) => (
+            <section key={s.id}>
+              <h2 id={s.id}>{s.title}</h2>
+              <Blocks blocks={s.blocks} />
+            </section>
+          ))}
+        </div>
+      ) : (
       <div className="hk-body has-outline">
         <aside className="hk-outline">
           <OutlineMenu key={tab} entries={outline} />
@@ -186,6 +199,7 @@ export function WorkshopTabs() {
           ))}
         </div>
       </div>
+      )}
     </div>
   )
 }

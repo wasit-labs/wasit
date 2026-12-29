@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { DocsSearch } from "@/components/DocsSearch"
-import { EcosystemMenu } from "./EcosystemMenu"
+import { AboutMenu, EcosystemMenu } from "./EcosystemMenu"
 import { MobileMenu } from "./MobileMenu"
 import { ThemeToggle } from "./ThemeToggle"
 import "./SiteNav.css"
@@ -22,7 +22,7 @@ export function SiteNav() {
         </svg>
       </Link>
       <nav aria-label="Main" className="lp-nav-links">
-        <Link href="/#about">About</Link>
+        <AboutMenu />
         <Link href="/#products">Products</Link>
         <EcosystemMenu />
         <Link href="/#developers">Developers</Link>

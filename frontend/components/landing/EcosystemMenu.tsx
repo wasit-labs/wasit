@@ -3,10 +3,8 @@
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { GITHUB_URL, TELEGRAM_PATH, TELEGRAM_URL, X_URL } from "@/lib/social"
-import { ECOSYSTEM_ITEMS } from "./nav-data"
+import { ABOUT_ITEMS, ECOSYSTEM_ITEMS, type MenuChild } from "./nav-data"
 import "./EcosystemMenu.css"
-
-const ITEMS = ECOSYSTEM_ITEMS
 
 /**
  * The "Ecosystem" entry of the landing navbar: a button that opens a compact,
@@ -15,6 +13,15 @@ const ITEMS = ECOSYSTEM_ITEMS
  * outside, or leaving it.
  */
 export function EcosystemMenu() {
+  return <NavMenu name="Ecosystem" items={ECOSYSTEM_ITEMS} />
+}
+
+/** The "About" entry: the same panel, with the blog. */
+export function AboutMenu() {
+  return <NavMenu name="About" items={ABOUT_ITEMS} />
+}
+
+function NavMenu({ name, items }: { name: string; items: readonly MenuChild[] }) {
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
 
@@ -48,7 +55,7 @@ export function EcosystemMenu() {
         aria-haspopup="true"
         onClick={() => setOpen((v) => !v)}
       >
-        Ecosystem
+        {name}
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <path d="m6 9 6 6 6-6" />
         </svg>
@@ -56,9 +63,9 @@ export function EcosystemMenu() {
       {open && <span aria-hidden="true" className="lp-eco-backdrop" />}
       {open && (
         <div className="lp-eco-panel lp-pad">
-          <p className="lp-eco-kicker">Ecosystem</p>
+          <p className="lp-eco-kicker">{name}</p>
           <ul className="lp-eco-list">
-            {ITEMS.map((item) => {
+            {items.map((item) => {
               const body = (
                 <>
                   <strong>
