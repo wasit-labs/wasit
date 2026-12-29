@@ -38,6 +38,8 @@ export type CommunityEvent = {
   image?: string
   /** The moment the event goes live (ISO with offset). Without it an event is never "live", only upcoming or past. */
   liveFrom?: string
+  /** The moment the event is over (ISO with offset). Without it an event is past after the end of `date` in UTC. */
+  endsAt?: string
   /** Shown instead of the formatted date, for an event that runs over several days. */
   dateLabel?: string
 }
@@ -52,6 +54,7 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
     tagline: WORKSHOP_FACTS.tagline,
     date: WORKSHOP_FACTS.lastDay,
     liveFrom: WORKSHOP_FACTS.liveFrom,
+    endsAt: WORKSHOP_FACTS.endsAt,
     dateLabel: WORKSHOP_FACTS.dateLabel,
     place: WORKSHOP_FACTS.place,
     url: RISEIN_URL,
@@ -60,8 +63,9 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
   },
 ]
 
-/** Live from `liveFrom` until the end of the last day; upcoming before; past after. No date counts as upcoming. */
+/** Past from `endsAt` on. Otherwise live from `liveFrom` until the end of the last day; upcoming before; past after. No date counts as upcoming. */
 export function communityStatus(e: CommunityEvent, now: number): CommunityStatus {
+  if (e.endsAt && now >= Date.parse(e.endsAt)) return "past"
   if (!e.date) return "upcoming"
   const end = Date.parse(e.date)
   if (Number.isNaN(end)) return "upcoming"

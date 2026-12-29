@@ -90,7 +90,7 @@ function Blocks({ blocks }: { blocks: Block[] }): ReactNode {
 }
 
 /** The workshop page: tabs across the top, an outline on the left and the sections on the right. */
-export function WorkshopTabs() {
+export function WorkshopTabs({ closed = false }: { closed?: boolean }) {
   const params = useSearchParams()
   const first = params.get("tab")
   const [tab, setTab] = useState<string>(isTab(first) ? first : WORKSHOP_TABS[0].id)
@@ -188,7 +188,9 @@ export function WorkshopTabs() {
               <Blocks blocks={s.blocks} />
               {s.id === "submission" ? (
                 <p className="hackathon-cta">
-                  {RISEIN_URL ? (
+                  {closed ? (
+                    <span className="hackathon-button is-disabled" aria-disabled="true">Submissions closed</span>
+                  ) : RISEIN_URL ? (
                     <a className="hackathon-button" href={RISEIN_URL} target="_blank" rel="noreferrer noopener">Submit on RiseIn ↗</a>
                   ) : (
                     <span className="hackathon-button is-disabled" aria-disabled="true">RiseIn link opens soon</span>

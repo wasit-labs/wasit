@@ -53,6 +53,8 @@ export const WORKSHOP_FACTS = {
   lastDay: "2026-12-29",
   /** The workshop starts the program: Dec 21, 19.00 WITA (11.00 UTC). */
   liveFrom: "2026-12-21T19:00:00+08:00",
+  /** The program is closed: the end of Dec 29 WITA. */
+  endsAt: "2026-12-30T00:00:00+08:00",
   dateLabel: "Dec 21–29, 2026",
   /** As on the RiseIn page of the program (checked 2026-12-16). */
   startDate: "Dec 21, 2026 (Monday)",
